@@ -13,51 +13,74 @@ import TripMatchmakerQuiz from "@/components/TripMatchmakerQuiz";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+import ScrollAnimationProvider from "@/components/ScrollAnimationProvider";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-ivory-100 text-fern-950 font-sans selection:bg-gold-500 selection:text-white relative">
-      {/* Top Header & Navigation */}
-      <Navbar />
+    <ScrollAnimationProvider>
+      <main className="min-h-screen bg-ivory-100 text-fern-950 font-sans selection:bg-gold-500 selection:text-white relative">
+        {/* Top Header & Navigation */}
+        <Navbar />
 
-      {/* The Requested Womancentric Hero Slider: Woman Blowing Kiss with Ferns & Petals, Shifting Locations */}
-      <HeroBlowingPetalsSlider />
+        {/* The Requested Womancentric Hero Slider: Woman Blowing Kiss with Ferns & Petals, Shifting Locations */}
+        <HeroBlowingPetalsSlider />
 
-      {/* Key Trust Signals */}
-      <TrustStrip />
+        {/* Key Trust Signals */}
+        <div className="reveal-on-scroll">
+          <TrustStrip />
+        </div>
 
-      {/* Curated Departures & Full Itineraries */}
-      <TripShowcase />
+        {/* Curated Departures & Full Itineraries */}
+        <div className="reveal-on-scroll">
+          <TripShowcase />
+        </div>
 
-      {/* Real Unfiltered Sisterhood Moments & Video Reels (Client's Authentic Photos & Reels) */}
-      <RealSisterhoodGallery />
+        {/* Real Unfiltered Sisterhood Moments & Video Reels (Client's Authentic Photos & Reels) */}
+        <div className="reveal-on-scroll">
+          <RealSisterhoodGallery />
+        </div>
 
-      {/* The 4 Brand Pillars (Explore • Travel • Connect • Grow) */}
-      <BrandPillars />
+        {/* The 4 Brand Pillars (Explore • Travel • Connect • Grow with Official Brand Badges) */}
+        <div className="reveal-on-scroll">
+          <BrandPillars />
+        </div>
 
-      {/* Zero-Compromise Safety Charter */}
-      <SafetyCharter />
+        {/* Zero-Compromise Safety Charter */}
+        <div className="reveal-on-scroll">
+          <SafetyCharter />
+        </div>
 
-      {/* The Founder's Story: Meet Pallavi Vyas */}
-      <FoundersStory />
+        {/* The Founder's Story: Meet Pallavi Vyas (Sunlit Authentic Portrait in Kashmiri Mustard Fields) */}
+        <div className="reveal-on-scroll">
+          <FoundersStory />
+        </div>
 
-      {/* 5-Step Booking Journey */}
-      <HowItWorks />
+        {/* 5-Step Booking Journey */}
+        <div className="reveal-on-scroll">
+          <HowItWorks />
+        </div>
 
-      {/* Sisterhood Wall & Reviews */}
-      <TravellerStories />
+        {/* Sisterhood Wall & Reviews */}
+        <div className="reveal-on-scroll">
+          <TravellerStories />
+        </div>
 
-      {/* Interactive Trip Matchmaker Quiz & Free Safety Checklist Lead Magnet */}
-      <TripMatchmakerQuiz />
+        {/* Interactive Trip Matchmaker Quiz & Lead Magnet */}
+        <div className="reveal-on-scroll">
+          <TripMatchmakerQuiz />
+        </div>
 
-      {/* Comprehensive FAQs */}
-      <FAQSection />
+        {/* Comprehensive FAQs */}
+        <div className="reveal-on-scroll">
+          <FAQSection />
+        </div>
 
-      {/* Footer */}
-      <Footer />
+        {/* Footer */}
+        <Footer />
 
-      {/* Persistent Floating WhatsApp Concierge (+91 79999 19170) */}
-      <WhatsAppFloatingButton />
-    </main>
+        {/* Persistent Floating WhatsApp Concierge */}
+        <WhatsAppFloatingButton />
+      </main>
+    </ScrollAnimationProvider>
   );
 }

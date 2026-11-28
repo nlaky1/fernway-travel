@@ -24,9 +24,10 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fernway.in"),
   title: "Fernway — Curated Boutique Journeys for Women | Solo, Not Alone",
   description:
-    "Travel freely, travel safely, travel in style. Fernway is a luxury women-only travel collective offering handpicked stays, vetted safety charters, and small group sisterhood voyages across Meghalaya, Rajasthan, Kashmir, Bali, and beyond.",
+    "Travel freely, travel safely, travel in style. Fernway is an exclusive women-only travel collective offering handpicked stays, vetted safety charters, and small group sisterhood voyages across Kashmir, Meghalaya, Spiti, Rajasthan, Bali, and beyond.",
   keywords: [
     "women only trips",
     "safe group tours for women in India",
@@ -35,8 +36,13 @@ export const metadata: Metadata = {
     "Fernway",
     "women wanderlust",
     "luxury women trips",
+    "Fernway travel",
+    "Pallavi Vyas Fernway",
   ],
   authors: [{ name: "Pallavi Vyas", url: "https://fernway.in" }],
+  alternates: {
+    canonical: "https://fernway.in",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -53,8 +59,16 @@ export const metadata: Metadata = {
     description:
       "Curated boutique group journeys for women who would rather not wait. Handpicked premium stays, certified woman trip leads, and 24x7 safety protocols.",
     type: "website",
-    locale: "en_US",
-    siteName: "Fernway",
+    locale: "en_IN",
+    siteName: "Fernway — Women Who Wander",
+    images: [
+      {
+        url: "/brand/fernway_logo_full_color.png",
+        width: 1200,
+        height: 630,
+        alt: "Fernway Women-Only Travel Collective",
+      },
+    ],
   },
 };
 

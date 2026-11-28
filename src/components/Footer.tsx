@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, Mail, MapPin, Heart, ArrowUp } from "lucide-react";
+import { MessageCircle, Mail, MapPin, Heart, ArrowUp, Sparkles, Phone } from "lucide-react";
+import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -9,38 +10,41 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-fern-950 text-ivory-100 pt-20 pb-12 relative overflow-hidden border-t border-gold-500/20">
+    <footer className="bg-fern-950 text-ivory-100 pt-20 pb-12 relative overflow-hidden border-t border-gold-500/25">
+      {/* Background ambient glow */}
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-gold-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-10 w-80 h-80 bg-fern-700/15 rounded-full blur-3xl pointer-events-none" />
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/10">
-          {/* Brand Info */}
+          
+          {/* Brand Identity & Official Logo */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-fern-900 border border-gold-500/40 overflow-hidden p-1 shadow-md">
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white border-2 border-gold-400 overflow-hidden p-1 shadow-lg flex-shrink-0">
                 <img
-                  src="/brand/favicon_green_badge.png"
-                  alt="Fernway Emblem"
+                  src="/brand/fernway_emblem.webp"
+                  alt="Fernway Official Emblem"
                   className="h-full w-full object-contain"
                 />
               </div>
               <div>
-                <span className="font-serif text-2xl font-semibold tracking-wider text-ivory-100 block">
+                <span className="font-serif text-3xl font-semibold tracking-wider text-ivory-100 block">
                   FERNWAY
                 </span>
-                <span className="text-[9px] font-medium tracking-[0.25em] uppercase text-gold-400">
-                  Travel Freely • Travel Safely • Travel in Style
+                <span className="text-[10px] font-medium tracking-[0.25em] uppercase text-gold-400">
+                  {SITE_CONFIG.subTagline}
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-ivory-300 font-light leading-relaxed max-w-sm">
-              Inspired by the imagery of a fresh new leaf reaching towards the sky, Fernway is a women-only
-              travel community offering boutique group journeys with handpicked stays, vetted safety charters,
-              and like-minded sisterhood cohorts.
+              Inspired by the imagery of a fresh new leaf reaching towards the sky, Fernway is a luxury women-only travel collective offering boutique group journeys with handpicked stays, vetted safety charters, and small sisterhood cohorts of 8 to 14.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://instagram.com"
+                href={SITE_CONFIG.social.instagram}
                 target="_blank"
                 rel="noreferrer"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-fern-900 text-gold-400 hover:bg-gold-500 hover:text-fern-950 transition-colors border border-gold-500/30"
@@ -61,7 +65,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://wa.me/917999919170?text=Hi%20Fernway!"
+                href={getWhatsAppLink()}
                 target="_blank"
                 rel="noreferrer"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-fern-900 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-500/30"
@@ -72,7 +76,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Links: Curated Journeys */}
           <div className="space-y-3">
             <h4 className="font-serif text-sm font-semibold tracking-wider uppercase text-gold-400">
               Curated Journeys
@@ -80,118 +84,151 @@ export default function Footer() {
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
                 <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Meghalaya (April 2026)
-                </a>
-              </li>
-              <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
                   Kashmir Paradise (May 2026)
                 </a>
               </li>
               <li>
                 <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Bali Sanctuary (June 2026)
+                  Meghalaya Cascades (April 2026)
                 </a>
               </li>
               <li>
                 <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Royal Rajasthan (Nov 2026)
+                  Spiti Valley Passes (July 2026)
                 </a>
               </li>
               <li>
                 <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Vietnam Heritage (Sept 2026)
+                  Royal Rajasthan Glamping (Nov 2026)
+                </a>
+              </li>
+              <li>
+                <a href="#trips" className="hover:text-gold-300 transition-colors">
+                  Bali Sacred Sanctuary (June 2026)
+                </a>
+              </li>
+              <li>
+                <a href="#trips" className="hover:text-gold-300 transition-colors">
+                  Vietnam Heritage Karsts (Sept 2026)
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* About & Trust */}
+          {/* About Fernway */}
           <div className="space-y-3">
             <h4 className="font-serif text-sm font-semibold tracking-wider uppercase text-gold-400">
-              The Brand
+              About Fernway
             </h4>
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
                 <a href="#story" className="hover:text-gold-300 transition-colors">
-                  The Story Behind Fernway
-                </a>
-              </li>
-              <li>
-                <a href="#safety" className="hover:text-gold-300 transition-colors">
-                  Zero-Compromise Safety Charter
+                  Our Story &amp; Founder
                 </a>
               </li>
               <li>
                 <a href="#pillars" className="hover:text-gold-300 transition-colors">
-                  The 4 Pillars (Explore • Travel • Connect • Grow)
+                  The 4 Pillars of Travel
+                </a>
+              </li>
+              <li>
+                <a href="#safety" className="hover:text-gold-300 transition-colors">
+                  Safety Charter &amp; Vetted Stays
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="hover:text-gold-300 transition-colors">
+                  How It Works
                 </a>
               </li>
               <li>
                 <a href="#stories" className="hover:text-gold-300 transition-colors">
-                  Sisterhood Reviews
+                  Sisterhood Stories &amp; Reviews
                 </a>
               </li>
               <li>
-                <a href="#quiz" className="hover:text-gold-300 transition-colors">
-                  Free 2026 Safety & Packing Guide
+                <a href="#faq" className="hover:text-gold-300 transition-colors">
+                  Frequently Asked Questions
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Contact Direct */}
+          {/* Direct Concierge Contact */}
           <div className="space-y-3">
             <h4 className="font-serif text-sm font-semibold tracking-wider uppercase text-gold-400">
-              Direct Contact
+              Concierge Contact
             </h4>
-            <ul className="space-y-2.5 text-xs text-ivory-300 font-light">
-              <li className="flex items-center gap-2">
+            <div className="space-y-2.5 text-xs text-ivory-300 font-light">
+              <div className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 text-gold-400 flex-shrink-0 mt-0.5" />
+                <span>Indore, Madhya Pradesh, India • Traveling Worldwide</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-gold-400 flex-shrink-0" />
+                <a
+                  href={`tel:${SITE_CONFIG.phone.raw}`}
+                  className="hover:text-gold-300 transition-colors"
+                >
+                  {SITE_CONFIG.phone.display}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
                 <MessageCircle className="h-4 w-4 text-emerald-400 flex-shrink-0" />
                 <a
-                  href="https://wa.me/917999919170"
+                  href={getWhatsAppLink()}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-white"
+                  className="hover:text-emerald-300 transition-colors font-medium text-emerald-400"
                 >
-                  +91 79999 19170 (WhatsApp)
+                  {SITE_CONFIG.phone.display} (WhatsApp)
                 </a>
-              </li>
-              <li className="flex items-center gap-2">
+              </div>
+              <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-gold-400 flex-shrink-0" />
-                <span>hello@fernway.in</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-gold-400 flex-shrink-0" />
-                <span>Mumbai, Maharashtra, India</span>
-              </li>
-            </ul>
+                <a
+                  href={`mailto:${SITE_CONFIG.email.general}`}
+                  className="hover:text-gold-300 transition-colors"
+                >
+                  {SITE_CONFIG.email.general}
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-gold-400 block mb-1">
+                Founder Access
+              </span>
+              <p className="text-xs text-ivory-200">
+                Talk directly with Pallavi Vyas on WhatsApp for custom group requests &amp; safety briefings.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ivory-400">
-          <p>
-            © {new Date().getFullYear()} Fernway. Founded with <Heart className="inline h-3 w-3 text-rose-400" /> by Pallavi Vyas. All rights reserved.
-          </p>
+        {/* Bottom Bar & Copyright */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-400 font-light">
+          <div>
+            <p>
+              &copy; {new Date().getFullYear()} Fernway Travel Collective ({SITE_CONFIG.domain.production.replace('https://', '')}). All rights reserved.
+            </p>
+            <p className="text-[10px] text-ivory-500 mt-0.5">
+              Travel Freely • Travel Safely • Travel in Style. Solo, Not Alone.
+            </p>
+          </div>
 
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-ivory-200">
-              Terms & Conditions
-            </a>
-            <a href="#" className="hover:text-ivory-200">
-              Cancellation & Refund Policy
-            </a>
-            <a href="#" className="hover:text-ivory-200">
-              Privacy Promise
-            </a>
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1 text-[11px] text-gold-400">
+              <Heart className="h-3 w-3 fill-gold-400 text-gold-400" />
+              <span>Made with love for women wanderers</span>
+            </span>
+
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-1 text-gold-400 hover:text-gold-300 ml-2"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-fern-900 border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-fern-950 transition-colors"
               aria-label="Back to top"
             >
-              <span>Back to Top</span>
-              <ArrowUp className="h-3 w-3" />
+              <ArrowUp className="h-4 w-4" />
             </button>
           </div>
         </div>

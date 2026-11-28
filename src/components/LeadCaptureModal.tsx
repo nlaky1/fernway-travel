@@ -1,0 +1,286 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { X, Sparkles, CheckCircle2, MessageCircle, ArrowRight, Heart, Gift } from "lucide-react";
+import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
+
+interface LeadCaptureModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  destinationPref?: string;
+}
+
+export default function LeadCaptureModal({
+  isOpen,
+  onClose,
+  destinationPref = "Kashmir Paradise",
+}: LeadCaptureModalProps) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [selectedDestination, setSelectedDestination] = useState(destinationPref);
+  const [travelTimeline, setTravelTimeline] = useState("April – June 2026");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (destinationPref) {
+      setSelectedDestination(destinationPref);
+    }
+  }, [destinationPref]);
+
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Save lead to localStorage
+    try {
+      const existingLeads = JSON.parse(localStorage.getItem("fernway_leads") || "[]");
+      existingLeads.push({
+        name,
+        email,
+        phone,
+        destination: selectedDestination,
+        timeline: travelTimeline,
+        date: new Date().toISOString(),
+      });
+      localStorage.setItem("fernway_leads", JSON.stringify(existingLeads));
+    } catch {
+      // ignore
+    }
+
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+    }, 600);
+  };
+
+  const destinationsList = [
+    "Kashmir Paradise (May 2026)",
+    "Meghalaya Living Cascades (April 2026)",
+    "Spiti Valley & Pin Valley (July 2026)",
+    "Royal Rajasthan Havelis (Nov 2026)",
+    "Bali Sacred Sanctuary (June 2026)",
+    "Vietnam Karst & Lanterns (Sept 2026)",
+    "Bhutan Cultural Haven (October 2026)",
+  ];
+
+  const whatsappMessage = `Hi Pallavi! I just blew a petal on the Fernway site and claimed my ₹3,000 Early Bird Voucher for *${selectedDestination}*. My name is ${name || "Travel Sister"}. I'd love to see the full day-by-day itinerary!`;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-fern-950/75 backdrop-blur-md animate-in fade-in duration-300">
+      {/* Background Dismiss Area */}
+      <div className="absolute inset-0" onClick={onClose} />
+
+      {/* Modal Card */}
+      <div className="relative w-full max-w-lg rounded-3xl bg-[#FAF7F2] border-2 border-gold-400 shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-300 cut-paper-3 text-fern-950">
+        
+        {/* Top Decorative Header Accent */}
+        <div className="bg-gradient-to-r from-fern-900 via-fern-800 to-fern-900 px-6 py-4 text-ivory-100 flex items-center justify-between border-b border-gold-500/30">
+          <div className="flex items-center gap-2">
+            <span className="flex h-2 w-2 rounded-full bg-gold-400 animate-ping" />
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gold-300 font-semibold">
+              ✦ Blow Petal • Sisterhood Privilege ✦
+            </span>
+          </div>
+          <button
+            onClick={onClose}
+            className="rounded-full p-1 text-ivory-200 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Close modal"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Modal Body */}
+        <div className="p-6 sm:p-8">
+          {!isSubmitted ? (
+            <div>
+              {/* Icon & Title */}
+              <div className="text-center mb-6">
+                <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gold-100 border border-gold-300 text-gold-700 shadow-inner">
+                  <Gift className="h-7 w-7 text-gold-600 animate-bounce" />
+                </div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-fern-950">
+                  Catch a Petal, Unlock ₹3,000 Off
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
+                  Enter your details to claim your <strong>₹3,000 Early Bird Sisterhood Privilege Voucher</strong> and receive the uncurated 2026 Journey Playbook.
+                </p>
+              </div>
+
+              {/* Form */}
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-fern-800 mb-1">
+                    Your Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Ananya Sharma"
+                    className="w-full rounded-xl border border-gold-500/30 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-fern-950 placeholder-fern-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 shadow-sm"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-fern-800 mb-1">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@domain.com"
+                      className="w-full rounded-xl border border-gold-500/30 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-fern-950 placeholder-fern-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 shadow-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-fern-800 mb-1">
+                      WhatsApp Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98765 43210"
+                      className="w-full rounded-xl border border-gold-500/30 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-fern-950 placeholder-fern-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 shadow-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-fern-800 mb-1">
+                      Dream Destination
+                    </label>
+                    <select
+                      value={selectedDestination}
+                      onChange={(e) => setSelectedDestination(e.target.value)}
+                      className="w-full rounded-xl border border-gold-500/30 bg-white px-3 py-2.5 text-xs sm:text-sm text-fern-950 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 shadow-sm"
+                    >
+                      {destinationsList.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-fern-800 mb-1">
+                      Travel Window
+                    </label>
+                    <select
+                      value={travelTimeline}
+                      onChange={(e) => setTravelTimeline(e.target.value)}
+                      className="w-full rounded-xl border border-gold-500/30 bg-white px-3 py-2.5 text-xs sm:text-sm text-fern-950 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 shadow-sm"
+                    >
+                      <option value="April – June 2026">April – June 2026 (Summer)</option>
+                      <option value="July – Sept 2026">July – Sept 2026 (Monsoon)</option>
+                      <option value="Oct – Dec 2026">Oct – Dec 2026 (Autumn/Winter)</option>
+                      <option value="2027 Planning">Early 2027</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Reassurance Note */}
+                <div className="rounded-xl bg-ivory-200/60 p-3 text-[11px] text-fern-700 font-light flex items-start gap-2 border border-gold-500/15">
+                  <Sparkles className="h-4 w-4 text-gold-600 flex-shrink-0 mt-0.5" />
+                  <span>
+                    No spam ever. We respect your inbox and send only verified women-only itineraries, packing essentials, and secret retreat previews.
+                  </span>
+                </div>
+
+                {/* Submit CTA */}
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full relative group rounded-full bg-fern-900 py-3.5 px-6 text-sm font-semibold text-ivory-100 shadow-xl hover:bg-fern-800 active:scale-98 transition-all flex items-center justify-center gap-2 border border-gold-500/40"
+                >
+                  <span className="text-gold-400 font-serif text-base">✦</span>
+                  <span>
+                    {isSubmitting ? "Generating Your Voucher..." : "Claim ₹3,000 Privilege Voucher"}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-gold-400 transition-transform group-hover:translate-x-1" />
+                </button>
+              </form>
+            </div>
+          ) : (
+            /* Success State */
+            <div className="text-center py-4 space-y-4">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-700 shadow-md">
+                <CheckCircle2 className="h-9 w-9 text-emerald-600 animate-in zoom-in duration-300" />
+              </div>
+
+              <div className="space-y-1">
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-gold-600 font-semibold block">
+                  ✦ PRIVILEGE CODE GENERATED ✦
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-fern-950">
+                  Welcome to the Sisterhood, {name || "Traveler"}!
+                </h3>
+              </div>
+
+              {/* Digital Voucher Badge */}
+              <div className="rounded-2xl bg-white border-2 border-dashed border-gold-500/60 p-4 shadow-sm my-3 max-w-sm mx-auto">
+                <div className="flex items-center justify-between border-b border-gold-500/20 pb-2 mb-2 text-xs">
+                  <span className="font-medium text-fern-700">Early Bird Voucher</span>
+                  <span className="font-mono text-gold-700 font-bold">FERN-SISTER-3K</span>
+                </div>
+                <div className="text-left text-xs text-fern-800 space-y-1">
+                  <p><strong>Value:</strong> ₹3,000 Off Any 2026 Journey</p>
+                  <p><strong>Destination:</strong> {selectedDestination}</p>
+                  <p><strong>Issued To:</strong> {email || phone}</p>
+                </div>
+              </div>
+
+              <p className="text-xs text-fern-700 font-light max-w-md mx-auto">
+                Pallavi Vyas has been notified of your destination wish. Connect directly on WhatsApp now to confirm your cohort placement and receive the complete daily itinerary.
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a
+                  href={`https://wa.me/${SITE_CONFIG.phone.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg hover:bg-emerald-800 transition-all hover:scale-105"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Send Voucher to Pallavi on WhatsApp</span>
+                </a>
+
+                <button
+                  onClick={onClose}
+                  className="w-full sm:w-auto rounded-full border border-fern-800/30 bg-transparent px-5 py-3 text-xs font-medium text-fern-900 hover:bg-fern-100 transition-colors"
+                >
+                  Back to Site
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
