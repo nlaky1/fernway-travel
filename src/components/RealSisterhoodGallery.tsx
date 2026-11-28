@@ -290,19 +290,19 @@ export default function RealSisterhoodGallery() {
           })}
         </div>
 
-        {/* Responsive Masonry / Dynamic Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-[280px]">
+        {/* Responsive Editorial Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredItems.map((item, idx) => {
             const isVideo = item.type === "video";
-            const isTall = item.aspectRatio === "portrait";
-            const isWide = item.aspectRatio === "panoramic" || item.id === "tulip-kashmir";
+            // In the "All" view, make the hero Tulip Kashmir photo span 2 columns on desktop for a balanced editorial look
+            const isFeaturedWide = filter === "all" && idx === 0;
 
             return (
               <div
                 key={item.id}
                 onClick={() => handleOpenLightbox(item)}
-                className={`group relative rounded-2xl overflow-hidden border border-gold-500/25 bg-white shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer ${
-                  isTall ? "sm:row-span-2" : isWide ? "lg:col-span-2" : "row-span-1"
+                className={`group relative h-[450px] sm:h-[480px] rounded-2xl overflow-hidden border border-gold-500/30 bg-white shadow-md hover:shadow-2xl hover:border-gold-400 transition-all duration-500 cursor-pointer hover:-translate-y-1.5 ${
+                  isFeaturedWide ? "lg:col-span-2" : "col-span-1"
                 }`}
               >
                 {/* Image / Video Poster with Lazy Loading */}
@@ -317,16 +317,16 @@ export default function RealSisterhoodGallery() {
                   />
 
                   {/* Gradient Light Vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-fern-950/85 via-fern-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-fern-950/90 via-fern-950/30 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 
                   {/* Top Badges */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-                    <span className="rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-fern-900 border border-gold-500/30 shadow-sm">
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+                    <span className="rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-fern-900 border border-gold-500/30 shadow-sm">
                       {item.categoryLabel}
                     </span>
 
                     {isVideo && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700/90 backdrop-blur-md px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700/95 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
                         <Play className="h-3 w-3 fill-current" />
                         <span>{item.videoDuration}</span>
                       </span>
@@ -335,32 +335,32 @@ export default function RealSisterhoodGallery() {
 
                   {/* Center Play Icon for Video Items */}
                   {isVideo && (
-                    <div className="absolute inset-0 flex items-center justify-center z-10">
-                      <div className="h-12 w-12 rounded-full bg-gold-500/90 text-fern-950 flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-gold-400 transition-all">
-                        <Play className="h-5 w-5 fill-current ml-0.5" />
+                    <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                      <div className="h-14 w-14 rounded-full bg-gold-500/95 text-fern-950 flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-gold-400 transition-all border border-gold-300">
+                        <Play className="h-6 w-6 fill-current ml-0.5" />
                       </div>
                     </div>
                   )}
 
                   {/* Bottom Information Card */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 text-white">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 text-white">
                     <div className="flex items-center gap-1.5 text-gold-300 text-[11px] font-medium uppercase tracking-wider mb-1">
-                      <MapPin className="h-3 w-3" />
+                      <MapPin className="h-3.5 w-3.5 text-gold-400" />
                       <span>{item.location}</span>
                     </div>
 
-                    <h3 className="font-serif text-lg sm:text-xl font-medium leading-snug text-ivory-100 group-hover:text-gold-200 transition-colors">
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium leading-snug text-ivory-100 group-hover:text-gold-200 transition-colors">
                       {item.title}
                     </h3>
 
-                    <p className="mt-1 text-xs text-ivory-300 font-light line-clamp-2 leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity">
+                    <p className="mt-1.5 text-xs text-ivory-200 font-light line-clamp-2 leading-relaxed opacity-95 group-hover:opacity-100 transition-opacity">
                       {item.caption}
                     </p>
 
-                    <div className="mt-2.5 flex items-center justify-between border-t border-white/15 pt-2 text-[10px] text-gold-400/90">
+                    <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2 text-[11px] text-gold-400/90">
                       <span>{item.cohort}</span>
                       <span className="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold text-gold-300">
-                        View Full ✦
+                        View Moment ✦
                       </span>
                     </div>
                   </div>

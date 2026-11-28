@@ -36,9 +36,7 @@ export default function Home() {
         </div>
 
         {/* Real Unfiltered Sisterhood Moments & Video Reels (Client's Authentic Photos & Reels) */}
-        <div className="reveal-on-scroll">
-          <RealSisterhoodGallery />
-        </div>
+        <RealSisterhoodGallery />
 
         {/* The 4 Brand Pillars (Explore • Travel • Connect • Grow with Official Brand Badges) */}
         <div className="reveal-on-scroll">
