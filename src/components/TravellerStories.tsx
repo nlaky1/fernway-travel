@@ -102,6 +102,8 @@ export default function TravellerStories() {
                 <img
                   src={s.image}
                   alt={s.name}
+                  loading="lazy"
+                  decoding="async"
                   className="h-12 w-12 rounded-full object-cover border-2 border-gold-400 shadow-sm"
                 />
                 <div>

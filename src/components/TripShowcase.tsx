@@ -49,7 +49,7 @@ const TRIPS: Trip[] = [
     deposit: "₹8,000",
     seatsTotal: 12,
     seatsLeft: 4,
-    heroImage: "https://images.unsplash.com/photo-1626014303757-6466336e4f3a?auto=format&fit=crop&w=1000&q=80",
+    heroImage: "https://images.unsplash.com/photo-1626014303757-6466336e4f3a?auto=format&fit=crop&w=800&q=70",
     tagline: "Walk through cloud-wrapped hills, swim in glass rivers, and cross centuries-old living root bridges.",
     vibe: "Nature, Sisterhood, Hidden Cascades & Rainforest Serenity",
     fitnessLevel: "Moderate & Scenic",
@@ -123,7 +123,7 @@ const TRIPS: Trip[] = [
     deposit: "₹12,000",
     seatsTotal: 14,
     seatsLeft: 5,
-    heroImage: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1000&q=80",
+    heroImage: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=70",
     tagline: "Golden sandstone ramparts, private palace high tea, and luxury tented glamping beneath desert stars.",
     vibe: "Heritage Royalty, Starlit Glamping & Desert Luxury",
     fitnessLevel: "Easy & Relaxed",
@@ -204,7 +204,7 @@ const TRIPS: Trip[] = [
     deposit: "₹10,000",
     seatsTotal: 12,
     seatsLeft: 6,
-    heroImage: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=80",
+    heroImage: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=70",
     tagline: "Dawn floating flower markets on Dal Lake, cedarwood heritage houseboats, and alpine meadows.",
     vibe: "Alpine Bliss, Soulful Kashmiri Hospitality & Pine Meadows",
     fitnessLevel: "Easy & Relaxed",
@@ -273,7 +273,7 @@ const TRIPS: Trip[] = [
     deposit: "₹15,000",
     seatsTotal: 10,
     seatsLeft: 3,
-    heroImage: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80",
+    heroImage: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=70",
     tagline: "Tegallalang terraced paddies, sound healing at Pyramids of Chi, and private luxury pool villas.",
     vibe: "Wellness, Tropical Luxury, Coastal Sunsets & Soul Care",
     fitnessLevel: "Easy & Relaxed",
@@ -349,7 +349,7 @@ const TRIPS: Trip[] = [
     deposit: "₹10,000",
     seatsTotal: 12,
     seatsLeft: 5,
-    heroImage: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+    heroImage: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=70",
     tagline: "Cross high mountain passes, witness dawn chanting in thousand-year-old monasteries, and camp under the Milky Way.",
     vibe: "Himalayan Solitude, Ancient Monasteries & Unpolluted Skies",
     fitnessLevel: "Moderate & Scenic",
@@ -411,7 +411,7 @@ const TRIPS: Trip[] = [
     deposit: "₹15,000",
     seatsTotal: 12,
     seatsLeft: 4,
-    heroImage: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=80",
+    heroImage: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=70",
     tagline: "Overnight 5★ suite cruise among karst towers in Halong Bay, and candlelit strolls through ancient Hoi An canal bridges.",
     vibe: "Heritage Elegance, Emerald Bays & Silk Lantern Magic",
     fitnessLevel: "Easy & Relaxed",
@@ -496,6 +496,8 @@ export default function TripShowcase() {
                 <img
                   src={trip.heroImage}
                   alt={trip.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />

@@ -50,7 +50,7 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     seatsLeft: 6,
     temperature: "15°C • Crisp Mountain Air",
     vibe: "Floating lake markets, cedar heritage houseboats & pine meadows",
-    photoUrl: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=70",
     highlights: ["Dal Lake Luxury Houseboat", "Pahalgam Betaab Valley Walk", "Pampore Saffron High Tea", "Sunset Shikara Cruise"],
   },
   {
@@ -66,7 +66,7 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     seatsLeft: 4,
     temperature: "19°C • Misty Rainforest",
     vibe: "Rainforest canopy, double-decker living root bridges & glass riverboats",
-    photoUrl: "https://images.unsplash.com/photo-1626014303757-6466336e4f3a?auto=format&fit=crop&w=1600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1626014303757-6466336e4f3a?auto=format&fit=crop&w=1200&q=70",
     highlights: ["Double Decker Living Root Bridge", "Wei Sawdong 3-Tier Falls", "Dawki Transparent Waters", "Private Khasi Dinner"],
   },
   {
@@ -82,7 +82,7 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     seatsLeft: 5,
     temperature: "14°C • High Altitude Breeze",
     vibe: "Monastery prayer bells, fossil villages & crystal Himalayan skies",
-    photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=70",
     highlights: ["Key Monastery Dawn Chants", "Chandratal Crescent Lake", "Hikkim Highest Post Office", "Private Stargazing Camp"],
   },
   {
@@ -98,7 +98,7 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     seatsLeft: 5,
     temperature: "26°C • Golden Sunset",
     vibe: "Sandstone havelis, luxury desert glamping & private royal high tea",
-    photoUrl: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=70",
     highlights: ["Jaisalmer Fort Private Walk", "Sam Sand Dunes Royal Glamping", "Jodhpur Blue City Rooftops", "Campfire Kalbelia Dance"],
   },
   {
@@ -114,7 +114,7 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     seatsLeft: 3,
     temperature: "27°C • Tropical Sun",
     vibe: "Private pool villas, organic herbal spas & Indian Ocean dusk",
-    photoUrl: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=70",
     highlights: ["Ubud Sacred Sanctuary", "Sound Bath at Pyramids of Chi", "Private Luxury Pool Villa", "Jimbaran Beach Dinner"],
   },
   {
@@ -130,7 +130,7 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     seatsLeft: 4,
     temperature: "25°C • Lantern Glow",
     vibe: "Luxury Halong cruise suites & lantern-lit ancient canal walks",
-    photoUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=70",
     highlights: ["Halong Bay Luxury Suite Cruise", "Hoi An Silk Tailoring Walk", "Ba Na Hills Golden Bridge", "Hanoi Old Quarter"],
   },
 ];
@@ -138,14 +138,12 @@ export const LOCATION_SLIDES: LocationSlide[] = [
 export default function HeroBlowingPetalsSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [progress, setProgress] = useState(0);
   const [isBlowing, setIsBlowing] = useState(false);
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const petalCanvasRef = useRef<BlowingPetalCanvasHandle | null>(null);
 
   const currentSlide = LOCATION_SLIDES[currentIndex];
   const DWELL_TIME_MS = 6500;
-  const INTERVAL_STEP = 50;
 
   // Trigger the blowing gust animation and advance slide
   const triggerKissBreeze = (targetIndex?: number, openLeadModal = false) => {
@@ -168,7 +166,6 @@ export default function HeroBlowingPetalsSlider() {
       } else if (!openLeadModal) {
         setCurrentIndex((prev) => (prev + 1) % LOCATION_SLIDES.length);
       }
-      setProgress(0);
       setIsBlowing(false);
     }, 280);
   };
@@ -182,21 +179,15 @@ export default function HeroBlowingPetalsSlider() {
     triggerKissBreeze();
   };
 
-  // Auto-play interval with progress bar
+  // High-performance single-timer slide rotation (eliminates 1,200 redundant React renders/min)
   useEffect(() => {
     if (!isAutoPlaying) return;
 
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          triggerKissBreeze();
-          return 0;
-        }
-        return prev + (INTERVAL_STEP / DWELL_TIME_MS) * 100;
-      });
-    }, INTERVAL_STEP);
+    const timer = setTimeout(() => {
+      triggerKissBreeze();
+    }, DWELL_TIME_MS);
 
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, [isAutoPlaying, currentIndex]);
 
   return (
@@ -216,10 +207,10 @@ export default function HeroBlowingPetalsSlider() {
               }`}
               style={{ backgroundImage: `url(${slide.photoUrl})` }}
             >
-              {/* Lighter Theme Warm Ivory Editorial Overlays */}
+              {/* Lighter Theme Warm Ivory Editorial Overlays (GPU-friendly, no heavy blend modes) */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-[#FAF7F2]/45 lg:via-[#FAF7F2]/85 lg:to-[#FAF7F2]/30" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2] via-transparent to-[#FAF7F2]/50" />
-              <div className="absolute inset-0 bg-[#F6F1E7]/20 mix-blend-multiply" />
+              <div className="absolute inset-0 bg-[#F6F1E7]/25" />
             </div>
           ))}
         </div>
@@ -252,8 +243,11 @@ export default function HeroBlowingPetalsSlider() {
                 {/* Luxury Archway Cameo with Gold Foil Rim */}
                 <div className="relative w-56 sm:w-72 md:w-80 h-72 sm:h-96 rounded-t-full rounded-b-3xl overflow-hidden border-2 border-gold-400/80 shadow-2xl cut-paper-3 bg-white/60 backdrop-blur-sm">
                   <img
-                    src="/brand/woman_blowing_petals.jpg"
+                    src="/brand/woman_blowing_petals.webp"
                     alt="Woman gently blowing ferns and petals into the horizon"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className={`h-full w-full object-cover object-top transition-transform duration-700 ${
                       isBlowing ? "scale-105" : "group-hover:scale-102"
                     }`}
@@ -424,11 +418,17 @@ export default function HeroBlowingPetalsSlider() {
                   <ChevronLeft className="h-4 w-4" />
                 </button>
 
-                {/* Progress bar track */}
-                <div className="w-20 sm:w-32 h-1.5 bg-fern-200/50 rounded-full overflow-hidden">
+                {/* Hardware-accelerated CSS progress bar track */}
+                <div className="w-20 sm:w-32 h-1.5 bg-fern-200/50 rounded-full overflow-hidden relative">
                   <div
-                    className="h-full bg-gradient-to-r from-gold-500 to-emerald-600 transition-all duration-75"
-                    style={{ width: `${progress}%` }}
+                    key={currentIndex}
+                    className={`h-full w-full bg-gradient-to-r from-gold-500 to-emerald-600 origin-left ${
+                      isAutoPlaying ? "hero-progress-fill" : "scale-x-0"
+                    }`}
+                    style={{
+                      animationDuration: `${DWELL_TIME_MS}ms`,
+                      animationPlayState: isAutoPlaying ? "running" : "paused",
+                    }}
                   />
                 </div>
 
