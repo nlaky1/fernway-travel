@@ -262,15 +262,15 @@ export default function HeroBlowingPetalsSlider() {
                   {/* Soft gradient bottom vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-ivory-100/90 via-transparent to-transparent opacity-80" />
 
-                  {/* Interactive Button: Blow Petals to Capture Leads */}
+                  {/* Interactive Button: Blow Petals & Discover */}
                   <div className="absolute bottom-4 left-3 right-3 text-center">
                     <button
                       onClick={() => triggerKissBreeze(undefined, true)}
-                      className="group/btn relative inline-flex items-center gap-2 rounded-full bg-gold-500 px-4 py-2.5 text-xs font-semibold text-fern-950 shadow-lg hover:bg-gold-400 active:scale-95 transition-all border border-gold-300"
-                      title="Blow Petals & Claim ₹3,000 Sisterhood Voucher"
+                      className="group/btn relative inline-flex items-center gap-2 rounded-full bg-gold-500 px-4 py-2.5 text-xs font-semibold text-fern-950 shadow-lg hover:bg-gold-400 active:scale-95 transition-all border border-gold-300 cursor-pointer"
+                      title="Blow Petals & Discover Curated Journeys"
                     >
                       <Wind className="h-4 w-4 animate-spin text-fern-900" />
-                      <span>Blow Petals &amp; Capture Lead</span>
+                      <span>Blow Petals &amp; Discover</span>
                       <span className="text-fern-950 font-bold">✦</span>
                     </button>
                   </div>

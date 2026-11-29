@@ -94,7 +94,7 @@ export default function LeadCaptureModal({
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-gold-400 animate-ping" />
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gold-300 font-semibold">
-              ✦ Blow Petal • Sisterhood Privilege ✦
+              ✦ VIP Sisterhood Privilege ✦
             </span>
           </div>
           <button

@@ -100,11 +100,11 @@ export default function Navbar() {
           <div className="hidden sm:flex items-center gap-2.5">
             <button
               onClick={() => setIsLeadModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white/95 px-3.5 py-2 text-xs font-semibold text-fern-900 hover:bg-gold-500 hover:text-fern-950 transition-all shadow-sm"
-              title="Blow a Petal to receive early bird perks"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white/95 px-3.5 py-2 text-xs font-semibold text-fern-900 hover:bg-gold-500 hover:text-fern-950 transition-all shadow-sm cursor-pointer"
+              title="Claim ₹3,000 Early Bird Sisterhood Privilege"
             >
-              <Wind className="h-3.5 w-3.5 text-gold-600" />
-              <span>Blow Petal</span>
+              <Gift className="h-3.5 w-3.5 text-gold-600" />
+              <span>Claim ₹3k Off</span>
             </button>
 
             <a
@@ -202,10 +202,10 @@ export default function Navbar() {
                     setMobileMenuOpen(false);
                     setIsLeadModalOpen(true);
                   }}
-                  className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3 text-xs font-semibold text-fern-950 shadow-md"
+                  className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3 text-xs font-semibold text-fern-950 shadow-md cursor-pointer"
                 >
-                  <Wind className="h-4 w-4" />
-                  <span>Blow Petal &amp; Claim ₹3,000 Voucher</span>
+                  <Gift className="h-4 w-4" />
+                  <span>Claim ₹3,000 Early Bird Voucher</span>
                 </button>
 
                 <a
