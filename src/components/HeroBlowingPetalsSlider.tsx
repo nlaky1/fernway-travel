@@ -192,7 +192,7 @@ export default function HeroBlowingPetalsSlider() {
 
   return (
     <>
-      <section className="relative min-h-[96vh] lg:min-h-screen w-full overflow-hidden bg-ivory-100 text-fern-950 flex flex-col justify-between pt-28 sm:pt-36 lg:pt-40 pb-8 sm:pb-12 transition-colors duration-700">
+      <section className="relative min-h-[96vh] lg:min-h-screen w-full overflow-hidden bg-ivory-100 text-fern-950 flex flex-col justify-between pt-24 sm:pt-32 lg:pt-36 pb-6 sm:pb-10 transition-colors duration-700">
         {/* 
           ========================================================================
           1. THE FULL BLEED BACKGROUND SLIDER (Sun-Drenched Panoramas)
@@ -224,13 +224,33 @@ export default function HeroBlowingPetalsSlider() {
 
         {/* 
           ========================================================================
-          3. HERO MAIN STAGE: Woman Blowing Petals (Left) + Editorial Content (Right)
+          3. HERO MAIN STAGE: Woman Blowing Petals + Editorial Content & Boarding Pass
           ========================================================================
         */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20 my-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          {/* Mobile-Only Top Hook: Headline & Category Tag (visible on <lg only) */}
+          <div className="lg:hidden flex flex-col items-center text-center px-2 mb-3.5 space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-white/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-fern-800 shadow-sm">
+              <span className="flex h-1.5 w-1.5 rounded-full bg-gold-500 animate-pulse" />
+              <span>Curated Women-Only Travel Collective</span>
+              <span className="text-gold-500">✦</span>
+              <span className="text-fern-600 font-normal">Max 14</span>
+            </div>
+
+            <h1 className="font-serif text-2xl sm:text-3xl font-normal leading-[1.14] tracking-tight text-fern-950">
+              Travel Freely.{" "}
+              <span className="italic font-light text-gold-600">Travel Safely.</span>{" "}
+              Travel in Style.
+            </h1>
+
+            <p className="text-[11px] sm:text-xs text-fern-800/85 font-light max-w-sm leading-relaxed">
+              Thoughtfully curated boutique journeys for women who’d rather not put their dreams on hold. Small sisterhood cohorts of 8 to 14.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
             
-            {/* LEFT: The Woman Blowing Ferns & Petals */}
+            {/* The Woman Blowing Ferns & Petals */}
             <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
               <div className="relative group">
                 {/* Outer Golden Aura Glow */}
@@ -241,7 +261,7 @@ export default function HeroBlowingPetalsSlider() {
                 />
 
                 {/* Luxury Archway Cameo with Gold Foil Rim */}
-                <div className="relative w-56 sm:w-72 md:w-80 h-72 sm:h-96 rounded-t-full rounded-b-3xl overflow-hidden border-2 border-gold-400/80 shadow-2xl cut-paper-3 bg-white/60 backdrop-blur-sm">
+                <div className="relative w-44 sm:w-64 md:w-80 h-56 sm:h-80 md:h-96 rounded-t-full rounded-b-3xl overflow-hidden border-2 border-gold-400/80 shadow-2xl cut-paper-3 bg-white/60 backdrop-blur-sm">
                   <img
                     src="/brand/woman_blowing_petals.webp"
                     alt="Woman gently blowing ferns and petals into the horizon"
@@ -257,13 +277,13 @@ export default function HeroBlowingPetalsSlider() {
                   <div className="absolute inset-0 bg-gradient-to-t from-ivory-100/90 via-transparent to-transparent opacity-80" />
 
                   {/* Interactive Button: Blow Petals & Discover */}
-                  <div className="absolute bottom-3 sm:bottom-4 left-3 right-3 text-center">
+                  <div className="absolute bottom-2.5 sm:bottom-4 left-2.5 right-2.5 sm:left-3 sm:right-3 text-center">
                     <button
                       onClick={() => triggerKissBreeze(undefined, true)}
-                      className="group/btn relative inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gold-500 px-3.5 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-fern-950 shadow-lg hover:bg-gold-400 active:scale-95 transition-all border border-gold-300 cursor-pointer"
+                      className="group/btn relative inline-flex items-center gap-1 sm:gap-2 rounded-full bg-gold-500 px-3 sm:px-4 py-1.5 sm:py-2.5 text-[10px] sm:text-xs font-semibold text-fern-950 shadow-lg hover:bg-gold-400 active:scale-95 transition-all border border-gold-300 cursor-pointer"
                       title="Blow Petals & Discover Curated Journeys"
                     >
-                      <Wind className="h-3.5 w-3.5 sm:h-4 sm:w-4 animate-spin text-fern-900" />
+                      <Wind className="h-3 w-3 sm:h-4 sm:w-4 animate-spin text-fern-900" />
                       <span>Blow Petals &amp; Discover</span>
                       <span className="text-fern-950 font-bold">✦</span>
                     </button>
@@ -271,43 +291,44 @@ export default function HeroBlowingPetalsSlider() {
                 </div>
 
                 {/* Reassuring Sisterhood Tag */}
-                <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs text-fern-800 border border-gold-500/30 shadow-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-gold-500 flex-shrink-0" />
+                <div className="mt-2.5 sm:mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-xs text-fern-800 border border-gold-500/30 shadow-sm">
+                  <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-gold-500 flex-shrink-0" />
                   <span className="font-medium">Solo, Not Alone • Small Cohorts of 8 to 14</span>
                 </div>
               </div>
             </div>
 
-            {/* RIGHT: Editorial Headline & Floating Destination Boarding Pass */}
-            <div className="lg:col-span-7 flex flex-col items-start space-y-4 sm:space-y-6">
-              {/* Top Category Tag */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-white/90 px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-fern-800 backdrop-blur-md shadow-sm">
-                <span className="flex h-1.5 w-1.5 rounded-full bg-gold-500 animate-pulse" />
-                <span>Curated Women-Only Travel Collective</span>
-                <span className="text-gold-500">✦</span>
-                <span className="text-fern-600 font-normal hidden sm:inline">Max 14 Guests</span>
+            {/* Desktop Headline & Floating Destination Boarding Pass */}
+            <div className="lg:col-span-7 flex flex-col items-start space-y-3.5 sm:space-y-6">
+              {/* Desktop-Only Category Tag & Headline */}
+              <div className="hidden lg:flex flex-col items-start space-y-4">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-white/90 px-3.5 sm:px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-fern-800 backdrop-blur-md shadow-sm">
+                  <span className="flex h-1.5 w-1.5 rounded-full bg-gold-500 animate-pulse" />
+                  <span>Curated Women-Only Travel Collective</span>
+                  <span className="text-gold-500">✦</span>
+                  <span className="text-fern-600 font-normal">Max 14 Guests</span>
+                </div>
+
+                <h1 className="font-serif text-5xl lg:text-6xl font-normal leading-[1.08] tracking-tight text-fern-950">
+                  Travel Freely. <br />
+                  <span className="italic font-light text-gold-600">Travel Safely.</span>{" "}
+                  Travel in Style.
+                </h1>
+
+                <p className="text-sm lg:text-base text-fern-800/90 font-light max-w-xl leading-relaxed">
+                  Thoughtfully curated journeys for women who’d rather not put their dreams on hold. 
+                  Handpicked boutique stays, certified female tour leaders, and small sisterhood cohorts of 8 to 14.
+                </p>
               </div>
 
-              {/* Editorial Title */}
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] sm:leading-[1.08] tracking-tight text-fern-950">
-                Travel Freely. <br />
-                <span className="italic font-light text-gold-600">Travel Safely.</span>{" "}
-                Travel in Style.
-              </h1>
-
-              <p className="text-xs sm:text-sm lg:text-base text-fern-800/90 font-light max-w-xl leading-relaxed">
-                Thoughtfully curated journeys for women who’d rather not put their dreams on hold. 
-                Handpicked boutique stays, certified female tour leaders, and small sisterhood cohorts of 8 to 14.
-              </p>
-
               {/* FLOATING LOCATION BOARDING PASS */}
-              <div className="w-full max-w-xl rounded-2xl bg-white/95 backdrop-blur-xl border border-gold-500/30 p-4 sm:p-6 shadow-2xl cut-paper-2 text-fern-950">
+              <div className="w-full max-w-xl rounded-2xl bg-white/95 backdrop-blur-xl border border-gold-500/30 p-3.5 sm:p-6 shadow-2xl cut-paper-2 text-fern-950">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/15 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3">
-                  <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-mono uppercase tracking-wider text-gold-700 font-semibold">
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-gold-700 font-semibold">
                     <MapPin className="h-3.5 w-3.5 text-gold-600" />
                     <span>{currentSlide.name}</span>
                     <span className="text-fern-300">•</span>
-                    <span className="truncate max-w-[140px] sm:max-w-none">{currentSlide.stateOrCountry}</span>
+                    <span className="truncate max-w-[130px] sm:max-w-none">{currentSlide.stateOrCountry}</span>
                   </div>
                   <div className="flex items-center gap-2 sm:gap-3">
                     <span className="rounded-full bg-sage-100 text-sage-800 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium border border-sage-200">
@@ -318,16 +339,16 @@ export default function HeroBlowingPetalsSlider() {
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-fern-950">
+                  <h3 className="font-serif text-lg sm:text-2xl font-medium text-fern-950">
                     {currentSlide.tagline}
                   </h3>
-                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-fern-700 font-light leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {currentSlide.description}
                   </p>
                 </div>
 
                 {/* Highlights tags */}
-                <div className="mt-3 flex flex-wrap gap-1 sm:gap-1.5">
+                <div className="mt-2.5 sm:mt-3 flex flex-wrap gap-1 sm:gap-1.5">
                   {currentSlide.highlights.slice(0, 3).map((h, i) => (
                     <span
                       key={i}
@@ -340,16 +361,16 @@ export default function HeroBlowingPetalsSlider() {
                 </div>
 
                 {/* Pricing, Seats & CTAs - Stacked & Touch-Friendly on Mobile */}
-                <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gold-500/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="mt-3.5 sm:mt-5 pt-3 sm:pt-4 border-t border-gold-500/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                   <div>
                     <span className="text-[10px] text-fern-600 uppercase tracking-wider block font-medium">
                       All-Inclusive Package • {currentSlide.dates}
                     </span>
                     <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-2xl font-bold text-fern-950">
+                      <span className="font-serif text-xl sm:text-2xl font-bold text-fern-950">
                         {currentSlide.price}
                       </span>
-                      <span className="rounded-full bg-gold-100 text-gold-800 px-2.5 py-0.5 text-[10px] font-semibold border border-gold-300">
+                      <span className="rounded-full bg-gold-100 text-gold-800 px-2 sm:px-2.5 py-0.5 text-[10px] font-semibold border border-gold-300">
                         Only {currentSlide.seatsLeft} spots left
                       </span>
                     </div>
@@ -358,7 +379,7 @@ export default function HeroBlowingPetalsSlider() {
                   <div className="flex items-center gap-2 w-full sm:w-auto">
                     <button
                       onClick={() => triggerKissBreeze(undefined, true)}
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gold-500 px-3.5 sm:px-4 py-2.5 text-xs font-semibold text-fern-950 shadow-md hover:bg-gold-400 transition-all hover:scale-102 border border-gold-300 cursor-pointer"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gold-500 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-fern-950 shadow-md hover:bg-gold-400 transition-all hover:scale-102 border border-gold-300 cursor-pointer"
                     >
                       <Gift className="h-3.5 w-3.5 text-fern-900" />
                       <span>Claim ₹3k Voucher</span>
@@ -368,7 +389,7 @@ export default function HeroBlowingPetalsSlider() {
                       href={getWhatsAppLink(`Hi Pallavi, I saw the ${currentSlide.name} journey on Fernway and would love to reserve a seat for ${currentSlide.dates}!`)}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-700 px-3.5 sm:px-4 py-2.5 text-xs font-semibold text-white shadow-md hover:bg-emerald-800 transition-all hover:scale-102"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-700 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-white shadow-md hover:bg-emerald-800 transition-all hover:scale-102"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>WhatsApp</span>

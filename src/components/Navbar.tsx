@@ -32,9 +32,12 @@ export default function Navbar() {
       <div className="fixed top-0 left-0 right-0 z-40">
         {/* Top Sisterhood Announcement Ticker */}
         <div className="bg-fern-900 text-ivory-100 text-[10px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 text-center border-b border-gold-500/20">
-          <div className="container mx-auto flex items-center justify-center gap-2 sm:gap-3">
+          <div className="container mx-auto flex items-center justify-center gap-1.5 sm:gap-3">
             <span className="flex h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse flex-shrink-0" />
-            <span className="font-light tracking-wider truncate sm:overflow-visible">
+            <span className="font-light tracking-wider sm:hidden">
+              🌸 2026 Sisterhood Departures Open • <strong className="font-medium text-gold-300">Max 14 Women</strong>
+            </span>
+            <span className="font-light tracking-wider hidden sm:inline">
               🌸 2026 Sisterhood: <strong className="font-medium text-gold-300">Kashmir, Meghalaya &amp; Spiti</strong> Open • Max 14
             </span>
             <span className="hidden md:inline text-gold-400">✦</span>
