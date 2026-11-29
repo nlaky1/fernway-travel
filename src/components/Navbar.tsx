@@ -20,208 +20,221 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Sisterhood Announcement Ticker */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-fern-900 text-ivory-100 text-[11px] sm:text-xs py-2 px-4 text-center border-b border-gold-500/20">
-        <div className="container mx-auto flex items-center justify-center gap-3">
-          <span className="flex h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse" />
-          <span className="font-light tracking-wider">
-            🌸 2026 Sisterhood Departures: <strong className="font-medium text-gold-300">Kashmir, Meghalaya &amp; Spiti</strong> Now Open • Max 14 Women
-          </span>
-          <span className="hidden md:inline text-gold-400">✦</span>
-          <button
-            onClick={() => setIsLeadModalOpen(true)}
-            className="hidden sm:inline-flex items-center gap-1 font-medium text-gold-300 hover:text-white underline underline-offset-2 ml-1 cursor-pointer"
-          >
-            <Gift className="h-3 w-3 inline text-gold-300" />
-            <span>Claim ₹3,000 Early Bird Voucher →</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <header
-        className={`fixed top-8 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "bg-[#FAF7F2]/95 backdrop-blur-md shadow-md py-3 border-b border-gold-500/25 text-fern-900"
-            : "bg-[#FAF7F2]/90 backdrop-blur-md py-3.5 border-b border-gold-500/20 text-fern-900"
-        }`}
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo & Emblem Lockup */}
-          <a href="#" className="flex items-center gap-3 group">
-            {/* Official Fernway Brand Emblem */}
-            <div className="relative flex h-11 sm:h-12 w-11 sm:w-12 items-center justify-center rounded-full bg-white border border-gold-500/40 shadow-sm transition-transform group-hover:scale-105 overflow-hidden p-0.5">
-              <img
-                src="/brand/fernway_emblem.webp"
-                alt="Fernway Emblem"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl sm:text-2xl font-semibold tracking-wider text-fern-950 group-hover:text-gold-700 transition-colors">
-                FERNWAY
-              </span>
-              <span className="text-[9px] font-medium tracking-[0.22em] uppercase text-gold-700">
-                Women Who Wander
-              </span>
-            </div>
-          </a>
-
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-xs font-medium uppercase tracking-wider text-fern-800">
-            <a href="#trips" className="hover:text-gold-600 transition-colors">
-              Journeys
-            </a>
-            <a href="#pillars" className="hover:text-gold-600 transition-colors">
-              The 4 Pillars
-            </a>
-            <a href="#story" className="hover:text-gold-600 transition-colors">
-              Meet Pallavi
-            </a>
-            <a href="#safety" className="hover:text-gold-600 transition-colors flex items-center gap-1">
-              <Shield className="h-3 w-3 text-gold-600" />
-              <span>Safety Charter</span>
-            </a>
-            <a href="#how-it-works" className="hover:text-gold-600 transition-colors">
-              How It Works
-            </a>
-            <a href="#real-moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold flex items-center gap-1">
-              <span>✦ Real Moments</span>
-            </a>
-            <a href="#stories" className="hover:text-gold-600 transition-colors">
-              Sisterhood Stories
-            </a>
-            <a href="#faq" className="hover:text-gold-600 transition-colors">
-              FAQ
-            </a>
-          </nav>
-
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2.5">
+      {/* Unified Fixed Navbar & Ticker Container to prevent mobile overlap */}
+      <div className="fixed top-0 left-0 right-0 z-40">
+        {/* Top Sisterhood Announcement Ticker */}
+        <div className="bg-fern-900 text-ivory-100 text-[10px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 text-center border-b border-gold-500/20">
+          <div className="container mx-auto flex items-center justify-center gap-2 sm:gap-3">
+            <span className="flex h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse flex-shrink-0" />
+            <span className="font-light tracking-wider truncate sm:overflow-visible">
+              🌸 2026 Sisterhood: <strong className="font-medium text-gold-300">Kashmir, Meghalaya &amp; Spiti</strong> Open • Max 14
+            </span>
+            <span className="hidden md:inline text-gold-400">✦</span>
             <button
               onClick={() => setIsLeadModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white/95 px-3.5 py-2 text-xs font-semibold text-fern-900 hover:bg-gold-500 hover:text-fern-950 transition-all shadow-sm cursor-pointer"
-              title="Claim ₹3,000 Early Bird Sisterhood Privilege"
+              className="hidden sm:inline-flex items-center gap-1 font-medium text-gold-300 hover:text-white underline underline-offset-2 ml-1 cursor-pointer"
             >
-              <Gift className="h-3.5 w-3.5 text-gold-600" />
-              <span>Claim ₹3k Off</span>
+              <Gift className="h-3 w-3 inline text-gold-300" />
+              <span>Claim ₹3,000 Early Bird Voucher →</span>
             </button>
-
-            <a
-              href="#quiz"
-              className="rounded-full border border-fern-800/20 bg-white/90 backdrop-blur-sm px-3.5 py-2 text-xs font-medium text-fern-800 hover:bg-fern-100 transition-all shadow-sm"
-            >
-              Match Trip
-            </a>
-
-            <a
-              href={getWhatsAppLink()}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-emerald-800 transition-all hover:scale-105"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>Chat on WhatsApp</span>
-            </a>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-fern-950 focus:outline-none"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
         </div>
 
-        {/* Mobile Flyout Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#FAF7F2] border-b border-gold-500/30 px-6 py-6 shadow-xl animate-in slide-in-from-top-4 duration-300">
-            <div className="flex flex-col space-y-4 text-sm font-medium text-fern-900">
-              <a
-                href="#trips"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
-              >
-                Upcoming Journeys
+        {/* Main Navigation Bar */}
+        <header
+          className={`transition-all duration-300 ${
+            scrolled
+              ? "bg-[#FAF7F2]/95 backdrop-blur-md shadow-md py-2.5 sm:py-3 border-b border-gold-500/25 text-fern-900"
+              : "bg-[#FAF7F2]/90 backdrop-blur-md py-3 sm:py-3.5 border-b border-gold-500/20 text-fern-900"
+          }`}
+        >
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            {/* Logo & Emblem Lockup */}
+            <a href="#" className="flex items-center gap-2.5 sm:gap-3 group">
+              {/* Official Fernway Brand Emblem */}
+              <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white border border-gold-500/40 shadow-sm transition-transform group-hover:scale-105 overflow-hidden p-0.5 flex-shrink-0">
+                <img
+                  src="/brand/fernway_emblem.webp"
+                  alt="Fernway Emblem"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-fern-950 group-hover:text-gold-700 transition-colors leading-none">
+                  FERNWAY
+                </span>
+                <span className="text-[8px] sm:text-[9px] font-medium tracking-[0.22em] uppercase text-gold-700 mt-1">
+                  Women Who Wander
+                </span>
+              </div>
+            </a>
+
+            {/* Desktop Nav Links */}
+            <nav className="hidden lg:flex items-center gap-6 text-xs font-medium uppercase tracking-wider text-fern-800">
+              <a href="#trips" className="hover:text-gold-600 transition-colors">
+                Journeys
               </a>
-              <a
-                href="#pillars"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
-              >
-                The 4 Pillars (Explore, Travel, Connect, Grow)
+              <a href="#pillars" className="hover:text-gold-600 transition-colors">
+                The 4 Pillars
               </a>
-              <a
-                href="#story"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
-              >
-                Meet Founder Pallavi
+              <a href="#story" className="hover:text-gold-600 transition-colors">
+                Meet Pallavi
               </a>
-              <a
-                href="#safety"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
-              >
-                Safety Charter &amp; Vetted Hotels
+              <a href="#safety" className="hover:text-gold-600 transition-colors flex items-center gap-1">
+                <Shield className="h-3 w-3 text-gold-600" />
+                <span>Safety Charter</span>
               </a>
-              <a
-                href="#real-moments"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1 font-semibold text-gold-700"
-              >
-                ✦ Real Traveler Moments (Photo/Video)
-              </a>
-              <a
-                href="#how-it-works"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
-              >
+              <a href="#how-it-works" className="hover:text-gold-600 transition-colors">
                 How It Works
               </a>
-              <a
-                href="#stories"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
-              >
+              <a href="#real-moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold flex items-center gap-1">
+                <span>✦ Real Moments</span>
+              </a>
+              <a href="#stories" className="hover:text-gold-600 transition-colors">
                 Sisterhood Stories
               </a>
-              <a
-                href="#faq"
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gold-600 py-1"
+              <a href="#faq" className="hover:text-gold-600 transition-colors">
+                FAQ
+              </a>
+            </nav>
+
+            {/* Action CTAs */}
+            <div className="hidden sm:flex items-center gap-2.5">
+              <button
+                onClick={() => setIsLeadModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white/95 px-3.5 py-2 text-xs font-semibold text-fern-900 hover:bg-gold-500 hover:text-fern-950 transition-all shadow-sm cursor-pointer"
+                title="Claim ₹3,000 Early Bird Sisterhood Privilege"
               >
-                Frequently Asked Questions
+                <Gift className="h-3.5 w-3.5 text-gold-600" />
+                <span>Claim ₹3k Off</span>
+              </button>
+
+              <a
+                href="#quiz"
+                className="rounded-full border border-fern-800/20 bg-white/90 backdrop-blur-sm px-3.5 py-2 text-xs font-medium text-fern-800 hover:bg-fern-100 transition-all shadow-sm"
+              >
+                Match Trip
               </a>
 
-              <div className="pt-4 border-t border-gold-500/20 flex flex-col gap-3">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsLeadModalOpen(true);
-                  }}
-                  className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3 text-xs font-semibold text-fern-950 shadow-md cursor-pointer"
-                >
-                  <Gift className="h-4 w-4" />
-                  <span>Claim ₹3,000 Early Bird Voucher</span>
-                </button>
+              <a
+                href={getWhatsAppLink()}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-emerald-800 transition-all hover:scale-105"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
 
-                <a
-                  href={getWhatsAppLink()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-full bg-emerald-700 py-3 text-xs font-semibold text-white shadow-md"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Talk with Pallavi on WhatsApp ({SITE_CONFIG.phone.display})</span>
-                </a>
-              </div>
+            {/* Mobile Actions: Claim + Menu */}
+            <div className="flex lg:hidden items-center gap-2">
+              <button
+                onClick={() => setIsLeadModalOpen(true)}
+                className="inline-flex items-center gap-1 rounded-full bg-gold-500/90 px-3 py-1.5 text-[11px] font-semibold text-fern-950 shadow-sm border border-gold-400"
+              >
+                <Gift className="h-3 w-3 text-fern-900" />
+                <span>₹3,000 Off</span>
+              </button>
+
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 text-fern-950 focus:outline-none min-h-[40px] min-w-[40px] flex items-center justify-center"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
             </div>
           </div>
-        )}
-      </header>
+
+          {/* Mobile Flyout Drawer */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden bg-[#FAF7F2] border-b border-gold-500/30 px-5 py-6 shadow-2xl max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-300">
+              <div className="flex flex-col space-y-3.5 text-sm font-medium text-fern-900">
+                <a
+                  href="#trips"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  Upcoming Journeys
+                </a>
+                <a
+                  href="#pillars"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  The 4 Pillars (Explore, Travel, Connect, Grow)
+                </a>
+                <a
+                  href="#story"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  Meet Founder Pallavi
+                </a>
+                <a
+                  href="#safety"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  Safety Charter &amp; Vetted Stays
+                </a>
+                <a
+                  href="#real-moments"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1 font-semibold text-gold-700"
+                >
+                  ✦ Real Traveler Moments (Photo/Video)
+                </a>
+                <a
+                  href="#how-it-works"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  How It Works
+                </a>
+                <a
+                  href="#stories"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  Sisterhood Stories
+                </a>
+                <a
+                  href="#faq"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  Frequently Asked Questions
+                </a>
+
+                <div className="pt-4 border-t border-gold-500/20 flex flex-col gap-3">
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setIsLeadModalOpen(true);
+                    }}
+                    className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3 text-xs font-semibold text-fern-950 shadow-md cursor-pointer"
+                  >
+                    <Gift className="h-4 w-4" />
+                    <span>Claim ₹3,000 Early Bird Voucher</span>
+                  </button>
+
+                  <a
+                    href={getWhatsAppLink()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-emerald-700 py-3 text-xs font-semibold text-white shadow-md"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Talk with Pallavi ({SITE_CONFIG.phone.display})</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+        </header>
+      </div>
 
       {/* Global Lead Capture Modal */}
       <LeadCaptureModal
