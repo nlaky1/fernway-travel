@@ -196,6 +196,98 @@ const GALLERY_ITEMS: GalleryItem[] = [
       "Standing tall along the water crest, celebrating courage and the freedom to fly high — the very heartbeat of the Fernway leaf.",
     cohort: "Sisterhood Reflections • 2026",
   },
+  {
+    id: "pachmarhi-mpt-tour-video",
+    type: "video",
+    title: "Pachmarhi MPT Heritage Retreat",
+    location: "Pachmarhi, Madhya Pradesh",
+    category: "style",
+    categoryLabel: "Video Reel 🎬",
+    src: "/real-travelers/videos/pachmarhi_mpt_tour.mp4",
+    thumbSrc: "/real-travelers/pachmarhi_mpt_cottage.webp",
+    posterSrc: "/real-travelers/pachmarhi_mpt_tour_poster.webp",
+    videoDuration: "0:18",
+    aspectRatio: "portrait",
+    caption:
+      "Step inside our curated MPT heritage cottages in Pachmarhi — shaded sal lawns, Gond art dining courtyards, and serene mornings.",
+    cohort: "Pachmarhi • 15–18 Dec 2026",
+  },
+  {
+    id: "gandhisagar-mpt-video",
+    type: "video",
+    title: "Gandhi Sagar Hidden Gem",
+    location: "Gandhi Sagar, Madhya Pradesh",
+    category: "mist",
+    categoryLabel: "Video Reel 🎬",
+    src: "/real-travelers/videos/gandhisagar_mpt_resort.mp4",
+    thumbSrc: "/real-travelers/gandhisagar_mpt_resort_poster.webp",
+    posterSrc: "/real-travelers/gandhisagar_mpt_resort_poster.webp",
+    videoDuration: "0:14",
+    aspectRatio: "portrait",
+    caption:
+      "An exclusive lakeside MPT sanctuary overlooking the Gandhi Sagar backwaters — peaceful twilight walks and forest air.",
+    cohort: "Gandhi Sagar • 19–22 Jan 2027",
+  },
+  {
+    id: "goa-sunset-video",
+    type: "video",
+    title: "Goa Golden Hour & Palms",
+    location: "South Goa, India",
+    category: "style",
+    categoryLabel: "Video Reel 🎬",
+    src: "/real-travelers/videos/goa_sunset_beach.mp4",
+    thumbSrc: "/real-travelers/goa_sunset_beach_poster.webp",
+    posterSrc: "/real-travelers/goa_sunset_beach_poster.webp",
+    videoDuration: "0:07",
+    aspectRatio: "landscape",
+    caption:
+      "Unhurried coastal sunsets under swaying palms in South Goa — Latin quarter mornings and private sunset sails.",
+    cohort: "Goa Coastal • 15–19 Feb 2027",
+  },
+  {
+    id: "vietnam-halong-video",
+    type: "video",
+    title: "Halong Bay Emerald Karsts",
+    location: "Halong Bay, Vietnam",
+    category: "mist",
+    categoryLabel: "Video Reel 🎬",
+    src: "/real-travelers/videos/vietnam_halong_cruise.mp4",
+    thumbSrc: "/real-travelers/vietnam_halong_cruise_poster.webp",
+    posterSrc: "/real-travelers/vietnam_halong_cruise_poster.webp",
+    videoDuration: "0:10",
+    aspectRatio: "landscape",
+    caption:
+      "Sailing past towering limestone karsts and jade waters in Vietnam before lantern-lit evenings in Hoi An.",
+    cohort: "Vietnam Heritage • 14–20 Mar 2027",
+  },
+  {
+    id: "pachmarhi-suite-gond",
+    type: "image",
+    title: "Four-Poster Gond Art Suite",
+    location: "Pachmarhi, Madhya Pradesh",
+    category: "style",
+    categoryLabel: "Boutique Luxury",
+    src: "/real-travelers/pachmarhi_mpt_suite.webp",
+    thumbSrc: "/real-travelers/pachmarhi_mpt_suite.webp",
+    aspectRatio: "landscape",
+    caption:
+      "Sun-drenched four-poster rooms adorned with authentic Madhya Pradesh Gond folk art — thoughtfully audited for women's comfort.",
+    cohort: "Pachmarhi • 15–18 Dec 2026",
+  },
+  {
+    id: "pachmarhi-twilight-cottages",
+    type: "image",
+    title: "Twilight Lawns at MPT Resort",
+    location: "Pachmarhi, Madhya Pradesh",
+    category: "style",
+    categoryLabel: "Boutique Luxury",
+    src: "/real-travelers/pachmarhi_mpt_cottage.webp",
+    thumbSrc: "/real-travelers/pachmarhi_mpt_cottage.webp",
+    aspectRatio: "portrait",
+    caption:
+      "Warm verandah lights, colonial red-roofed bungalows, and quiet evening chai sessions after exploring Dhoopgarh & Bee Falls.",
+    cohort: "Pachmarhi • 15–18 Dec 2026",
+  },
 ];
 
 type CategoryFilter = "all" | "kashmir" | "mist" | "adventure" | "style" | "video";
@@ -266,12 +358,12 @@ export default function RealSisterhoodGallery() {
         {/* Filter Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
           {[
-            { id: "all", label: "All Unfiltered Moments (11)" },
-            { id: "video", label: "🎬 Live Video Reels (3)" },
-            { id: "kashmir", label: "🌸 Kashmir & Alpine" },
-            { id: "mist", label: "🌿 Mist & Sacred Lakes" },
+            { id: "all", label: `All Unfiltered Moments (${GALLERY_ITEMS.length})` },
+            { id: "video", label: `🎬 Live Video Reels (${GALLERY_ITEMS.filter((i) => i.type === "video").length})` },
+            { id: "kashmir", label: "🌸 Alpine & Meadows" },
+            { id: "mist", label: "🌿 Mist, Lakes & Karsts" },
             { id: "adventure", label: "🚙 4x4 Safari & Roadtrips" },
-            { id: "style", label: "✨ Boutique Stays & Soirées" },
+            { id: "style", label: "✨ MPT Heritage, Goa & Soirées" },
           ].map((tab) => {
             const isActive = filter === tab.id;
             return (

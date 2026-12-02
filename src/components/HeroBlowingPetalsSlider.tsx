@@ -38,100 +38,116 @@ export interface LocationSlide {
 
 export const LOCATION_SLIDES: LocationSlide[] = [
   {
-    id: "kashmir",
-    name: "Kashmir Paradise",
-    stateOrCountry: "Himalayas, India",
-    tagline: "Shikaras, Saffron Valleys & Pine Serenity",
+    id: "pachmarhi",
+    name: "Pachmarhi",
+    stateOrCountry: "Madhya Pradesh • From Bhopal",
+    tagline: "Queen of Satpura, Waterfalls & MPT Heritage",
     description:
-      "Dawn floating flower markets on Dal Lake, hand-carved cedarwood heritage houseboats, and alpine meadow horse trails in Pahalgam.",
-    dates: "May 10 – 15, 2026",
-    price: "₹39,500",
-    deposit: "₹10,000",
+      "Starting from Bhopal, unwind at heritage MPT cottages surrounded by ancient sal forests, trek to Bee Falls, watch golden sunsets at Dhoopgarh, and explore Pandava Caves.",
+    dates: "15 – 18 Dec 2026",
+    price: "₹18,500",
+    deposit: "₹5,000",
     seatsLeft: 6,
-    temperature: "15°C • Crisp Mountain Air",
-    vibe: "Floating lake markets, cedar heritage houseboats & pine meadows",
-    photoUrl: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=70",
-    highlights: ["Dal Lake Luxury Houseboat", "Pahalgam Betaab Valley Walk", "Pampore Saffron High Tea", "Sunset Shikara Cruise"],
+    temperature: "16°C • Satpura Mist",
+    vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Heritage Stays",
+    photoUrl: "/real-travelers/pachmarhi_mpt_cottage.webp",
+    highlights: ["Bee Falls & Silver Falls", "Dhoopgarh Sunset Point", "Pandava Caves & Jatashankar", "MPT Heritage Cottage Stay"],
   },
   {
-    id: "meghalaya",
-    name: "Meghalaya Living Cascades",
-    stateOrCountry: "Northeast India",
-    tagline: "The Living Mist & Sacred Cascades",
+    id: "gandhi-sagar",
+    name: "Gandhi Sagar",
+    stateOrCountry: "Madhya Pradesh • From Bhopal",
+    tagline: "Backwaters, Ancient Rock Art & Forest Retreat",
     description:
-      "Trek through ancient rainforest canopies, stand beneath Nohkalikai Falls, and swim in the crystal-glass waters of the Umngot River.",
-    dates: "April 18 – 23, 2026",
-    price: "₹36,500",
+      "Starting from Bhopal, escape to the serene Gandhi Sagar backwaters, stay at the hidden-gem MPT Resort, and discover prehistoric Chaturbhuj Nala rock paintings and Hinglajgarh Fort.",
+    dates: "19 – 22 Jan 2027",
+    price: "₹19,500",
+    deposit: "₹5,000",
+    seatsLeft: 5,
+    temperature: "18°C • Lakeside Breeze",
+    vibe: "Gandhi Sagar Dam Backwaters, Rock Art & MPT Forest Resort",
+    photoUrl: "/real-travelers/gandhisagar_mpt_resort_poster.webp",
+    highlights: ["Gandhi Sagar Dam Backwaters", "Chaturbhuj Nala Rock Art", "Hinglajgarh Fort", "MPT Lakeside Resort"],
+  },
+  {
+    id: "goa",
+    name: "Goa Coastal",
+    stateOrCountry: "West Coast, India",
+    tagline: "Latin Quarters, Secret Coves & Sunset Sails",
+    description:
+      "Stroll through pastel-painted Fontainhas in Panjim, unwind on tranquil South Goa beaches, explore Old Goa heritage cathedrals, and toast sunsets on a private Mandovi cruise.",
+    dates: "15 – 19 Feb 2027",
+    price: "₹28,500",
     deposit: "₹8,000",
     seatsLeft: 4,
-    temperature: "19°C • Misty Rainforest",
-    vibe: "Rainforest canopy, double-decker living root bridges & glass riverboats",
-    photoUrl: "https://images.unsplash.com/photo-1626014303757-6466336e4f3a?auto=format&fit=crop&w=1200&q=70",
-    highlights: ["Double Decker Living Root Bridge", "Wei Sawdong 3-Tier Falls", "Dawki Transparent Waters", "Private Khasi Dinner"],
-  },
-  {
-    id: "spiti",
-    name: "Spiti Valley High Passes",
-    stateOrCountry: "Himachal Himalayas",
-    tagline: "Ancient Monasteries & Stargazing Silence",
-    description:
-      "Cross the Kunzum Pass, visit the thousand-year-old Key Monastery, and sleep beneath an unpolluted ceiling of billions of stars in Kaza.",
-    dates: "July 14 – 21, 2026",
-    price: "₹38,000",
-    deposit: "₹10,000",
-    seatsLeft: 5,
-    temperature: "14°C • High Altitude Breeze",
-    vibe: "Monastery prayer bells, fossil villages & crystal Himalayan skies",
-    photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=70",
-    highlights: ["Key Monastery Dawn Chants", "Chandratal Crescent Lake", "Hikkim Highest Post Office", "Private Stargazing Camp"],
-  },
-  {
-    id: "rajasthan",
-    name: "Royal Rajasthan",
-    stateOrCountry: "Western India",
-    tagline: "Palaces, Golden Dunes & Desert Glamour",
-    description:
-      "Amber sandstone citadels, private palace rooftop dining, starlit luxury desert glamping at Sam Dunes, and folk music soirées.",
-    dates: "November 12 – 18, 2026",
-    price: "₹46,000",
-    deposit: "₹12,000",
-    seatsLeft: 5,
-    temperature: "26°C • Golden Sunset",
-    vibe: "Sandstone havelis, luxury desert glamping & private royal high tea",
-    photoUrl: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=70",
-    highlights: ["Jaisalmer Fort Private Walk", "Sam Sand Dunes Royal Glamping", "Jodhpur Blue City Rooftops", "Campfire Kalbelia Dance"],
-  },
-  {
-    id: "bali",
-    name: "Bali Sanctuary",
-    stateOrCountry: "Indonesia",
-    tagline: "Emerald Terraces, Bamboo Retreats & Ocean Soul",
-    description:
-      "Tegallalang terraced rice paddies, sound healing at the Pyramids of Chi, private pool eco-villas in Ubud, and Uluwatu clifftop sunsets.",
-    dates: "June 20 – 26, 2026",
-    price: "₹64,000",
-    deposit: "₹15,000",
-    seatsLeft: 3,
-    temperature: "27°C • Tropical Sun",
-    vibe: "Private pool villas, organic herbal spas & Indian Ocean dusk",
-    photoUrl: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=70",
-    highlights: ["Ubud Sacred Sanctuary", "Sound Bath at Pyramids of Chi", "Private Luxury Pool Villa", "Jimbaran Beach Dinner"],
+    temperature: "27°C • Coastal Golden Hour",
+    vibe: "Fontainhas Heritage Walk, South Goa Beaches & Sunset Yacht",
+    photoUrl: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=70",
+    highlights: ["Fontainhas Latin Quarter", "Palolem & Cabo de Rama", "Old Goa Basilica", "Mandovi Sunset Cruise"],
   },
   {
     id: "vietnam",
     name: "Vietnam Heritage",
     stateOrCountry: "Southeast Asia",
-    tagline: "Halong Karsts, Silk Lanterns & French Boutiques",
+    tagline: "Halong Karsts, Silk Lanterns & Golden Bridge",
     description:
-      "Overnight 5★ suite cruise among emerald karst towers in Halong Bay, and candlelit strolls through ancient Hoi An canal bridges.",
-    dates: "September 08 – 14, 2026",
+      "Overnight 5★ suite cruise among emerald karst towers in Halong Bay, candlelit walks through Hoi An's ancient lantern alleys, and misty views from Ba Na Hills Golden Bridge.",
+    dates: "14 – 20 Mar 2027",
     price: "₹72,000",
     deposit: "₹15,000",
     seatsLeft: 4,
     temperature: "25°C • Lantern Glow",
-    vibe: "Luxury Halong cruise suites & lantern-lit ancient canal walks",
+    vibe: "Halong Bay Luxury Cruise, Hoi An Lanterns & Ba Na Hills",
     photoUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=70",
-    highlights: ["Halong Bay Luxury Suite Cruise", "Hoi An Silk Tailoring Walk", "Ba Na Hills Golden Bridge", "Hanoi Old Quarter"],
+    highlights: ["Halong Bay Luxury Cruise", "Hoi An Lantern Town", "Ba Na Hills Golden Bridge", "Hanoi Old Quarter"],
+  },
+  {
+    id: "chanderi",
+    name: "Chanderi",
+    stateOrCountry: "Madhya Pradesh • From Bhopal",
+    tagline: "Royal Forts, Stepwells & Handloom Silk",
+    description:
+      "Walk through the majestic Chanderi Fort and Badal Mahal Gate, meet master weavers crafting heritage Chanderi silk sarees, and admire Koshak Mahal and Kati Ghati.",
+    dates: "Upcoming 2027 • From Bhopal",
+    price: "₹15,500",
+    deposit: "₹4,000",
+    seatsLeft: 6,
+    temperature: "22°C • Heritage Town",
+    vibe: "Chanderi Fort, Silk Handloom Villages & Koshak Mahal",
+    photoUrl: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=70",
+    highlights: ["Chanderi Fort & Badal Mahal", "Handloom Silk Weavers", "Koshak Mahal", "Kati Ghati & Battisi Baori"],
+  },
+  {
+    id: "ujjain",
+    name: "Ujjain",
+    stateOrCountry: "Madhya Pradesh • From Bhopal",
+    tagline: "Sacred Mahakal Lok & Shipra Ghat Aarti",
+    description:
+      "Experience soulful darshan at Mahakaleshwar Jyotirlinga, walk the illuminated Mahakal Lok Corridor, witness evening Shipra Aarti at Ram Ghat, and visit Kal Bhairav & Ved Shala.",
+    dates: "Upcoming 2027 • From Bhopal",
+    price: "₹12,500",
+    deposit: "₹3,500",
+    seatsLeft: 8,
+    temperature: "24°C • Sacred Serenity",
+    vibe: "Mahakal Lok Corridor, Ram Ghat Aarti & Heritage Temples",
+    photoUrl: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=70",
+    highlights: ["Mahakaleshwar & Mahakal Lok", "Ram Ghat Shipra Aarti", "Kal Bhairav Temple", "Sandipani Ashram"],
+  },
+  {
+    id: "maheshwar",
+    name: "Maheshwar",
+    stateOrCountry: "Madhya Pradesh • From Bhopal",
+    tagline: "Ahilya Fort, Narmada Ghats & Maheshwari Silk",
+    description:
+      "Spend tranquil evenings along Ahilya Fort and the sacred Narmada Ghats, take a sunset boat ride, and visit the Rehwa Society to see authentic Maheshwari handloom weaving.",
+    dates: "Upcoming 2027 • From Bhopal",
+    price: "₹14,500",
+    deposit: "₹4,000",
+    seatsLeft: 6,
+    temperature: "25°C • Riverside Calm",
+    vibe: "Ahilya Fort, Narmada Sunset Boat & Rehwa Handlooms",
+    photoUrl: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=70",
+    highlights: ["Ahilya Fort & Palace", "Narmada Ghat Sunset Boat", "Rehwa Society Handlooms", "Sahasradhara Rapids"],
   },
 ];
 
@@ -244,7 +260,7 @@ export default function HeroBlowingPetalsSlider() {
             </h1>
 
             <p className="text-[11px] sm:text-xs text-fern-800/85 font-light max-w-sm leading-relaxed">
-              Thoughtfully curated boutique journeys for women who’d rather not put their dreams on hold. Small sisterhood cohorts of 8 to 14.
+              Curated boutique journeys starting from Bhopal — across India &amp; beyond. Small sisterhood cohorts of 8 to 14.
             </p>
           </div>
 
@@ -317,7 +333,7 @@ export default function HeroBlowingPetalsSlider() {
 
                 <p className="text-sm lg:text-base text-fern-800/90 font-light max-w-xl leading-relaxed">
                   Thoughtfully curated journeys for women who’d rather not put their dreams on hold. 
-                  Handpicked boutique stays, certified female tour leaders, and small sisterhood cohorts of 8 to 14.
+                  Handpicked boutique stays, dedicated female tour leaders, and small sisterhood cohorts starting from Bhopal — traveling India &amp; beyond.
                 </p>
               </div>
 

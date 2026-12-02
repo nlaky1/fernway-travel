@@ -35,10 +35,10 @@ export default function Navbar() {
           <div className="container mx-auto flex items-center justify-center gap-1.5 sm:gap-3">
             <span className="flex h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse flex-shrink-0" />
             <span className="font-light tracking-wider sm:hidden">
-              🌸 2026 Sisterhood Departures Open • <strong className="font-medium text-gold-300">Max 14 Women</strong>
+              🌸 Pachmarhi, Gandhi Sagar, Goa &amp; Vietnam • <strong className="font-medium text-gold-300">Bhopal Hub</strong>
             </span>
             <span className="font-light tracking-wider hidden sm:inline">
-              🌸 2026 Sisterhood: <strong className="font-medium text-gold-300">Kashmir, Meghalaya &amp; Spiti</strong> Open • Max 14
+              🌸 2026–27 Departures: <strong className="font-medium text-gold-300">Pachmarhi, Gandhi Sagar, Goa &amp; Vietnam</strong> • Starting from Bhopal
             </span>
             <span className="hidden md:inline text-gold-400">✦</span>
             <button

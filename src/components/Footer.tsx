@@ -162,7 +162,7 @@ export default function Footer() {
             <div className="space-y-2.5 text-xs text-ivory-300 font-light">
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-gold-400 flex-shrink-0 mt-0.5" />
-                <span>Indore, Madhya Pradesh, India • Traveling Worldwide</span>
+                <span>Starting Hub: Bhopal, Madhya Pradesh • Traveling India &amp; Beyond</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gold-400 flex-shrink-0" />

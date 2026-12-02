@@ -42,32 +42,32 @@ export default function TripMatchmakerQuiz() {
 
   // Determine matched trip
   let matchedTrip = {
-    name: "Meghalaya: The Living Mist & Sacred Cascades",
-    dates: "April 18 – 23, 2026",
-    price: "₹38,500",
-    vibe: "Nature, Waterfalls & Ancient Living Bridges",
+    name: "Pachmarhi: Satpura Mist & MPT Heritage",
+    dates: "December 15 – 18, 2026 • From Bhopal",
+    price: "₹18,500",
+    vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Cottages",
   };
 
   if (answers.craving === "heritage") {
     matchedTrip = {
-      name: "Royal Rajasthan: Palaces, Dunes & Desert Glamour",
-      dates: "November 12 – 18, 2026",
-      price: "₹48,000",
-      vibe: "Sandstone Havelis, Fort High Teas & Luxury Glamping",
+      name: "Maheshwar, Chanderi & Ujjain: MP Royal Trail",
+      dates: "Custom & Group Departures • From Bhopal",
+      price: "₹16,500",
+      vibe: "Ahilya Fort, Chanderi Silk Looms & Mahakal Lok Corridor",
     };
   } else if (answers.craving === "alpine") {
     matchedTrip = {
-      name: "Kashmir Paradise: Shikaras, Saffron & Pine Glades",
-      dates: "May 10 – 15, 2026",
-      price: "₹42,500",
-      vibe: "Heritage Houseboat, Floating Markets & Pine Meadows",
+      name: "Gandhi Sagar: Backwaters, Rock Art & Forest Retreat",
+      dates: "January 19 – 22, 2027 • From Bhopal",
+      price: "₹19,500",
+      vibe: "Gandhi Sagar Dam, Chaturbhuj Nala & MPT Lakeside Resort",
     };
   } else if (answers.craving === "tropical") {
     matchedTrip = {
-      name: "Bali Sanctuary: Emerald Terraces & Bamboo Retreats",
-      dates: "June 20 – 26, 2026",
-      price: "₹68,000",
-      vibe: "Private Pool Villas, Sound Healing & Uluwatu Sunsets",
+      name: "Goa & Vietnam 2027: Beaches, Cruises & Lanterns",
+      dates: "Feb 15–19 (Goa) / Mar 14–20 (Vietnam)",
+      price: "₹28,500+",
+      vibe: "South Goa Beaches, Fontainhas & Halong Bay Luxury Cruise",
     };
   }
 

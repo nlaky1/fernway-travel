@@ -13,13 +13,13 @@ interface LeadCaptureModalProps {
 export default function LeadCaptureModal({
   isOpen,
   onClose,
-  destinationPref = "Kashmir Paradise",
+  destinationPref = "Pachmarhi, Madhya Pradesh (15 – 18 Dec 2026)",
 }: LeadCaptureModalProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [selectedDestination, setSelectedDestination] = useState(destinationPref);
-  const [travelTimeline, setTravelTimeline] = useState("April – June 2026");
+  const [travelTimeline, setTravelTimeline] = useState("Dec 2026 – Mar 2027");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -70,13 +70,13 @@ export default function LeadCaptureModal({
   };
 
   const destinationsList = [
-    "Kashmir Paradise (May 2026)",
-    "Meghalaya Living Cascades (April 2026)",
-    "Spiti Valley & Pin Valley (July 2026)",
-    "Royal Rajasthan Havelis (Nov 2026)",
-    "Bali Sacred Sanctuary (June 2026)",
-    "Vietnam Karst & Lanterns (Sept 2026)",
-    "Bhutan Cultural Haven (October 2026)",
+    "Pachmarhi, Madhya Pradesh (15 – 18 Dec 2026)",
+    "Gandhi Sagar, Madhya Pradesh (19 – 22 Jan 2027)",
+    "Goa Coastal Retreat (15 – 19 Feb 2027)",
+    "Vietnam Heritage & Halong Bay (14 – 20 Mar 2027)",
+    "Chanderi Heritage & Silk (Madhya Pradesh)",
+    "Ujjain Spiritual & Mahakal Lok (Madhya Pradesh)",
+    "Maheshwar Ahilya Fort & Narmada (Madhya Pradesh)",
   ];
 
   const whatsappMessage = `Hi Pallavi! I just claimed my ₹3,000 Early Bird Voucher on Fernway for *${selectedDestination}*. My name is ${name || "Travel Sister"}. I'd love to see the full itinerary!`;

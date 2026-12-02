@@ -51,7 +51,10 @@ export default function FoundersStory() {
                   Founder &amp; Chief Wanderer
                 </p>
                 <p className="text-xs text-fern-600 font-light">
-                  Solo Traveler • Certified Trip Architect • Indore &amp; Beyond
+                  Solo Traveler • Trip Architect • India &amp; Beyond
+                </p>
+                <p className="text-[11px] text-fern-500 font-medium pt-0.5">
+                  Primary Departure Hub: Bhopal, MP
                 </p>
               </div>
             </div>

@@ -18,7 +18,7 @@ export default function TrustStrip() {
     {
       icon: UserCheck,
       title: "Woman Lead with You Always",
-      desc: "Led on the ground by certified female trip managers who handle logistics, dining, and your comfort.",
+      desc: "Led on the ground by dedicated female trip managers who handle logistics, dining, and your comfort.",
     },
     {
       icon: ShieldAlert,
@@ -66,7 +66,7 @@ export default function TrustStrip() {
           <div className="flex items-center gap-4 text-fern-600">
             <span className="flex items-center gap-1.5">
               <Award className="h-3.5 w-3.5 text-gold-500" />
-              <span>Certified Safety Standard</span>
+              <span>Starting Location: Bhopal • India &amp; Beyond</span>
             </span>
             <span className="flex items-center gap-1.5">
               <HeartHandshake className="h-3.5 w-3.5 text-gold-500" />
