@@ -27,8 +27,6 @@ export interface LocationSlide {
   tagline: string;
   description: string;
   dates: string;
-  price: string;
-  deposit: string;
   seatsLeft: number;
   temperature: string;
   vibe: string;
@@ -45,8 +43,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Starting from Bhopal, unwind at heritage MPT cottages surrounded by ancient sal forests, trek to Bee Falls, watch golden sunsets at Dhoopgarh, and explore Pandava Caves.",
     dates: "15 – 18 Dec 2026",
-    price: "₹18,500",
-    deposit: "₹5,000",
     seatsLeft: 6,
     temperature: "16°C • Satpura Mist",
     vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Heritage Stays",
@@ -61,8 +57,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Starting from Bhopal, escape to the serene Gandhi Sagar backwaters, stay at the hidden-gem MPT Resort, and discover prehistoric Chaturbhuj Nala rock paintings and Hinglajgarh Fort.",
     dates: "19 – 22 Jan 2027",
-    price: "₹19,500",
-    deposit: "₹5,000",
     seatsLeft: 5,
     temperature: "18°C • Lakeside Breeze",
     vibe: "Gandhi Sagar Dam Backwaters, Rock Art & MPT Forest Resort",
@@ -77,8 +71,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Stroll through pastel-painted Fontainhas in Panjim, unwind on tranquil South Goa beaches, explore Old Goa heritage cathedrals, and toast sunsets on a private Mandovi cruise.",
     dates: "15 – 19 Feb 2027",
-    price: "₹28,500",
-    deposit: "₹8,000",
     seatsLeft: 4,
     temperature: "27°C • Coastal Golden Hour",
     vibe: "Fontainhas Heritage Walk, South Goa Beaches & Sunset Yacht",
@@ -93,8 +85,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Overnight 5★ suite cruise among emerald karst towers in Halong Bay, candlelit walks through Hoi An's ancient lantern alleys, and misty views from Ba Na Hills Golden Bridge.",
     dates: "14 – 20 Mar 2027",
-    price: "₹72,000",
-    deposit: "₹15,000",
     seatsLeft: 4,
     temperature: "25°C • Lantern Glow",
     vibe: "Halong Bay Luxury Cruise, Hoi An Lanterns & Ba Na Hills",
@@ -109,8 +99,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Walk through the majestic Chanderi Fort and Badal Mahal Gate, meet master weavers crafting heritage Chanderi silk sarees, and admire Koshak Mahal and Kati Ghati.",
     dates: "Upcoming 2027 • From Bhopal",
-    price: "₹15,500",
-    deposit: "₹4,000",
     seatsLeft: 6,
     temperature: "22°C • Heritage Town",
     vibe: "Chanderi Fort, Silk Handloom Villages & Koshak Mahal",
@@ -125,8 +113,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Experience soulful darshan at Mahakaleshwar Jyotirlinga, walk the illuminated Mahakal Lok Corridor, witness evening Shipra Aarti at Ram Ghat, and visit Kal Bhairav & Ved Shala.",
     dates: "Upcoming 2027 • From Bhopal",
-    price: "₹12,500",
-    deposit: "₹3,500",
     seatsLeft: 8,
     temperature: "24°C • Sacred Serenity",
     vibe: "Mahakal Lok Corridor, Ram Ghat Aarti & Heritage Temples",
@@ -141,8 +127,6 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Spend tranquil evenings along Ahilya Fort and the sacred Narmada Ghats, take a sunset boat ride, and visit the Rehwa Society to see authentic Maheshwari handloom weaving.",
     dates: "Upcoming 2027 • From Bhopal",
-    price: "₹14,500",
-    deposit: "₹4,000",
     seatsLeft: 6,
     temperature: "25°C • Riverside Calm",
     vibe: "Ahilya Fort, Narmada Sunset Boat & Rehwa Handlooms",
@@ -338,7 +322,7 @@ export default function HeroBlowingPetalsSlider() {
               </div>
 
               {/* FLOATING LOCATION BOARDING PASS */}
-              <div className="w-full max-w-xl rounded-2xl bg-white/95 backdrop-blur-xl border border-gold-500/30 p-3.5 sm:p-6 shadow-2xl cut-paper-2 text-fern-950">
+              <div className="w-full max-w-xl rounded-2xl bg-white/95 border border-gold-500/30 p-3.5 sm:p-6 shadow-xl text-fern-950">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/15 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3">
                   <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-gold-700 font-semibold">
                     <MapPin className="h-3.5 w-3.5 text-gold-600" />
@@ -376,15 +360,15 @@ export default function HeroBlowingPetalsSlider() {
                   ))}
                 </div>
 
-                {/* Pricing, Seats & CTAs - Stacked & Touch-Friendly on Mobile */}
+                {/* Dates, Cohort & CTAs - Stacked & Touch-Friendly on Mobile */}
                 <div className="mt-3.5 sm:mt-5 pt-3 sm:pt-4 border-t border-gold-500/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                   <div>
                     <span className="text-[10px] text-fern-600 uppercase tracking-wider block font-medium">
-                      All-Inclusive Package • {currentSlide.dates}
+                      Curated Tour Package • {currentSlide.dates}
                     </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-xl sm:text-2xl font-bold text-fern-950">
-                        {currentSlide.price}
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="font-serif text-base sm:text-lg font-semibold text-fern-950">
+                        Small Cohort (8–14 Women)
                       </span>
                       <span className="rounded-full bg-gold-100 text-gold-800 px-2 sm:px-2.5 py-0.5 text-[10px] font-semibold border border-gold-300">
                         Only {currentSlide.seatsLeft} spots left
@@ -395,10 +379,10 @@ export default function HeroBlowingPetalsSlider() {
                   <div className="flex items-center gap-2 w-full sm:w-auto">
                     <button
                       onClick={() => triggerKissBreeze(undefined, true)}
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gold-500 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-fern-950 shadow-md hover:bg-gold-400 transition-all hover:scale-102 border border-gold-300 cursor-pointer"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gold-500 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-fern-950 shadow-md hover:bg-gold-400 transition-colors border border-gold-300 cursor-pointer"
                     >
                       <Gift className="h-3.5 w-3.5 text-fern-900" />
-                      <span>Claim ₹3k Voucher</span>
+                      <span>Request Itinerary</span>
                     </button>
 
                     <a

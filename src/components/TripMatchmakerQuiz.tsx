@@ -44,7 +44,6 @@ export default function TripMatchmakerQuiz() {
   let matchedTrip = {
     name: "Pachmarhi: Satpura Mist & MPT Heritage",
     dates: "December 15 – 18, 2026 • From Bhopal",
-    price: "₹18,500",
     vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Cottages",
   };
 
@@ -52,21 +51,18 @@ export default function TripMatchmakerQuiz() {
     matchedTrip = {
       name: "Maheshwar, Chanderi & Ujjain: MP Royal Trail",
       dates: "Custom & Group Departures • From Bhopal",
-      price: "₹16,500",
       vibe: "Ahilya Fort, Chanderi Silk Looms & Mahakal Lok Corridor",
     };
   } else if (answers.craving === "alpine") {
     matchedTrip = {
       name: "Gandhi Sagar: Backwaters, Rock Art & Forest Retreat",
       dates: "January 19 – 22, 2027 • From Bhopal",
-      price: "₹19,500",
       vibe: "Gandhi Sagar Dam, Chaturbhuj Nala & MPT Lakeside Resort",
     };
   } else if (answers.craving === "tropical") {
     matchedTrip = {
       name: "Goa & Vietnam 2027: Beaches, Cruises & Lanterns",
       dates: "Feb 15–19 (Goa) / Mar 14–20 (Vietnam)",
-      price: "₹28,500+",
       vibe: "South Goa Beaches, Fontainhas & Halong Bay Luxury Cruise",
     };
   }
@@ -239,9 +235,6 @@ export default function TripMatchmakerQuiz() {
                 </h3>
                 <p className="text-xs text-fern-600 mt-1 font-light">
                   {matchedTrip.dates} • {matchedTrip.vibe}
-                </p>
-                <p className="font-serif text-2xl font-bold text-fern-900 mt-2">
-                  {matchedTrip.price}
                 </p>
               </div>
 

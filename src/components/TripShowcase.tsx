@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   Calendar,
   MapPin,
@@ -10,6 +10,8 @@ import {
   MessageCircle,
   Sparkles,
   Send,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import LeadCaptureModal from "./LeadCaptureModal";
 import { getWhatsAppLink } from "@/config/site";
@@ -21,8 +23,6 @@ interface Trip {
   region: string;
   dates: string;
   duration: string;
-  price: string;
-  deposit: string;
   seatsTotal: number;
   seatsLeft: number;
   heroImage: string;
@@ -49,8 +49,6 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "December 15 – 18, 2026",
     duration: "4 Days / 3 Nights",
-    price: "₹18,500",
-    deposit: "₹5,000",
     seatsTotal: 14,
     seatsLeft: 6,
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
@@ -105,8 +103,6 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "January 19 – 22, 2027",
     duration: "4 Days / 3 Nights",
-    price: "₹19,500",
-    deposit: "₹5,000",
     seatsTotal: 12,
     seatsLeft: 5,
     heroImage: "/real-travelers/gandhisagar_mpt_resort_poster.webp",
@@ -161,8 +157,6 @@ const TRIPS: Trip[] = [
     region: "West Coast, India",
     dates: "February 15 – 19, 2027",
     duration: "5 Days / 4 Nights",
-    price: "₹28,500",
-    deposit: "₹8,000",
     seatsTotal: 14,
     seatsLeft: 4,
     heroImage: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=70",
@@ -224,8 +218,6 @@ const TRIPS: Trip[] = [
     region: "Southeast Asia",
     dates: "March 14 – 20, 2027",
     duration: "7 Days / 6 Nights",
-    price: "₹72,000",
-    deposit: "₹15,000",
     seatsTotal: 12,
     seatsLeft: 4,
     heroImage: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=70",
@@ -301,8 +293,6 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
-    price: "₹15,500",
-    deposit: "₹4,000",
     seatsTotal: 14,
     seatsLeft: 6,
     heroImage: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=70",
@@ -350,8 +340,6 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
-    price: "₹12,500",
-    deposit: "₹3,500",
     seatsTotal: 14,
     seatsLeft: 8,
     heroImage: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=70",
@@ -399,8 +387,6 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
-    price: "₹14,500",
-    deposit: "₹4,000",
     seatsTotal: 14,
     seatsLeft: 6,
     heroImage: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=70",
@@ -446,81 +432,117 @@ const TRIPS: Trip[] = [
 export default function TripShowcase() {
   const [selectedTrip, setSelectedTrip] = useState<Trip | null>(null);
   const [queryDestination, setQueryDestination] = useState<string | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollRail = (direction: "left" | "right") => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const step = Math.min(380, el.clientWidth * 0.85);
+    el.scrollBy({
+      left: direction === "left" ? -step : step,
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section id="trips" className="py-24 bg-white relative">
+    <section id="trips" className="py-14 sm:py-20 bg-white relative border-b border-gold-500/15">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">
-            <span>✦ 2026–2027 Curated Departures • Starting Hub: Bhopal ✦</span>
+        {/* Section Heading & Horizontal Scroll Controls */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">
+              <span>✦ All 2026–2027 Tour Packages • Starting Hub: Bhopal ✦</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-fern-900">
+              Explore All Curated Packages
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
+              Swipe or scroll horizontally to explore all 7 women-only packages in one go — capped at 8 to 14 travelers. Request an itinerary or send a query for any destination.
+            </p>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-fern-900">
-            Handpicked Curated Journeys
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-fern-700 font-light leading-relaxed">
-            Every departure is capped at 8 to 14 women to maintain intimacy, comfort, and safety.
-            Explore Madhya Pradesh gems starting from Bhopal, coastal Goa, and international Vietnam.
-          </p>
+
+          {/* Desktop/Tablet Scroll Buttons */}
+          <div className="flex items-center gap-2.5 self-start md:self-auto">
+            <span className="text-[11px] font-medium text-fern-600 mr-1 hidden sm:inline">
+              {TRIPS.length} Packages • Scroll →
+            </span>
+            <button
+              onClick={() => scrollRail("left")}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/35 bg-ivory-50 text-fern-900 hover:bg-gold-500 hover:text-fern-950 transition-colors shadow-sm cursor-pointer"
+              aria-label="Scroll packages left"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              onClick={() => scrollRail("right")}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/35 bg-ivory-50 text-fern-900 hover:bg-gold-500 hover:text-fern-950 transition-colors shadow-sm cursor-pointer"
+              aria-label="Scroll packages right"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
-        {/* Trip Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+        {/* Smooth Native Horizontal Scrollable Package Rail (Zero GPU-Heavy Blur/Filter Lag) */}
+        <div
+          ref={scrollContainerRef}
+          className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 no-scrollbar"
+        >
           {TRIPS.map((trip) => (
             <div
               key={trip.id}
-              className="group rounded-3xl border border-gold-500/25 bg-ivory-50 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+              className="w-[84vw] sm:w-[340px] lg:w-[360px] flex-shrink-0 snap-start rounded-2xl border border-gold-500/25 bg-ivory-50 overflow-hidden shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
             >
               {/* Trip Photo Banner with Badges */}
-              <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-fern-900">
+              <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-fern-900">
                 <img
                   src={trip.heroImage}
                   alt={trip.title}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
 
                 {/* Top Badges */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="rounded-full bg-black/65 backdrop-blur-md px-3 py-1 text-xs font-medium text-ivory-100 border border-white/20">
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium text-ivory-100 border border-white/15">
                     {trip.duration}
                   </span>
-                  <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold text-fern-950 shadow-md">
-                    Only {trip.seatsLeft} seats left
+                  <span className="rounded-full bg-gold-500 px-2.5 py-1 text-[11px] font-semibold text-fern-950 shadow-sm">
+                    {trip.seatsLeft} spots left
                   </span>
                 </div>
 
                 {/* Bottom Photo Title */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex items-center gap-1.5 text-gold-300 text-[11px] font-medium uppercase tracking-wider mb-1">
-                    <MapPin className="h-3.5 w-3.5 flex-shrink-0" />
+                <div className="absolute bottom-3 left-3.5 right-3.5">
+                  <div className="flex items-center gap-1 text-gold-300 text-[10px] font-medium uppercase tracking-wider mb-0.5">
+                    <MapPin className="h-3 w-3 flex-shrink-0" />
                     <span className="truncate">{trip.region}</span>
                   </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-white tracking-wide leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-medium text-white tracking-wide leading-snug line-clamp-2">
                     {trip.title}
                   </h3>
                 </div>
               </div>
 
               {/* Card Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs sm:text-sm text-fern-800/90 leading-relaxed font-light mb-3.5">
+                  <p className="text-xs text-fern-800/90 leading-relaxed font-light mb-3 line-clamp-2">
                     {trip.tagline}
                   </p>
 
                   {/* Specific Attractions Pills */}
-                  <div className="mb-4">
+                  <div className="mb-3.5">
                     <span className="text-[10px] uppercase tracking-wider font-semibold text-gold-700 block mb-1.5">
-                      Key Attractions Included:
+                      Attractions:
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {trip.attractions.map((attr, idx) => (
+                    <div className="flex flex-wrap gap-1">
+                      {trip.attractions.slice(0, 4).map((attr, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-fern-800 border border-gold-500/25 shadow-xs"
+                          className="inline-flex items-center rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-fern-800 border border-gold-500/25"
                         >
                           ✦ {attr}
                         </span>
@@ -528,51 +550,33 @@ export default function TripShowcase() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 py-3 border-y border-gold-500/20 text-[11px] sm:text-xs text-fern-800">
+                  <div className="grid grid-cols-2 gap-2 py-2.5 border-y border-gold-500/20 text-[11px] text-fern-800">
                     <div className="flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-gold-500 flex-shrink-0" />
                       <span className="truncate">{trip.dates}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Users className="h-3.5 w-3.5 text-gold-500 flex-shrink-0" />
-                      <span>8–{trip.seatsTotal} Women Max</span>
+                      <span>8–{trip.seatsTotal} Women</span>
                     </div>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-fern-600 block">
-                        All-Inclusive Price
-                      </span>
-                      <span className="font-serif text-2xl font-semibold text-fern-900">
-                        {trip.price}
-                      </span>
-                      <span className="text-[11px] text-fern-600 ml-1.5 font-light">
-                        (Deposit: {trip.deposit})
-                      </span>
-                    </div>
-
-                    <span className="rounded-full bg-sage-100 text-sage-700 px-2.5 py-1 text-[10px] font-medium">
-                      {trip.fitnessLevel}
-                    </span>
                   </div>
                 </div>
 
-                {/* Card Action Buttons: Itinerary + Query Generation + Reserve */}
-                <div className="mt-5 pt-3 flex flex-col gap-2">
+                {/* Card Action Buttons: Itinerary + Query Generation + WhatsApp */}
+                <div className="mt-4 flex flex-col gap-2">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedTrip(trip)}
-                      className="flex-1 rounded-full border border-fern-800/30 bg-white py-2.5 px-3 text-xs font-semibold text-fern-900 hover:bg-fern-800 hover:text-white transition-all shadow-sm cursor-pointer"
+                      className="flex-1 rounded-full border border-fern-800/30 bg-white py-2 px-3 text-xs font-semibold text-fern-900 hover:bg-fern-800 hover:text-white transition-colors cursor-pointer"
                     >
                       View Itinerary
                     </button>
 
                     <button
                       onClick={() => setQueryDestination(`${trip.destination} (${trip.dates})`)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-gold-500 py-2.5 px-3 text-xs font-semibold text-fern-950 shadow-sm hover:bg-gold-400 transition-all cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-full bg-gold-500 py-2 px-3 text-xs font-semibold text-fern-950 hover:bg-gold-400 transition-colors cursor-pointer"
                     >
-                      <Send className="h-3.5 w-3.5" />
+                      <Send className="h-3 w-3" />
                       <span>Send Query</span>
                     </button>
                   </div>
@@ -583,10 +587,10 @@ export default function TripShowcase() {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full flex items-center justify-center gap-1.5 rounded-full bg-emerald-700 py-2 px-4 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800 transition-all"
+                    className="w-full flex items-center justify-center gap-1.5 rounded-full bg-emerald-700 py-2 px-4 text-xs font-semibold text-white hover:bg-emerald-800 transition-colors"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
-                    <span>Reserve / Chat on WhatsApp</span>
+                    <span>Enquire on WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -594,20 +598,19 @@ export default function TripShowcase() {
           ))}
         </div>
 
-        {/* Need a Custom Cohort? */}
-        <div className="mt-14 rounded-2xl bg-fern-50 border border-gold-500/30 p-6 sm:p-8 text-center max-w-2xl mx-auto">
-          <Sparkles className="h-6 w-6 text-gold-500 mx-auto mb-2" />
-          <h4 className="font-serif text-xl font-medium text-fern-900">
-            Travelling with your mother, sister, or best friend?
-          </h4>
-          <p className="mt-2 text-xs sm:text-sm text-fern-700 font-light">
-            You are always welcome to join with a companion! Also ask us about custom women-only group dates from Bhopal for Chanderi, Ujjain, or Maheshwar.
-          </p>
+        {/* Custom Cohort Note */}
+        <div className="mt-8 rounded-2xl bg-fern-50 border border-gold-500/25 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <Sparkles className="h-5 w-5 text-gold-500 flex-shrink-0 hidden sm:block" />
+            <p className="text-xs sm:text-sm text-fern-800 font-light">
+              <strong className="font-semibold text-fern-950">Travelling with a mother, sister, or best friend?</strong> Ask Pallavi about custom women-only dates from Bhopal for Chanderi, Ujjain, or Maheshwar.
+            </p>
+          </div>
           <button
             onClick={() => setQueryDestination("Pachmarhi, Madhya Pradesh (15 – 18 Dec 2026)")}
-            className="inline-flex items-center gap-2 mt-4 rounded-full bg-fern-900 text-ivory-100 px-5 py-2 text-xs font-semibold hover:bg-fern-800 transition-colors cursor-pointer"
+            className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full bg-fern-900 text-ivory-100 px-5 py-2.5 text-xs font-semibold hover:bg-fern-800 transition-colors cursor-pointer"
           >
-            <span>Generate a Custom Trip Query</span>
+            <span>Generate Custom Query</span>
             <span>→</span>
           </button>
         </div>
@@ -615,7 +618,7 @@ export default function TripShowcase() {
 
       {/* Itinerary Deep-Dive Modal */}
       {selectedTrip && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
           <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-ivory-100 border border-gold-500/40 shadow-2xl">
             {/* Modal Header Banner */}
             <div className="relative h-56 sm:h-64 w-full">
@@ -717,17 +720,17 @@ export default function TripShowcase() {
                 </div>
               </div>
 
-              {/* Pricing, Query Generation & Booking Footer */}
+              {/* Query Generation & Booking Footer (No Prices) */}
               <div className="mt-6 pt-5 border-t border-gold-500/20 flex flex-wrap items-center justify-between gap-4 bg-fern-50 p-4 rounded-2xl">
                 <div>
                   <p className="text-[11px] text-fern-600 uppercase tracking-wider">
-                    Total Investment
+                    Curated Women-Only Package
                   </p>
-                  <p className="font-serif text-2xl font-bold text-fern-900">
-                    {selectedTrip.price}
+                  <p className="font-serif text-lg sm:text-xl font-semibold text-fern-900">
+                    {selectedTrip.dates}
                   </p>
                   <p className="text-[11px] text-fern-600">
-                    Secure with {selectedTrip.deposit} deposit
+                    Small cohort of 8–{selectedTrip.seatsTotal} women • Only {selectedTrip.seatsLeft} spots left
                   </p>
                 </div>
 
@@ -738,22 +741,22 @@ export default function TripShowcase() {
                       setSelectedTrip(null);
                       setQueryDestination(dest);
                     }}
-                    className="rounded-full bg-gold-500 px-5 py-3 text-xs sm:text-sm font-semibold text-fern-950 shadow-md hover:bg-gold-400 transition-all flex items-center gap-2 cursor-pointer"
+                    className="rounded-full bg-gold-500 px-5 py-3 text-xs sm:text-sm font-semibold text-fern-950 shadow-md hover:bg-gold-400 transition-colors flex items-center gap-2 cursor-pointer"
                   >
                     <Send className="h-4 w-4" />
-                    <span>Send Query</span>
+                    <span>Send Query &amp; Get Quote</span>
                   </button>
 
                   <a
                     href={getWhatsAppLink(
-                      `Hi Pallavi, I would like to reserve a seat for ${selectedTrip.title} (${selectedTrip.dates})`
+                      `Hi Pallavi, I would like to enquire about ${selectedTrip.title} (${selectedTrip.dates})`
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full bg-emerald-700 px-5 py-3 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-emerald-800 transition-all flex items-center gap-2"
+                    className="rounded-full bg-emerald-700 px-5 py-3 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-emerald-800 transition-colors flex items-center gap-2"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Reserve on WhatsApp</span>
+                    <span>Enquire on WhatsApp</span>
                   </a>
                 </div>
               </div>

@@ -29,7 +29,7 @@ export default function FAQSection() {
     },
     {
       q: "What is the booking and payment schedule?",
-      a: "You secure your seat with a flat ₹10,000 deposit (via UPI, credit/debit card, or net banking with instant official receipt). The remaining balance is payable 30 days before the departure date. We also offer flexible 2-part split payments upon request.",
+      a: "You secure your seat with an initial booking deposit (via UPI, credit/debit card, or net banking with instant official receipt) shared upon your trip query. The remaining balance is payable 30 days before the departure date, and we also offer flexible 2-part split payments upon request.",
     },
     {
       q: "Can I bring my mother, sister, or best friend with me?",

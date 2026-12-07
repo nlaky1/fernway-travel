@@ -21,7 +21,7 @@ export default function HowItWorks() {
       num: "03",
       icon: CreditCard,
       title: "Lock In Your Seat",
-      desc: "Pay a simple ₹10,000 deposit via UPI, net banking, or card. Receive instant confirmation and our comprehensive packing playbook.",
+      desc: "Confirm your seat with an easy booking deposit via UPI, net banking, or card. Receive instant confirmation and our comprehensive packing playbook.",
     },
     {
       num: "04",

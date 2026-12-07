@@ -25,14 +25,12 @@ export default function Home() {
         {/* The Requested Womancentric Hero Slider: Woman Blowing Kiss with Ferns & Petals, Shifting Locations */}
         <HeroBlowingPetalsSlider />
 
+        {/* All Curated Tour Packages in One Go (Smooth Horizontal Scrollable Cards) */}
+        <TripShowcase />
+
         {/* Key Trust Signals */}
         <div className="reveal-on-scroll">
           <TrustStrip />
-        </div>
-
-        {/* Curated Departures & Full Itineraries */}
-        <div className="reveal-on-scroll">
-          <TripShowcase />
         </div>
 
         {/* Real Unfiltered Sisterhood Moments & Video Reels (Client's Authentic Photos & Reels) */}

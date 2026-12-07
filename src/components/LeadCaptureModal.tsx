@@ -79,7 +79,7 @@ export default function LeadCaptureModal({
     "Maheshwar Ahilya Fort & Narmada (Madhya Pradesh)",
   ];
 
-  const whatsappMessage = `Hi Pallavi! I just claimed my ₹3,000 Early Bird Voucher on Fernway for *${selectedDestination}*. My name is ${name || "Travel Sister"}. I'd love to see the full itinerary!`;
+  const whatsappMessage = `Hi Pallavi! I just submitted a trip query on Fernway for *${selectedDestination}*. My name is ${name || "Travel Sister"}. I'd love to receive the full itinerary and package details!`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-fern-950/80 backdrop-blur-md animate-in fade-in duration-300">
@@ -116,10 +116,10 @@ export default function LeadCaptureModal({
                   <Gift className="h-5 w-5 sm:h-6 sm:w-6 text-gold-600 animate-bounce" />
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-medium text-fern-950 leading-tight">
-                  Catch a Petal, Unlock ₹3,000 Off
+                  Catch a Petal, Request Your Itinerary
                 </h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-fern-700 font-light leading-relaxed max-w-sm mx-auto">
-                  Claim your <strong>₹3,000 Early Bird Sisterhood Privilege Voucher</strong> and receive our private 2026 Journey Dossier.
+                  Share your details below to receive our curated <strong>2026–2027 Journey Dossier</strong> and priority early-bird access.
                 </p>
               </div>
 
@@ -220,7 +220,7 @@ export default function LeadCaptureModal({
                 >
                   <span className="text-gold-400 font-serif text-sm sm:text-base">✦</span>
                   <span>
-                    {isSubmitting ? "Generating Voucher..." : "Claim ₹3,000 Privilege Voucher"}
+                    {isSubmitting ? "Sending Query..." : "Send Query & Get Itinerary"}
                   </span>
                   <ArrowRight className="h-4 w-4 text-gold-400 transition-transform group-hover:translate-x-1" />
                 </button>
@@ -242,14 +242,14 @@ export default function LeadCaptureModal({
                 </h3>
               </div>
 
-              {/* Digital Voucher Badge */}
+              {/* Digital Inquiry Badge */}
               <div className="rounded-2xl bg-white border-2 border-dashed border-gold-500/60 p-3.5 sm:p-4 shadow-sm my-2 sm:my-3 max-w-sm mx-auto">
                 <div className="flex items-center justify-between border-b border-gold-500/20 pb-2 mb-2 text-xs">
-                  <span className="font-medium text-fern-700">Early Bird Voucher</span>
-                  <span className="font-mono text-gold-700 font-bold">FERN-SISTER-3K</span>
+                  <span className="font-medium text-fern-700">Sisterhood Priority Pass</span>
+                  <span className="font-mono text-gold-700 font-bold">FERN-VIP-2026</span>
                 </div>
                 <div className="text-left text-[11px] sm:text-xs text-fern-800 space-y-1">
-                  <p><strong>Value:</strong> ₹3,000 Off Any 2026 Journey</p>
+                  <p><strong>Perk:</strong> Priority Early-Bird Access &amp; Custom Quote</p>
                   <p><strong>Destination:</strong> {selectedDestination}</p>
                   <p><strong>Issued To:</strong> {email || phone}</p>
                 </div>
