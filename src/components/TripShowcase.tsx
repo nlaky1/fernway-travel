@@ -457,14 +457,14 @@ export default function TripShowcase() {
               Explore All Curated Packages
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
-              Swipe or scroll horizontally to explore all 7 women-only packages in one go — capped at 8 to 14 travelers. Request an itinerary or send a query for any destination.
+              Small cohorts of 8 to 14 women across Madhya Pradesh, Goa, and Vietnam. Select any package to view the full itinerary or send a query.
             </p>
           </div>
 
           {/* Desktop/Tablet Scroll Buttons */}
           <div className="flex items-center gap-2.5 self-start md:self-auto">
             <span className="text-[11px] font-medium text-fern-600 mr-1 hidden sm:inline">
-              {TRIPS.length} Packages • Scroll →
+              {TRIPS.length} Curated Journeys
             </span>
             <button
               onClick={() => scrollRail("left")}
