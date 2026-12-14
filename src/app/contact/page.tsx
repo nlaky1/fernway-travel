@@ -99,8 +99,28 @@ export default function ContactPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Contact Cards */}
-            <div className="lg:col-span-5 space-y-4">
+            {/* Left Contact Cards & Editorial Photos */}
+            <div className="lg:col-span-5 space-y-5">
+              {/* Concierge Host Portrait Card */}
+              <div className="rounded-2xl bg-white border border-gold-500/25 p-4 shadow-md flex items-center gap-4">
+                <img
+                  src="/brand/pallavi_vyas.webp"
+                  alt="Pallavi Vyas — Founder & Trip Architect"
+                  className="h-20 w-20 rounded-2xl object-cover border border-gold-400/60 flex-shrink-0"
+                />
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-gold-700 font-semibold block">
+                    ✦ Your Trip Host ✦
+                  </span>
+                  <h3 className="font-serif text-xl font-medium text-fern-950">
+                    Pallavi Vyas
+                  </h3>
+                  <p className="text-xs text-fern-700 font-light mt-0.5 leading-relaxed">
+                    Founder • Personally assisting with itineraries, safety briefings &amp; Bhopal departures.
+                  </p>
+                </div>
+              </div>
+
               <div className="rounded-2xl bg-white border border-gold-500/25 p-6 shadow-md space-y-5">
                 <h2 className="font-serif text-2xl font-medium text-fern-950 border-b border-gold-500/15 pb-3">
                   Concierge Desk
@@ -190,6 +210,39 @@ export default function ContactPage() {
                     <Camera className="h-3.5 w-3.5" />
                     <span>{SITE_CONFIG.social.instagramHandle}</span>
                   </a>
+                </div>
+              </div>
+
+              {/* Sisterhood Moments Photo Strip */}
+              <div className="rounded-2xl bg-white border border-gold-500/25 p-4 shadow-md">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-gold-700 font-semibold block mb-2.5">
+                  ✦ Glimpses from Our Journeys ✦
+                </span>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div className="relative h-24 rounded-xl overflow-hidden border border-gold-500/20">
+                    <img
+                      src="/real-travelers/pachmarhi_mpt_cottage.webp"
+                      alt="Pachmarhi MPT Heritage Resort"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="relative h-24 rounded-xl overflow-hidden border border-gold-500/20">
+                    <img
+                      src="/real-travelers/kashmir_tulip_sisters.webp"
+                      alt="Fernway Sisterhood Cohort"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="relative h-24 rounded-xl overflow-hidden border border-gold-500/20">
+                    <img
+                      src="/real-travelers/resort_terrace_view.webp"
+                      alt="Boutique Resort Terrace"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

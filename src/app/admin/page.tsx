@@ -326,9 +326,6 @@ export default function AdminPortalPage() {
                 placeholder="Enter admin passcode"
                 className="w-full rounded-xl border border-gold-500/30 bg-ivory-50/50 px-4 py-3 text-sm text-fern-950 focus:border-gold-500 focus:outline-none"
               />
-              <p className="text-[11px] text-fern-500 mt-1.5">
-                Staging passcode: <code className="font-mono text-fern-800 bg-ivory-100 px-1.5 py-0.5 rounded">fernway2026</code>
-              </p>
             </div>
 
             <button
