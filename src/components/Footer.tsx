@@ -83,33 +83,33 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Kashmir Paradise (May 2026)
+                <a href="/#trips" className="hover:text-gold-300 transition-colors">
+                  Pachmarhi, MP (Dec 2026)
                 </a>
               </li>
               <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Meghalaya Cascades (April 2026)
+                <a href="/#trips" className="hover:text-gold-300 transition-colors">
+                  Gandhi Sagar, MP (Jan 2027)
                 </a>
               </li>
               <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Spiti Valley Passes (July 2026)
+                <a href="/#trips" className="hover:text-gold-300 transition-colors">
+                  Goa Coastal (Feb 2027)
                 </a>
               </li>
               <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Royal Rajasthan Glamping (Nov 2026)
+                <a href="/#trips" className="hover:text-gold-300 transition-colors">
+                  Vietnam Heritage (Mar 2027)
                 </a>
               </li>
               <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Bali Sacred Sanctuary (June 2026)
+                <a href="/#trips" className="hover:text-gold-300 transition-colors">
+                  Chanderi, Ujjain &amp; Maheshwar
                 </a>
               </li>
               <li>
-                <a href="#trips" className="hover:text-gold-300 transition-colors">
-                  Vietnam Heritage Karsts (Sept 2026)
+                <a href="/register" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
+                  ✦ Register for a Journey →
                 </a>
               </li>
             </ul>
@@ -122,33 +122,33 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
-                <a href="#story" className="hover:text-gold-300 transition-colors">
+                <a href="/#story" className="hover:text-gold-300 transition-colors">
                   Our Story &amp; Founder
                 </a>
               </li>
               <li>
-                <a href="#pillars" className="hover:text-gold-300 transition-colors">
+                <a href="/#pillars" className="hover:text-gold-300 transition-colors">
                   The 4 Pillars of Travel
                 </a>
               </li>
               <li>
-                <a href="#safety" className="hover:text-gold-300 transition-colors">
+                <a href="/#safety" className="hover:text-gold-300 transition-colors">
                   Safety Charter &amp; Vetted Stays
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-gold-300 transition-colors">
-                  How It Works
+                <a href="/contact" className="hover:text-gold-300 transition-colors font-medium text-ivory-100">
+                  Contact Us &amp; Concierge
                 </a>
               </li>
               <li>
-                <a href="#stories" className="hover:text-gold-300 transition-colors">
-                  Sisterhood Stories &amp; Reviews
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-gold-300 transition-colors">
+                <a href="/#faq" className="hover:text-gold-300 transition-colors">
                   Frequently Asked Questions
+                </a>
+              </li>
+              <li>
+                <a href="/admin" className="text-ivory-400 hover:text-gold-300 transition-colors">
+                  Admin Portal
                 </a>
               </li>
             </ul>

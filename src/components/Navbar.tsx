@@ -61,7 +61,7 @@ export default function Navbar() {
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             {/* Logo & Emblem Lockup */}
-            <a href="#" className="flex items-center gap-2.5 sm:gap-3 group">
+            <a href="/" className="flex items-center gap-2.5 sm:gap-3 group">
               {/* Official Fernway Brand Emblem */}
               <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white border border-gold-500/40 shadow-sm transition-transform group-hover:scale-105 overflow-hidden p-0.5 flex-shrink-0">
                 <img
@@ -82,29 +82,26 @@ export default function Navbar() {
 
             {/* Desktop Nav Links - Crisp Single-Line */}
             <nav className="hidden lg:flex items-center gap-4 xl:gap-5 text-[11px] font-medium uppercase tracking-wider text-fern-800">
-              <a href="#trips" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+              <a href="/#trips" className="hover:text-gold-600 transition-colors whitespace-nowrap">
                 Packages
               </a>
-              <a href="#real-moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold whitespace-nowrap">
+              <a href="/#real-moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold whitespace-nowrap">
                 ✦ Real Moments
               </a>
-              <a href="#pillars" className="hidden xl:inline hover:text-gold-600 transition-colors whitespace-nowrap">
-                4 Pillars
-              </a>
-              <a href="#story" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+              <a href="/#story" className="hover:text-gold-600 transition-colors whitespace-nowrap">
                 Meet Pallavi
               </a>
-              <a href="#safety" className="hover:text-gold-600 transition-colors flex items-center gap-1 whitespace-nowrap">
+              <a href="/#safety" className="hidden xl:flex hover:text-gold-600 transition-colors items-center gap-1 whitespace-nowrap">
                 <Shield className="h-3 w-3 text-gold-600 flex-shrink-0" />
                 <span>Safety</span>
               </a>
-              <a href="#how-it-works" className="hidden xl:inline hover:text-gold-600 transition-colors whitespace-nowrap">
-                How It Works
+              <a href="/register" className="hover:text-gold-600 transition-colors font-semibold text-fern-950 whitespace-nowrap">
+                Register
               </a>
-              <a href="#stories" className="hidden xl:inline hover:text-gold-600 transition-colors whitespace-nowrap">
-                Stories
+              <a href="/contact" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+                Contact Us
               </a>
-              <a href="#faq" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+              <a href="/#faq" className="hidden xl:inline hover:text-gold-600 transition-colors whitespace-nowrap">
                 FAQ
               </a>
             </nav>
@@ -163,56 +160,70 @@ export default function Navbar() {
             <div className="lg:hidden bg-[#FAF7F2] border-b border-gold-500/30 px-5 py-6 shadow-2xl max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-300">
               <div className="flex flex-col space-y-3.5 text-sm font-medium text-fern-900">
                 <a
-                  href="#trips"
+                  href="/#trips"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   Upcoming Journeys
                 </a>
                 <a
-                  href="#pillars"
+                  href="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1 font-semibold text-fern-950"
+                >
+                  ✦ Register for a Trip
+                </a>
+                <a
+                  href="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1 font-semibold text-fern-950"
+                >
+                  Contact Us
+                </a>
+                <a
+                  href="/#pillars"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   The 4 Pillars (Explore, Travel, Connect, Grow)
                 </a>
                 <a
-                  href="#story"
+                  href="/#story"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   Meet Founder Pallavi
                 </a>
                 <a
-                  href="#safety"
+                  href="/#safety"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   Safety Charter &amp; Vetted Stays
                 </a>
                 <a
-                  href="#real-moments"
+                  href="/#real-moments"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1 font-semibold text-gold-700"
                 >
                   ✦ Real Traveler Moments (Photo/Video)
                 </a>
                 <a
-                  href="#how-it-works"
+                  href="/#how-it-works"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   How It Works
                 </a>
                 <a
-                  href="#stories"
+                  href="/#stories"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   Sisterhood Stories
                 </a>
                 <a
-                  href="#faq"
+                  href="/#faq"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
