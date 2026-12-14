@@ -84,7 +84,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
                 <a href="/#trips" className="hover:text-gold-300 transition-colors">
-                  Pachmarhi, MP (Dec 2026)
+                  Pachmarhi, MP (Jan 7–9, 2027)
                 </a>
               </li>
               <li>

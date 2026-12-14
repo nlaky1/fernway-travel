@@ -44,52 +44,45 @@ interface Trip {
 const TRIPS: Trip[] = [
   {
     id: "pachmarhi",
-    title: "Pachmarhi: Satpura Mist & MPT Heritage",
+    title: "Pachmarhi: Satpura Mist & MPT Amaltas",
     destination: "Pachmarhi, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",
-    dates: "December 15 – 18, 2026",
-    duration: "4 Days / 3 Nights",
+    dates: "January 7 – 9, 2027",
+    duration: "3 Days / 2 Nights",
     seatsTotal: 14,
     seatsLeft: 6,
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
     tagline:
-      "Starting from Bhopal, escape to the Queen of Satpura — heritage MPT bungalows, misty waterfalls, ancient caves, and golden sunsets.",
-    vibe: "Satpura Hills, Heritage MPT Stays & Sisterhood Mornings",
+      "Starting from Bhopal, escape to the Queen of Satpura — stay at MPT Amaltas, explore misty waterfalls, ancient caves, and golden sunsets.",
+    vibe: "Satpura Hills, MPT Amaltas & Sisterhood Mornings",
     attractions: ["Bee Falls", "Dhoopgarh Sunset", "Pandava Caves", "Jatashankar Temple", "Handi Khoh"],
     fitnessLevel: "Easy & Relaxed",
-    stayCategory: "MPT Hotels & Resorts Heritage Cottages (Gond Art Suites)",
+    stayCategory: "MPT Amaltas, Pachmarhi (Heritage Cottages & Gond Art Suites)",
     itinerary: [
       {
         day: 1,
-        title: "Bhopal Departure • Arrive in Satpura's Pine Haven",
+        title: "Jan 7 • Bhopal Departure & Pandava Caves",
         description:
-          "Morning group departure from Bhopal in comfortable AC tempo/SUVs. Check into our heritage MPT cottages surrounded by sal forests, followed by Gond-art courtyard high tea and sisterhood welcome dinner.",
-        stay: "MPT Heritage Cottage Resort, Pachmarhi",
+          "Morning departure from Bhopal in comfortable AC coaches. Check into MPT Amaltas surrounded by sal forests, visit the rock-cut Pandava Caves, and enjoy a cozy evening welcome dinner.",
+        stay: "MPT Amaltas, Pachmarhi",
       },
       {
         day: 2,
-        title: "Bee Falls, Handi Khoh & Dhoopgarh Sunset",
+        title: "Jan 8 • Bee Falls, Handi Khoh & Dhoopgarh Sunset",
         description:
-          "Morning jeep ride to the cascading Bee Falls and dramatic Handi Khoh gorge. Evening ascent to Dhoopgarh — the highest point in Satpura — for a golden sunset above the clouds.",
-        stay: "MPT Heritage Cottage Resort, Pachmarhi",
+          "Morning jeep ride to the cascading Bee Falls and dramatic Handi Khoh gorge. Evening ascent to Dhoopgarh — the highest point in Satpura — for a golden sunset above the clouds, followed by a lawn bonfire.",
+        stay: "MPT Amaltas, Pachmarhi",
       },
       {
         day: 3,
-        title: "Pandava Caves, Jatashankar & Bison Lodge",
+        title: "Jan 9 • Jatashankar & Return to Bhopal",
         description:
-          "Explore the ancient rock-cut Pandava Caves, descend into the natural rock shrine of Jatashankar, and enjoy a relaxed evening lawn bonfire with music and local stories.",
-        stay: "MPT Heritage Cottage Resort, Pachmarhi",
-      },
-      {
-        day: 4,
-        title: "Morning Chai & Return to Bhopal",
-        description:
-          "Unhurried breakfast in the sunlit garden before our scenic drive back to Bhopal with lifelong memories.",
+          "Unhurried breakfast at MPT Amaltas, morning visit to Jatashankar cave shrine, and scenic drive back to Bhopal with lifelong memories.",
         stay: "Return to Bhopal",
       },
     ],
     inclusions: [
-      "3 Nights twin-sharing at curated MPT Heritage Resort",
+      "2 Nights twin-sharing at curated MPT Amaltas, Pachmarhi",
       "Private AC round-trip transfers from Bhopal + local sightseeing jeeps",
       "Daily breakfast & curated dinner feasts",
       "Dedicated female trip leader & 24/7 safety net",
@@ -607,7 +600,7 @@ export default function TripShowcase() {
             </p>
           </div>
           <button
-            onClick={() => setQueryDestination("Pachmarhi, Madhya Pradesh (15 – 18 Dec 2026)")}
+            onClick={() => setQueryDestination("Pachmarhi, Madhya Pradesh (7 – 9 Jan 2027)")}
             className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full bg-fern-900 text-ivory-100 px-5 py-2.5 text-xs font-semibold hover:bg-fern-800 transition-colors cursor-pointer"
           >
             <span>Generate Custom Query</span>
@@ -769,7 +762,7 @@ export default function TripShowcase() {
       <LeadCaptureModal
         isOpen={Boolean(queryDestination)}
         onClose={() => setQueryDestination(null)}
-        destinationPref={queryDestination || "Pachmarhi, Madhya Pradesh (15 – 18 Dec 2026)"}
+        destinationPref={queryDestination || "Pachmarhi, Madhya Pradesh (7 – 9 Jan 2027)"}
       />
     </section>
   );

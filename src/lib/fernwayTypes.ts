@@ -30,7 +30,7 @@ export interface ContactInquiry {
 }
 
 export const TOUR_PACKAGES_LIST = [
-  "Pachmarhi, Madhya Pradesh (15 – 18 Dec 2026)",
+  "Pachmarhi, Madhya Pradesh (7 – 9 Jan 2027)",
   "Gandhi Sagar, Madhya Pradesh (19 – 22 Jan 2027)",
   "Goa Coastal Retreat (15 – 19 Feb 2027)",
   "Vietnam Heritage & Halong Bay (14 – 20 Mar 2027)",

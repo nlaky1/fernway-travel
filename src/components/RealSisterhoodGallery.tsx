@@ -199,7 +199,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "pachmarhi-mpt-tour-video",
     type: "video",
-    title: "Pachmarhi MPT Heritage Retreat",
+    title: "Pachmarhi MPT Amaltas Retreat",
     location: "Pachmarhi, Madhya Pradesh",
     category: "style",
     categoryLabel: "Video Reel 🎬",
@@ -209,8 +209,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     videoDuration: "0:18",
     aspectRatio: "portrait",
     caption:
-      "Step inside our curated MPT heritage cottages in Pachmarhi — shaded sal lawns, Gond art dining courtyards, and serene mornings.",
-    cohort: "Pachmarhi • 15–18 Dec 2026",
+      "Step inside MPT Amaltas in Pachmarhi — shaded sal lawns, Gond art dining courtyards, and serene mornings.",
+    cohort: "Pachmarhi • 7–9 Jan 2027",
   },
   {
     id: "gandhisagar-mpt-video",
@@ -272,12 +272,12 @@ const GALLERY_ITEMS: GalleryItem[] = [
     aspectRatio: "landscape",
     caption:
       "Sun-drenched four-poster rooms adorned with authentic Madhya Pradesh Gond folk art — thoughtfully audited for women's comfort.",
-    cohort: "Pachmarhi • 15–18 Dec 2026",
+    cohort: "Pachmarhi • 7–9 Jan 2027",
   },
   {
     id: "pachmarhi-twilight-cottages",
     type: "image",
-    title: "Twilight Lawns at MPT Resort",
+    title: "Twilight Lawns at MPT Amaltas",
     location: "Pachmarhi, Madhya Pradesh",
     category: "style",
     categoryLabel: "Boutique Luxury",
@@ -286,7 +286,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     aspectRatio: "portrait",
     caption:
       "Warm verandah lights, colonial red-roofed bungalows, and quiet evening chai sessions after exploring Dhoopgarh & Bee Falls.",
-    cohort: "Pachmarhi • 15–18 Dec 2026",
+    cohort: "Pachmarhi • 7–9 Jan 2027",
   },
 ];
 

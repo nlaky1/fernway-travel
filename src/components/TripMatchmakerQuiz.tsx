@@ -42,9 +42,9 @@ export default function TripMatchmakerQuiz() {
 
   // Determine matched trip
   let matchedTrip = {
-    name: "Pachmarhi: Satpura Mist & MPT Heritage",
-    dates: "December 15 – 18, 2026 • From Bhopal",
-    vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Cottages",
+    name: "Pachmarhi: Satpura Mist & MPT Amaltas",
+    dates: "January 7 – 9, 2027 • From Bhopal",
+    vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Amaltas",
   };
 
   if (answers.craving === "heritage") {
