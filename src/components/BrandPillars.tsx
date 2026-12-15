@@ -81,7 +81,7 @@ export default function BrandPillars() {
   const current = pillars[activeTab];
 
   return (
-    <section id="pillars" className="py-24 bg-ivory-100 relative overflow-hidden">
+    <section id="pillars" className="py-14 sm:py-20 bg-ivory-100 relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -149,7 +149,7 @@ export default function BrandPillars() {
           </div>
 
           {/* Editorial Content Side */}
-          <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-6">
+          <div className="md:col-span-7 p-5 sm:p-10 flex flex-col justify-between space-y-5">
             <div>
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-gold-600 font-semibold block mb-2">
                 {current.subtitle}

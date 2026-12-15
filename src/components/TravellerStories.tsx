@@ -52,7 +52,7 @@ export default function TravellerStories() {
   ];
 
   return (
-    <section id="stories" className="py-24 bg-ivory-100 relative">
+    <section id="stories" className="py-14 sm:py-20 bg-ivory-100 relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">
@@ -71,7 +71,7 @@ export default function TravellerStories() {
           {stories.map((s, idx) => (
             <div
               key={idx}
-              className="rounded-3xl border border-gold-500/25 bg-white p-7 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between cut-paper-1"
+              className="rounded-3xl border border-gold-500/25 bg-white p-5 sm:p-8 shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
             >
               <div>
                 {/* Top Quote Icon & Rating */}

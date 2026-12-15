@@ -68,9 +68,9 @@ export default function TripMatchmakerQuiz() {
   }
 
   return (
-    <section id="quiz" className="py-24 bg-white relative">
+    <section id="quiz" className="py-14 sm:py-20 bg-white relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto rounded-3xl bg-ivory-50 border border-gold-500/30 p-8 sm:p-12 shadow-xl cut-paper-2">
+        <div className="max-w-3xl mx-auto rounded-3xl bg-ivory-50 border border-gold-500/30 p-5 sm:p-10 shadow-lg">
           {/* Header */}
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">

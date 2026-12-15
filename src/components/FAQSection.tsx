@@ -38,7 +38,7 @@ export default function FAQSection() {
   ];
 
   return (
-    <section id="faq" className="py-24 bg-ivory-100 relative">
+    <section id="faq" className="py-14 sm:py-20 bg-ivory-100 relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">

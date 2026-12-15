@@ -61,7 +61,7 @@ export default function SafetyCharter() {
   ];
 
   return (
-    <section id="safety" className="py-24 bg-[#F8F5EE] text-fern-950 relative overflow-hidden transition-colors duration-700">
+    <section id="safety" className="py-14 sm:py-20 bg-[#F8F5EE] text-fern-950 relative overflow-hidden">
       {/* Decorative Gold Leaf Flourish */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-80 w-80 rounded-full bg-sage-500/10 blur-3xl pointer-events-none" />

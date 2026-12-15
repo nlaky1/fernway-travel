@@ -330,7 +330,7 @@ export default function RealSisterhoodGallery() {
   };
 
   return (
-    <section id="real-moments" className="py-24 bg-[#FAF7F2] text-fern-950 relative overflow-hidden transition-colors duration-700">
+    <section id="real-moments" className="py-14 sm:py-20 bg-[#FAF7F2] text-fern-950 relative overflow-hidden">
       {/* Decorative Warm Ivory Flourishes */}
       <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-sage-500/10 blur-3xl pointer-events-none" />

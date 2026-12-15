@@ -6,7 +6,7 @@ import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
 
 export default function FoundersStory() {
   return (
-    <section id="story" className="py-24 bg-ivory-100 relative overflow-hidden">
+    <section id="story" className="py-14 sm:py-20 bg-ivory-100 relative overflow-hidden">
       {/* Delicate background ambient foliage */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-gold-200/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-fern-200/20 rounded-full blur-3xl pointer-events-none" />
@@ -72,7 +72,7 @@ export default function FoundersStory() {
           </div>
 
           {/* Right Column: Founder's Personal Letter & Vision */}
-          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between bg-ivory-50/70">
+          <div className="lg:col-span-7 p-5 sm:p-10 flex flex-col justify-between bg-ivory-50/70">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
                 <Compass className="h-3.5 w-3.5" />

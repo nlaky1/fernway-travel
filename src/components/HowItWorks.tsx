@@ -39,7 +39,7 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 sm:py-24 bg-white relative border-y border-gold-500/20">
+    <section id="how-it-works" className="py-14 sm:py-20 bg-white relative border-y border-gold-500/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
           <div className="inline-flex items-center gap-2 rounded-full bg-ivory-100 border border-gold-500/35 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-700 mb-3">

@@ -18,7 +18,7 @@ import ScrollAnimationProvider from "@/components/ScrollAnimationProvider";
 export default function Home() {
   return (
     <ScrollAnimationProvider>
-      <main className="min-h-screen bg-ivory-100 text-fern-950 font-sans selection:bg-gold-500 selection:text-white relative">
+      <main className="min-h-screen bg-ivory-100 text-fern-950 font-sans selection:bg-gold-500 selection:text-white relative overflow-x-hidden">
         {/* Top Header & Navigation */}
         <Navbar />
 
