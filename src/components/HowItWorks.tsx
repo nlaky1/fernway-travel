@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Compass, PhoneCall, CreditCard, Users, Plane, ArrowRight } from "lucide-react";
 
 export default function HowItWorks() {
@@ -8,70 +9,70 @@ export default function HowItWorks() {
     {
       num: "01",
       icon: Compass,
-      title: "Choose Your Vibe",
-      desc: "Browse our handpicked journeys across Meghalaya, Rajasthan, Kashmir, or Bali. Pick the season and pace that speaks to your soul.",
+      title: "Choose Your Journey",
+      desc: "Browse our curated tours across Pachmarhi, Gandhi Sagar, Goa, Vietnam, and MP heritage circuits. Pick the dates and pace that fit you.",
     },
     {
       num: "02",
       icon: PhoneCall,
-      title: "15-Min Chat with Pallavi",
-      desc: "Connect on WhatsApp (+91 79999 19170) or a call to clarify safety, dietary preferences, room arrangements, and group demographics.",
+      title: "Quick Chat with Pallavi",
+      desc: "Connect on WhatsApp (+91 79999 19170) or a call to clarify safety, dietary needs, room sharing, and departure details from Bhopal.",
     },
     {
       num: "03",
       icon: CreditCard,
-      title: "Lock In Your Seat",
-      desc: "Confirm your seat with an easy booking deposit via UPI, net banking, or card. Receive instant confirmation and our comprehensive packing playbook.",
+      title: "Register & Lock Seat",
+      desc: "Submit your registration online and confirm your spot with an easy deposit via UPI, net banking, or card.",
     },
     {
       num: "04",
       icon: Users,
       title: "Pre-Trip Sisterhood Circle",
-      desc: "14 days before flying, join the private WhatsApp group. Coordinate flight timings, introduce yourself, and break the ice.",
+      desc: "Join the private WhatsApp group before departure to coordinate travel timings, meet your cohort sisters, and get your packing guide.",
     },
     {
       num: "05",
       icon: Plane,
       title: "Arrive & Wander Freely",
-      desc: "Land at the destination airport where your woman trip lead and private chauffeur greet you. We handle every detail from there.",
+      desc: "Board from Bhopal or meet your dedicated female trip lead at the destination. We handle every stay, transfer, and experience.",
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-24 bg-white relative">
+    <section id="how-it-works" className="py-20 sm:py-24 bg-white relative border-y border-gold-500/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">
-            <span>✦ Seamless & Stress-Free ✦</span>
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <div className="inline-flex items-center gap-2 rounded-full bg-ivory-100 border border-gold-500/35 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-700 mb-3">
+            <span>✦ Seamless &amp; Stress-Free ✦</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-fern-900">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-fern-950">
             How It Works in 5 Easy Steps
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-fern-700 font-light">
-            From the moment you browse to the moment you step into the mountains, we make everything effortless.
+          <p className="mt-3 text-sm sm:text-base text-fern-900 leading-relaxed">
+            From the moment you browse to the moment your journey begins, we make every step effortless.
           </p>
         </div>
 
-        {/* 5 Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+        {/* 5 Steps Grid - Responsive without squished md columns */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 relative">
           {steps.map((s, idx) => {
             const Icon = s.icon;
             return (
               <div
                 key={idx}
-                className="relative rounded-2xl border border-gold-500/20 bg-ivory-50 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+                className="relative rounded-2xl border border-gold-500/30 bg-ivory-50 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-serif text-3xl font-light text-gold-500">
+                    <span className="font-serif text-3xl font-semibold text-gold-600">
                       {s.num}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-fern-800 text-gold-300">
-                      <Icon className="h-4 w-4" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-fern-900 text-gold-400 shadow-sm">
+                      <Icon className="h-5 w-5" />
                     </div>
                   </div>
 
-                  <h3 className="font-serif text-lg font-medium text-fern-900 mb-2">
+                  <h3 className="font-serif text-xl font-semibold text-fern-950 mb-2">
                     {s.title}
                   </h3>
 
@@ -80,7 +81,7 @@ export default function HowItWorks() {
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-gold-500/10 text-[10px] text-fern-500 font-mono uppercase tracking-wider">
+                <div className="mt-5 pt-3 border-t border-gold-500/15 text-xs text-fern-700 font-mono font-semibold uppercase tracking-wider">
                   Step {idx + 1} of 5
                 </div>
               </div>
@@ -89,13 +90,13 @@ export default function HowItWorks() {
         </div>
 
         <div className="mt-12 text-center">
-          <a
-            href="#trips"
-            className="inline-flex items-center gap-2 rounded-full bg-fern-800 px-7 py-3 text-xs sm:text-sm font-semibold text-ivory-100 shadow-md hover:bg-fern-900 transition-all group"
+          <Link
+            href="/#trips"
+            className="inline-flex items-center gap-2 rounded-full bg-fern-900 px-7 py-3.5 text-sm font-semibold text-ivory-100 shadow-md hover:bg-fern-800 transition-colors group"
           >
             <span>Start with Step 1: Browse Departures</span>
             <ArrowRight className="h-4 w-4 text-gold-400 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
