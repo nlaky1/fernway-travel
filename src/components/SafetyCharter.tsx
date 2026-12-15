@@ -106,7 +106,7 @@ export default function SafetyCharter() {
                       <h3 className="font-serif text-lg sm:text-xl font-medium text-fern-950">
                         {p.title}
                       </h3>
-                      <p className="text-xs text-gold-700 mt-0.5 font-light">{p.short}</p>
+                      <p className="text-xs sm:text-sm text-gold-700 mt-0.5 font-medium">{p.short}</p>
                     </div>
                   </div>
 
@@ -120,7 +120,7 @@ export default function SafetyCharter() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-gold-500/15 bg-ivory-50/70 text-xs sm:text-sm text-fern-800 font-light leading-relaxed">
+                  <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-gold-500/15 bg-ivory-50 text-sm sm:text-base text-fern-900 leading-relaxed">
                     <p>{p.details}</p>
                   </div>
                 )}
@@ -135,7 +135,7 @@ export default function SafetyCharter() {
           <h4 className="font-serif text-xl text-fern-950 font-medium">
             Have specific questions or anxiety about travelling solo?
           </h4>
-          <p className="mt-2 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-fern-900 leading-relaxed">
             Pallavi personally speaks to every single traveller before confirming their seat.
             Schedule a relaxed 15-minute introductory call.
           </p>

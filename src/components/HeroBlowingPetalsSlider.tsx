@@ -244,7 +244,7 @@ export default function HeroBlowingPetalsSlider() {
               Travel in Style.
             </h1>
 
-            <p className="text-xs text-fern-800/85 font-light max-w-xs leading-relaxed">
+            <p className="text-sm text-fern-900 font-normal max-w-sm leading-relaxed">
               Curated boutique journeys starting from Bhopal — across India &amp; beyond. Small sisterhood cohorts of 8 to 20.
             </p>
           </div>
@@ -316,7 +316,7 @@ export default function HeroBlowingPetalsSlider() {
                   Travel in Style.
                 </h1>
 
-                <p className="text-sm lg:text-base text-fern-800/90 font-light max-w-xl leading-relaxed">
+                <p className="text-base text-fern-900 font-normal max-w-xl leading-relaxed">
                   Thoughtfully curated journeys for women who’d rather not put their dreams on hold. 
                   Handpicked boutique stays, dedicated female tour leaders, and small sisterhood cohorts starting from Bhopal — traveling India &amp; beyond.
                 </p>
@@ -340,10 +340,10 @@ export default function HeroBlowingPetalsSlider() {
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-lg sm:text-2xl font-medium text-fern-950">
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-fern-950">
                     {currentSlide.tagline}
                   </h3>
-                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-fern-700 font-light leading-relaxed line-clamp-2 sm:line-clamp-none">
+                  <p className="mt-1.5 text-sm sm:text-base text-fern-900 font-normal leading-relaxed line-clamp-3 sm:line-clamp-none">
                     {currentSlide.description}
                   </p>
                 </div>

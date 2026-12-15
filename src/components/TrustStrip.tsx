@@ -40,14 +40,14 @@ export default function TrustStrip() {
                   idx > 0 ? "pt-5 sm:pt-0 lg:pl-6" : ""
                 }`}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-fern-50 text-fern-700 border border-gold-500/20 shadow-sm">
-                  <Icon className="h-5 w-5 text-gold-600" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-50 text-gold-700 border border-gold-400/50 shadow-sm">
+                  <Icon className="h-6 w-6 text-gold-600" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg font-medium text-fern-900">
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-fern-950">
                     {p.title}
                   </h3>
-                  <p className="mt-1 text-xs text-fern-700/80 leading-relaxed font-light">
+                  <p className="mt-1.5 text-sm sm:text-base text-fern-900 leading-relaxed font-normal">
                     {p.desc}
                   </p>
                 </div>
@@ -57,20 +57,20 @@ export default function TrustStrip() {
         </div>
 
         {/* Bottom Social Proof Bar */}
-        <div className="mt-6 pt-5 border-t border-gold-500/20 flex flex-wrap items-center justify-between gap-4 text-xs text-fern-800">
+        <div className="mt-6 pt-5 border-t border-gold-500/25 flex flex-wrap items-center justify-between gap-4 text-sm text-fern-950">
           <div className="flex items-center gap-2">
-            <span className="flex text-gold-500">★★★★★</span>
-            <span className="font-semibold text-fern-900">4.98 / 5.0</span>
-            <span className="text-fern-600">from 80+ sisterhood travelers across India</span>
+            <span className="flex text-gold-500 text-base">★★★★★</span>
+            <span className="font-bold text-fern-950">4.98 / 5.0</span>
+            <span className="text-fern-800">from 80+ sisterhood travelers across India</span>
           </div>
-          <div className="flex items-center gap-4 text-fern-600">
+          <div className="flex flex-wrap items-center gap-4 text-fern-900 font-medium">
             <span className="flex items-center gap-1.5">
-              <Award className="h-3.5 w-3.5 text-gold-500" />
+              <Award className="h-4 w-4 text-gold-600" />
               <span>Starting Location: Bhopal • India &amp; Beyond</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <HeartHandshake className="h-3.5 w-3.5 text-gold-500" />
-              <span>100% Female Owned & Led</span>
+              <HeartHandshake className="h-4 w-4 text-gold-600" />
+              <span>100% Female Owned &amp; Led</span>
             </span>
           </div>
         </div>

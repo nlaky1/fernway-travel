@@ -157,7 +157,7 @@ export default function BrandPillars() {
               <p className="font-serif italic text-lg sm:text-xl text-fern-900 border-l-2 border-gold-500 pl-4 my-4">
                 &quot;{current.quote}&quot;
               </p>
-              <p className="text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
+              <p className="text-sm sm:text-base text-fern-900 leading-relaxed">
                 {current.description}
               </p>
 

@@ -75,7 +75,7 @@ export default function HowItWorks() {
                     {s.title}
                   </h3>
 
-                  <p className="text-xs text-fern-700 leading-relaxed font-light">
+                  <p className="text-sm text-fern-900 leading-relaxed">
                     {s.desc}
                   </p>
                 </div>

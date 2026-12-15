@@ -79,7 +79,7 @@ export default function FAQSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-fern-800 font-light leading-relaxed border-t border-gold-500/10">
+                  <div className="px-5 sm:px-6 pb-6 pt-2 text-sm sm:text-base text-fern-900 leading-relaxed border-t border-gold-500/15">
                     <p>{faq.a}</p>
                   </div>
                 )}
@@ -90,7 +90,7 @@ export default function FAQSection() {
 
         {/* Still have questions? */}
         <div className="mt-12 text-center">
-          <p className="text-xs sm:text-sm text-fern-700 font-light">
+          <p className="text-sm sm:text-base text-fern-900">
             Still have a question we didn’t cover?
           </p>
           <a

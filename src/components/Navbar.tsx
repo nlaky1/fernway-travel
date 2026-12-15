@@ -85,7 +85,7 @@ export default function Navbar() {
               <a href="/#trips" className="hover:text-gold-600 transition-colors whitespace-nowrap">
                 Packages
               </a>
-              <a href="/#real-moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold whitespace-nowrap">
+              <a href="/moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold whitespace-nowrap">
                 ✦ Real Moments
               </a>
               <a href="/#story" className="hover:text-gold-600 transition-colors whitespace-nowrap">
@@ -202,7 +202,7 @@ export default function Navbar() {
                   Safety Charter &amp; Vetted Stays
                 </a>
                 <a
-                  href="/#real-moments"
+                  href="/moments"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1 font-semibold text-gold-700"
                 >

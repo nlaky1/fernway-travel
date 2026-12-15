@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import HeroBlowingPetalsSlider from "@/components/HeroBlowingPetalsSlider";
 import TrustStrip from "@/components/TrustStrip";
 import BrandPillars from "@/components/BrandPillars";
-import RealSisterhoodGallery from "@/components/RealSisterhoodGallery";
+import ExploreMomentsTeaser from "@/components/ExploreMomentsTeaser";
 import TripShowcase from "@/components/TripShowcase";
 import SafetyCharter from "@/components/SafetyCharter";
 import FoundersStory from "@/components/FoundersStory";
@@ -33,8 +33,8 @@ export default function Home() {
           <TrustStrip />
         </div>
 
-        {/* Real Unfiltered Sisterhood Moments & Video Reels (Client's Authentic Photos & Reels) */}
-        <RealSisterhoodGallery />
+        {/* Real Unfiltered Sisterhood Moments Teaser (Links to /moments) */}
+        <ExploreMomentsTeaser />
 
         {/* The 4 Brand Pillars (Explore • Travel • Connect • Grow with Official Brand Badges) */}
         <div className="reveal-on-scroll">

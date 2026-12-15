@@ -50,7 +50,7 @@ export default function FoundersStory() {
                 <p className="text-xs uppercase tracking-[0.2em] text-gold-700 font-semibold">
                   Founder &amp; Chief Wanderer
                 </p>
-                <p className="text-xs text-fern-600 font-light">
+                <p className="text-sm text-fern-800 font-medium">
                   Solo Traveler • Trip Architect • India &amp; Beyond
                 </p>
                 <p className="text-[11px] text-fern-500 font-medium pt-0.5">
@@ -83,7 +83,7 @@ export default function FoundersStory() {
                 Why I Created Fernway
               </h2>
 
-              <div className="space-y-3.5 text-xs sm:text-sm text-fern-800 font-light leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-fern-900 leading-relaxed">
                 <p>
                   Honestly, Fernway started with a thought that had been somewhere in my mind for a very long time.
                   I have always loved travelling. For me, travelling is not just about visiting beautiful places;
