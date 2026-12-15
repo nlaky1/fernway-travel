@@ -234,7 +234,7 @@ export default function HeroBlowingPetalsSlider() {
               <span className="flex h-1.5 w-1.5 rounded-full bg-gold-500 animate-pulse flex-shrink-0" />
               <span>Women-Only Travel Collective</span>
               <span className="text-gold-500">✦</span>
-              <span className="text-fern-600 font-normal">Max 14</span>
+              <span className="text-fern-600 font-normal">Max 20</span>
             </div>
 
             <h1 className="font-serif text-[26px] sm:text-3xl font-normal leading-[1.15] tracking-tight text-fern-950">
@@ -245,7 +245,7 @@ export default function HeroBlowingPetalsSlider() {
             </h1>
 
             <p className="text-xs text-fern-800/85 font-light max-w-xs leading-relaxed">
-              Curated boutique journeys starting from Bhopal — across India &amp; beyond. Small sisterhood cohorts of 8 to 14.
+              Curated boutique journeys starting from Bhopal — across India &amp; beyond. Small sisterhood cohorts of 8 to 20.
             </p>
           </div>
 
@@ -294,7 +294,7 @@ export default function HeroBlowingPetalsSlider() {
                 {/* Reassuring Sisterhood Tag */}
                 <div className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] sm:text-xs text-fern-800 border border-gold-500/30 shadow-sm whitespace-nowrap">
                   <Sparkles className="h-3.5 w-3.5 text-gold-500 flex-shrink-0" />
-                  <span className="font-medium">Solo, Not Alone • Cohorts of 8 to 14</span>
+                  <span className="font-medium">Solo, Not Alone • Cohorts of 8 to 20</span>
                 </div>
               </div>
             </div>
@@ -307,7 +307,7 @@ export default function HeroBlowingPetalsSlider() {
                   <span className="flex h-1.5 w-1.5 rounded-full bg-gold-500 animate-pulse" />
                   <span>Curated Women-Only Travel Collective</span>
                   <span className="text-gold-500">✦</span>
-                  <span className="text-fern-600 font-normal">Max 14 Guests</span>
+                  <span className="text-fern-600 font-normal">Max 20 Guests</span>
                 </div>
 
                 <h1 className="font-serif text-5xl lg:text-6xl font-normal leading-[1.08] tracking-tight text-fern-950">
@@ -369,7 +369,7 @@ export default function HeroBlowingPetalsSlider() {
                     </span>
                     <div className="flex items-center gap-2 mt-1 flex-wrap">
                       <span className="font-serif text-sm sm:text-base font-semibold text-fern-950 whitespace-nowrap">
-                        8–14 Women Cohort
+                        8–20 Women Cohort
                       </span>
                       <span className="rounded-full bg-gold-100 text-gold-800 px-2.5 py-0.5 text-[10px] font-semibold border border-gold-300 whitespace-nowrap">
                         {currentSlide.seatsLeft} spots left

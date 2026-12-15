@@ -34,7 +34,7 @@ export const SITE_CONFIG = {
 
   cohortLimits: {
     min: 8,
-    max: 14,
+    max: 20,
   },
 };
 

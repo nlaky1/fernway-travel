@@ -39,7 +39,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs text-ivory-300 font-light leading-relaxed max-w-sm">
-              Inspired by the imagery of a fresh new leaf reaching towards the sky, Fernway is a luxury women-only travel collective offering boutique group journeys with handpicked stays, vetted safety charters, and small sisterhood cohorts of 8 to 14.
+              Inspired by the imagery of a fresh new leaf reaching towards the sky, Fernway is a luxury women-only travel collective offering boutique group journeys with handpicked stays, vetted safety charters, and small sisterhood cohorts of 8 to 20.
             </p>
 
             <div className="flex items-center gap-3 pt-2">

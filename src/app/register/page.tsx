@@ -107,7 +107,7 @@ export default function RegisterPage() {
               <span className="italic font-light text-gold-600">Sisterhood</span>
             </h1>
             <p className="mt-3 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
-              Every Fernway journey is capped at 8 to 14 women, starting from Bhopal and traveling across India &amp; beyond. Fill in your registration details below and Pallavi will personally confirm your cohort spot.
+              Every Fernway journey is capped at 8 to 20 women, starting from Bhopal and traveling across India &amp; beyond. Fill in your registration details below and Pallavi will personally confirm your cohort spot.
             </p>
           </div>
 
@@ -123,7 +123,7 @@ export default function RegisterPage() {
                   <li className="flex items-start gap-2.5">
                     <Users className="h-4 w-4 text-gold-600 flex-shrink-0 mt-0.5" />
                     <span>
-                      <strong className="font-medium text-fern-950">Intimate Cohorts:</strong> Strictly 8–14 women per departure so no one ever feels lost in a crowd.
+                      <strong className="font-medium text-fern-950">Intimate Cohorts:</strong> Strictly 8–20 women per departure so no one ever feels lost in a crowd.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">

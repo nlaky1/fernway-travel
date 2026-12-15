@@ -8,7 +8,7 @@ export default function TrustStrip() {
     {
       icon: Users,
       title: "Women-Only Intimate Groups",
-      desc: "Strictly 8 to 14 like-minded women per departure. Safe, relaxed, and never like a commercial tour bus.",
+      desc: "Strictly 8 to 20 like-minded women per departure. Safe, relaxed, and never like a commercial tour bus.",
     },
     {
       icon: BedDouble,

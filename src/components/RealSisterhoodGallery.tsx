@@ -473,7 +473,7 @@ export default function RealSisterhoodGallery() {
                 Want to be part of our next sisterhood chapter?
               </h4>
               <p className="text-xs text-fern-700 font-light mt-0.5">
-                Upcoming April &amp; May departures are currently open with 8 to 14 guests maximum per cohort.
+                Upcoming departures are currently open with 8 to 20 guests maximum per cohort.
               </p>
             </div>
           </div>
@@ -602,7 +602,7 @@ export default function RealSisterhoodGallery() {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    <span>Cohort sizes limited to 8–14 women</span>
+                    <span>Cohort sizes limited to 8–20 women</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />

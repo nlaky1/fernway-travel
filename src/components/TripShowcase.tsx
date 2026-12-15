@@ -49,7 +49,7 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "January 7 – 9, 2027",
     duration: "3 Days / 2 Nights",
-    seatsTotal: 14,
+    seatsTotal: 20,
     seatsLeft: 6,
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
     tagline:
@@ -150,7 +150,7 @@ const TRIPS: Trip[] = [
     region: "West Coast, India",
     dates: "February 15 – 19, 2027",
     duration: "5 Days / 4 Nights",
-    seatsTotal: 14,
+    seatsTotal: 20,
     seatsLeft: 4,
     heroImage: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=70",
     tagline:
@@ -286,7 +286,7 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
-    seatsTotal: 14,
+    seatsTotal: 20,
     seatsLeft: 6,
     heroImage: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=70",
     tagline:
@@ -333,7 +333,7 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
-    seatsTotal: 14,
+    seatsTotal: 20,
     seatsLeft: 8,
     heroImage: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=70",
     tagline:
@@ -380,7 +380,7 @@ const TRIPS: Trip[] = [
     region: "Madhya Pradesh • Starting from Bhopal",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
-    seatsTotal: 14,
+    seatsTotal: 20,
     seatsLeft: 6,
     heroImage: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=70",
     tagline:
@@ -450,7 +450,7 @@ export default function TripShowcase() {
               Explore All Curated Packages
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-fern-700 font-light leading-relaxed">
-              Small cohorts of 8 to 14 women across Madhya Pradesh, Goa, and Vietnam. Select any package to view the full itinerary or send a query.
+              Small cohorts of 8 to 20 women across Madhya Pradesh, Goa, and Vietnam. Select any package to view the full itinerary or send a query.
             </p>
           </div>
 

@@ -9,7 +9,7 @@ export default function FAQSection() {
   const faqs = [
     {
       q: "I have never travelled solo before. Will I feel awkward or out of place?",
-      a: "Not at all! Over 60% of women on every Fernway trip are first-time solo travelers. Our small cohorts (8 to 14 guests) and pre-trip WhatsApp circle ensure you already know everyone's names and vibes before boarding your flight. By the first evening, awkwardness dissolves into warm laughter.",
+      a: "Not at all! Over 60% of women on every Fernway trip are first-time solo travelers. Our small cohorts (8 to 20 guests) and pre-trip WhatsApp circle ensure you already know everyone's names and vibes before boarding your flight. By the first evening, awkwardness dissolves into warm laughter.",
     },
     {
       q: "What is the typical age group of women on Fernway trips?",
