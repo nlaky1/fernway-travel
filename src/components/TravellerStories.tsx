@@ -123,12 +123,12 @@ export default function TravellerStories() {
             <Sparkles className="h-3.5 w-3.5 text-gold-500" />
             <span>Follow our real-time trip diaries on Instagram:</span>
             <a
-              href="https://instagram.com"
+              href="https://instagram.com/fernway.in"
               target="_blank"
               rel="noreferrer"
               className="font-bold text-gold-600 hover:text-fern-900 underline underline-offset-4"
             >
-              @fernwaywomen
+              @fernway.in
             </a>
           </div>
         </div>

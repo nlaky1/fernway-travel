@@ -83,27 +83,32 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
-                <a href="/trips/pachmarhi" className="hover:text-gold-300 transition-colors">
+                <a href="/madhya-pradesh-women-tours" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
+                  Madhya Pradesh Women Tours
+                </a>
+              </li>
+              <li>
+                <a href="/trips/pachmarhi-women-trip" className="hover:text-gold-300 transition-colors">
                   Pachmarhi, MP (Jan 7–9, 2027)
                 </a>
               </li>
               <li>
-                <a href="/trips/gandhi-sagar" className="hover:text-gold-300 transition-colors">
+                <a href="/trips/gandhi-sagar-women-trip" className="hover:text-gold-300 transition-colors">
                   Gandhi Sagar, MP (Jan 19–22, 2027)
                 </a>
               </li>
               <li>
-                <a href="/trips/goa" className="hover:text-gold-300 transition-colors">
+                <a href="/trips/goa-women-group-trip" className="hover:text-gold-300 transition-colors">
                   Goa Coastal (Feb 15–19, 2027)
                 </a>
               </li>
               <li>
-                <a href="/trips/vietnam" className="hover:text-gold-300 transition-colors">
+                <a href="/trips/vietnam-women-group-tour" className="hover:text-gold-300 transition-colors">
                   Vietnam Heritage (Mar 14–20, 2027)
                 </a>
               </li>
               <li>
-                <a href="/trips/chanderi" className="hover:text-gold-300 transition-colors">
+                <a href="/trips/chanderi-women-heritage-trip" className="hover:text-gold-300 transition-colors">
                   Chanderi, Ujjain &amp; Maheshwar
                 </a>
               </li>

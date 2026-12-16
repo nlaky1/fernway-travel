@@ -1,10 +1,20 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import RealSisterhoodGallery from "@/components/RealSisterhoodGallery";
 import Footer from "@/components/Footer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Real Sisterhood Photos & Video Reels | Fernway",
+  description:
+    "Candid photos and video reels from Fernway women-only departures: Pachmarhi MPT Amaltas, Gandhi Sagar, Goa sunsets, and Vietnam cruises.",
+  alternates: {
+    canonical: "https://www.fernway.in/moments",
+  },
+};
 
 export default function MomentsPage() {
   return (

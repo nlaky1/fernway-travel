@@ -24,8 +24,8 @@ export default function FAQSection() {
       a: "Yes, 100%! We collect your dietary preferences (pure vegetarian, Jain, vegan, gluten-sensitive, or non-vegetarian) during your pre-trip onboarding. All handpicked boutique restaurants and stays are instructed beforehand.",
     },
     {
-      q: "How physically demanding are the walks and treks?",
-      a: "Each trip page clearly states its fitness grade. Trips like Rajasthan, Kashmir, and Bali are Easy & Relaxed with gentle walks. Meghalaya features the Double Decker Living Root Bridge trek (approx. 3,000 stone steps down and up), which is done at an unhurried pace with plenty of resting stops.",
+      q: "How physically demanding are the walks and sightseeing?",
+      a: "Each trip page clearly states its pace and fitness grade. Departures across Pachmarhi (MPT Amaltas), Gandhi Sagar, Goa, Vietnam, Chanderi, Ujjain, and Maheshwar are Easy & Relaxed with gentle sightseeing walks and comfortable AC transfers from Bhopal.",
     },
     {
       q: "What is the booking and payment schedule?",
@@ -37,8 +37,26 @@ export default function FAQSection() {
     },
   ];
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.fernway.in/#faq",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  };
+
   return (
     <section id="faq" className="py-14 sm:py-20 bg-ivory-100 relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600 mb-2">

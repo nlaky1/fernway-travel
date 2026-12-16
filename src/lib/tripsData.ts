@@ -1,13 +1,18 @@
 export interface Trip {
   id: string;
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
   title: string;
   destination: string;
   region: string;
+  startingFrom: string;
   dates: string;
   duration: string;
   seatsTotal: number;
   seatsLeft: number;
   heroImage: string;
+  imageSourceLabel: "Fernway trip" | "Destination";
   tagline: string;
   vibe: string;
   attractions: string[];
@@ -21,19 +26,26 @@ export interface Trip {
   }[];
   inclusions: string[];
   exclusions: string[];
+  faqs: { q: string; a: string }[];
 }
 
 export const TRIPS: Trip[] = [
   {
     id: "pachmarhi",
+    slug: "pachmarhi-women-trip",
+    seoTitle: "Pachmarhi Women-Only Trip from Bhopal | 7–9 Jan 2027",
+    seoDescription:
+      "A 3-day women-only trip from Bhopal, staying at MPT Amaltas: Bee Falls, Pandava Caves, Jatashankar and Dhoopgarh sunset. Small group of 8–20 women.",
     title: "Pachmarhi: Satpura Mist & MPT Amaltas",
     destination: "Pachmarhi, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",
+    startingFrom: "Bhopal, Madhya Pradesh",
     dates: "January 7 – 9, 2027",
     duration: "3 Days / 2 Nights",
     seatsTotal: 20,
     seatsLeft: 6,
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
+    imageSourceLabel: "Fernway trip",
     tagline:
       "Starting from Bhopal, escape to the Queen of Satpura — stay at MPT Amaltas, explore misty waterfalls, ancient caves, and golden sunsets.",
     vibe: "Satpura Hills, MPT Amaltas & Sisterhood Mornings",
@@ -70,17 +82,41 @@ export const TRIPS: Trip[] = [
       "Dedicated female trip leader & 24/7 safety net",
     ],
     exclusions: ["Personal shopping & camera/safari entry fees", "Lunches en route"],
+    faqs: [
+      {
+        q: "Where does the Pachmarhi women-only trip start from?",
+        a: "The group departs together from Bhopal in private AC coaches, led by founder Pallavi Vyas and a dedicated female trip manager.",
+      },
+      {
+        q: "Where will we stay in Pachmarhi?",
+        a: "We stay at MPT Amaltas in Pachmarhi in twin-sharing heritage cottages and Gond-art suites, audited for women's safety and comfort.",
+      },
+      {
+        q: "Is this trip suitable for first-time solo female travelers?",
+        a: "Yes. Most guests join solo in a small group of 8 to 20 women, with a pre-trip WhatsApp circle so you know everyone before departure.",
+      },
+      {
+        q: "How is the pricing shared?",
+        a: "Package pricing is shared personally one-to-one on WhatsApp (+91 79999 19170) or via your itinerary query.",
+      },
+    ],
   },
   {
     id: "gandhi-sagar",
+    slug: "gandhi-sagar-women-trip",
+    seoTitle: "Gandhi Sagar Women-Only Trip | Backwaters & Rock Art",
+    seoDescription:
+      "4 days at Gandhi Sagar with a small group of women: backwaters, Chaturbhuj Nala rock art and Hinglajgarh Fort, with a lakeside MPT stay. 19–22 Jan 2027.",
     title: "Gandhi Sagar: Backwaters & Ancient Rock Art",
     destination: "Gandhi Sagar, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",
+    startingFrom: "Bhopal, Madhya Pradesh",
     dates: "January 19 – 22, 2027",
     duration: "4 Days / 3 Nights",
     seatsTotal: 12,
     seatsLeft: 5,
     heroImage: "/real-travelers/gandhisagar_mpt_resort_poster.webp",
+    imageSourceLabel: "Fernway trip",
     tagline:
       "Starting from Bhopal, discover Madhya Pradesh's hidden lakeside gem — serene dam backwaters, prehistoric rock paintings, and forest retreats.",
     vibe: "Lakeside Calm, Prehistoric Heritage & Boutique Nature",
@@ -124,17 +160,33 @@ export const TRIPS: Trip[] = [
       "Dedicated female trip leader throughout",
     ],
     exclusions: ["Sanctuary permit charges if applicable", "Personal expenses"],
+    faqs: [
+      {
+        q: "What makes Gandhi Sagar special for a women-only trip?",
+        a: "It offers peaceful lakeside backwaters, prehistoric Chaturbhuj Nala rock art, Hinglajgarh Fort, and a secure MPT Resort stay away from noisy crowds.",
+      },
+      {
+        q: "Do we travel together from Bhopal?",
+        a: "Yes, private AC transfers depart from Bhopal with the full group and female trip lead.",
+      },
+    ],
   },
   {
     id: "goa",
+    slug: "goa-women-group-trip",
+    seoTitle: "Goa Women-Only Group Trip | 15–19 Feb 2027 | Fernway",
+    seoDescription:
+      "A 5-day women-only Goa trip: Latin Quarter walks, sunset sails and slow beach days with a small group of women. 15–19 Feb 2027. Get the itinerary.",
     title: "Goa Coastal: Latin Quarters & Sunset Sails",
     destination: "Goa Coastal Retreat",
     region: "West Coast, India",
+    startingFrom: "Goa (Flight assistance from Bhopal)",
     dates: "February 15 – 19, 2027",
     duration: "5 Days / 4 Nights",
     seatsTotal: 20,
     seatsLeft: 4,
     heroImage: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=70",
+    imageSourceLabel: "Destination",
     tagline:
       "Pastel-painted Portuguese lanes in Fontainhas, tranquil South Goa coves, heritage churches, and golden sunset cruises.",
     vibe: "Coastal Chic, Heritage Walks & Slow Beach Mornings",
@@ -185,17 +237,33 @@ export const TRIPS: Trip[] = [
       "Dedicated female trip leader",
     ],
     exclusions: ["Flights / trains to Goa (Bhopal-Goa flight assistance provided)", "Personal shopping & water sports"],
+    faqs: [
+      {
+        q: "Is this a party trip or a relaxed coastal getaway?",
+        a: "It is a curated, unhurried coastal retreat focusing on South Goa's serene beaches, Fontainhas heritage walks, spice farms, and sunset cruises.",
+      },
+      {
+        q: "Can women from Bhopal and other cities join?",
+        a: "Yes! Women join from Bhopal, Indore, Delhi, Mumbai, and across India with flight coordination support.",
+      },
+    ],
   },
   {
     id: "vietnam",
+    slug: "vietnam-women-group-tour",
+    seoTitle: "Vietnam Women-Only Group Tour from India | Mar 2027",
+    seoDescription:
+      "7 days in Vietnam with a small women-only group from India: Halong Bay karsts and Hoi An lanterns. 14–20 Mar 2027. Ask Pallavi for the day-by-day plan.",
     title: "Vietnam Heritage: Halong Karsts & Hoi An Lanterns",
     destination: "Vietnam Heritage & Halong Bay",
     region: "Southeast Asia",
+    startingFrom: "India (Group coordination by Fernway)",
     dates: "March 14 – 20, 2027",
     duration: "7 Days / 6 Nights",
     seatsTotal: 12,
     seatsLeft: 4,
     heroImage: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=70",
+    imageSourceLabel: "Destination",
     tagline:
       "Overnight 5★ suite cruise among emerald karst towers in Halong Bay, Ba Na Hills Golden Bridge, and candlelit Hoi An lantern walks.",
     vibe: "Heritage Elegance, Emerald Bays & Silk Lantern Magic",
@@ -260,17 +328,33 @@ export const TRIPS: Trip[] = [
       "Dedicated female tour lead from India",
     ],
     exclusions: ["International flights", "Vietnam e-Visa"],
+    faqs: [
+      {
+        q: "Does a female tour lead travel with the group from India?",
+        a: "Yes, a dedicated female tour lead accompanies the cohort throughout Vietnam for seamless safety and comfort.",
+      },
+      {
+        q: "Are vegetarian/Indian meal options available?",
+        a: "Yes, we pre-arrange vegetarian and dietary-friendly meals across Hanoi, Halong Bay, and Hoi An.",
+      },
+    ],
   },
   {
     id: "chanderi",
+    slug: "chanderi-women-heritage-trip",
+    seoTitle: "Chanderi Heritage Trip for Women | Fort & Silk Weavers",
+    seoDescription:
+      "A 3-day women-only heritage trip to Chanderi: the fort, Badal Mahal and time with the town's silk weavers. Small groups from Bhopal. Ask for dates.",
     title: "Chanderi: Royal Forts & Handloom Silk",
     destination: "Chanderi, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",
+    startingFrom: "Bhopal, Madhya Pradesh",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
     seatsTotal: 20,
     seatsLeft: 6,
     heroImage: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=70",
+    imageSourceLabel: "Destination",
     tagline:
       "Starting from Bhopal, explore Chanderi Fort, Badal Mahal Gate, centuries-old stepwells, and meet master Chanderi silk weavers.",
     vibe: "Royal Architecture, Handloom Craft & Quiet Heritage",
@@ -307,17 +391,29 @@ export const TRIPS: Trip[] = [
       "Dedicated female trip leader",
     ],
     exclusions: ["Personal saree/handloom shopping", "Lunches en route"],
+    faqs: [
+      {
+        q: "Will we get to buy authentic Chanderi sarees directly from weavers?",
+        a: "Yes! Day 2 includes a curated visit to master Chanderi handloom weaving families.",
+      },
+    ],
   },
   {
     id: "ujjain",
+    slug: "ujjain-women-trip",
+    seoTitle: "Ujjain Trip for Women | Mahakal Lok & Ram Ghat Aarti",
+    seoDescription:
+      "A 3-day women-only trip to Ujjain: Mahakaleshwar, Mahakal Lok and the Ram Ghat aarti, at a calm pace with a small group. Starting from Bhopal.",
     title: "Ujjain: Sacred Mahakal Lok & Shipra Aarti",
     destination: "Ujjain, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",
+    startingFrom: "Bhopal, Madhya Pradesh",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
     seatsTotal: 20,
     seatsLeft: 8,
     heroImage: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=70",
+    imageSourceLabel: "Destination",
     tagline:
       "Starting from Bhopal, experience peaceful darshan at Mahakaleshwar Jyotirlinga, the grand Mahakal Lok Corridor, and Shipra Aarti.",
     vibe: "Sacred Heritage, Soulful Aarti & Safe Group Darshan",
@@ -354,17 +450,29 @@ export const TRIPS: Trip[] = [
       "Dedicated female trip coordinator",
     ],
     exclusions: ["VIP darshan tickets if opted", "Personal offerings"],
+    faqs: [
+      {
+        q: "Is temple darshan assisted for solo women and senior travelers?",
+        a: "Yes, our trip coordinator handles logistics at a calm, unhurried pace starting from Bhopal.",
+      },
+    ],
   },
   {
     id: "maheshwar",
+    slug: "maheshwar-women-trip",
+    seoTitle: "Maheshwar Trip for Women | Ahilya Fort & Narmada Ghats",
+    seoDescription:
+      "A 3-day women-only trip to Maheshwar: Ahilya Fort, the Narmada ghats and Rehwa handlooms, in a small group from Bhopal. Ask for upcoming dates.",
     title: "Maheshwar: Ahilya Fort & Narmada Ghats",
     destination: "Maheshwar, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",
+    startingFrom: "Bhopal, Madhya Pradesh",
     dates: "Upcoming 2027 • Custom & Group",
     duration: "3 Days / 2 Nights",
     seatsTotal: 20,
     seatsLeft: 6,
     heroImage: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=70",
+    imageSourceLabel: "Destination",
     tagline:
       "Starting from Bhopal, unwind by the sacred Narmada Ghats, walk inside Ahilya Fort, and witness authentic Maheshwari handloom weaving.",
     vibe: "Riverside Serenity, Holkar Heritage & Handloom Craft",
@@ -401,5 +509,15 @@ export const TRIPS: Trip[] = [
       "Dedicated female trip leader",
     ],
     exclusions: ["Handloom purchases", "Personal expenses"],
+    faqs: [
+      {
+        q: "Can we combine Maheshwar with a custom women's group?",
+        a: "Yes! Reach out on WhatsApp or via /register for upcoming cohort dates or private women's groups from Bhopal.",
+      },
+    ],
   },
 ];
+
+export function findTripBySlugOrId(idOrSlug: string): Trip | undefined {
+  return TRIPS.find((t) => t.slug === idOrSlug || t.id === idOrSlug);
+}

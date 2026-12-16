@@ -81,7 +81,7 @@ export default function TripShowcase() {
               className="w-[85vw] sm:w-[350px] lg:w-[370px] flex-shrink-0 snap-start rounded-2xl border border-gold-500/30 bg-ivory-50 overflow-hidden shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
             >
               {/* Trip Photo Banner with Badges */}
-              <Link href={`/trips/${trip.id}`} className="relative h-48 sm:h-52 w-full overflow-hidden bg-fern-900 block">
+              <Link href={`/trips/${trip.slug}`} className="relative h-48 sm:h-52 w-full overflow-hidden bg-fern-900 block">
                 <img
                   src={trip.heroImage}
                   alt={trip.title}
@@ -153,7 +153,7 @@ export default function TripShowcase() {
                 <div className="mt-4 flex flex-col gap-2">
                   <div className="flex items-center gap-2">
                     <Link
-                      href={`/trips/${trip.id}`}
+                      href={`/trips/${trip.slug}`}
                       className="flex-1 inline-flex items-center justify-center gap-1 rounded-full border border-fern-900/35 bg-white py-2.5 px-3 text-xs sm:text-sm font-semibold text-fern-950 hover:bg-fern-900 hover:text-white transition-colors"
                     >
                       <span>View Itinerary</span>

@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   },
   
   domain: {
-    production: "https://fernway.in",
+    production: "https://www.fernway.in",
     vercel: "https://fernway-site-red.vercel.app",
   },
   

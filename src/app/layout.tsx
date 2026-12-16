@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat, Caveat } from "next/font/google";
+import SiteStructuredData from "@/components/StructuredData";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,24 +25,35 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fernway.in"),
-  title: "Fernway — Curated Boutique Journeys for Women | Solo, Not Alone",
+  metadataBase: new URL("https://www.fernway.in"),
+  title: "Fernway | Women-Only Group Trips from Bhopal, India",
   description:
-    "Travel freely, travel safely, travel in style. Fernway is an exclusive women-only travel collective offering handpicked stays, vetted safety charters, and small group sisterhood voyages across Kashmir, Meghalaya, Spiti, Rajasthan, Bali, and beyond.",
+    "Small, founder-led trips for women from Bhopal: Madhya Pradesh, Goa and Vietnam. 8–20 women per group. Travel freely, travel safely. Solo, not alone.",
   keywords: [
     "women only trips",
+    "women only group tours from Bhopal",
     "safe group tours for women in India",
-    "female solo travel community",
-    "women travel club India",
-    "Fernway",
-    "women wanderlust",
-    "luxury women trips",
+    "Madhya Pradesh women tours",
+    "Pachmarhi women only trip",
+    "Gandhi Sagar women trip",
+    "female solo travel community India",
     "Fernway travel",
     "Pallavi Vyas Fernway",
   ],
-  authors: [{ name: "Pallavi Vyas", url: "https://fernway.in" }],
+  authors: [{ name: "Pallavi Vyas", url: "https://www.fernway.in" }],
   alternates: {
-    canonical: "https://fernway.in",
+    canonical: "https://www.fernway.in",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [
@@ -55,9 +67,10 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "Fernway — Travel Freely. Travel Safely. Travel in Style.",
+    title: "Fernway | Women-Only Group Trips from Bhopal, India",
     description:
-      "Curated boutique group journeys for women who would rather not wait. Handpicked premium stays, certified woman trip leads, and 24x7 safety protocols.",
+      "Small, founder-led trips for women from Bhopal: Madhya Pradesh, Goa and Vietnam. 8–20 women per group. Travel freely, travel safely. Solo, not alone.",
+    url: "https://www.fernway.in",
     type: "website",
     locale: "en_IN",
     siteName: "Fernway — Women Who Wander",
@@ -82,6 +95,7 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${montserrat.variable} ${caveat.variable} font-sans bg-ivory-100 text-fern-950 antialiased selection:bg-gold-500 selection:text-white`}
       >
+        <SiteStructuredData />
         {children}
       </body>
     </html>
