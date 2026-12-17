@@ -430,10 +430,13 @@ export default function RegisterPage() {
                             <img
                               src={SITE_CONFIG.payment.upiQrImage}
                               alt="Fernway UPI payment QR"
-                              className="h-56 w-56 rounded-xl border border-gold-500/40 bg-white p-2"
+                              className="h-auto w-56 rounded-xl border border-gold-500/40 bg-white p-2"
                             />
                             <p className="text-sm text-fern-900 text-center font-medium">
                               Scan with any UPI app (GPay, PhonePe, Paytm) and pay the amount above.
+                            </p>
+                            <p className="text-xs text-fern-700 text-center">
+                              On this phone? Pay to UPI ID <strong className="select-all">{SITE_CONFIG.payment.upiId}</strong> in your UPI app.
                             </p>
                           </>
                         ) : (

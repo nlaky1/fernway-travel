@@ -35,7 +35,8 @@ export const SITE_CONFIG = {
   // Registration payment step. Put Pallavi's real UPI QR in /public/brand/ and set its
   // path here (e.g. "/brand/upi_qr.png"); while null, /register shows a DEMO QR placeholder.
   payment: {
-    upiQrImage: null as string | null,
+    upiQrImage: "/brand/upi_qr.png" as string | null,
+    upiId: "pal9170@axisbank",
   },
 
   cohortLimits: {
