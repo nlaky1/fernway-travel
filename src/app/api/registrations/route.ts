@@ -8,48 +8,70 @@ import {
   makeId,
   unauthorized,
 } from "@/lib/sheetWebhook";
+import {
+  EMAIL_RE,
+  PHONE_RE,
+  badRequest,
+  guardPost,
+  isKnownTrip,
+  rateLimited,
+  readJsonObject,
+  str,
+  tooMany,
+} from "@/lib/security";
+
+const TRAVEL_TYPES = ["Solo Traveler", "Mother & Daughter", "Friends / Sisters Duo", "Custom Group"] as const;
 
 // Registrations live in the Google Sheet; this endpoint only returns the sheet link (admin only).
 export async function GET(req: NextRequest) {
+  if (rateLimited(req, "adminget", 30)) return tooMany();
   if (!isAdmin(req)) return unauthorized();
   return adminListResponse("registrations");
 }
 
 export async function POST(req: NextRequest) {
+  const blocked = guardPost(req);
+  if (blocked) return blocked;
+  if (rateLimited(req, "lead", 5)) return tooMany();
   try {
-    const body = await req.json();
-    const {
+    const body = await readJsonObject(req);
+    if (!body) return badRequest("Invalid request payload.");
+
+    // Explicit allowlist: only these fields are read; everything else is ignored.
+    const fullName = str(body.fullName, 100);
+    const email = str(body.email, 254);
+    const phone = str(body.phone, 20);
+    const city = str(body.city, 100);
+    const destination = str(body.destination, 200);
+    const emergencyContactName = str(body.emergencyContactName, 100);
+    const emergencyContactPhone = str(body.emergencyContactPhone, 20);
+    const dietaryOrNotes = str(body.dietaryOrNotes, 1000);
+
+    if (!fullName || !email || !phone || !destination) {
+      return badRequest("Full name, email, phone, and tour package are required.");
+    }
+    if (city === null || emergencyContactName === null || dietaryOrNotes === null || emergencyContactPhone === null) {
+      return badRequest("One or more fields are too long or invalid.");
+    }
+    if (!EMAIL_RE.test(email)) return badRequest("Please enter a valid email address.");
+    if (!PHONE_RE.test(phone) || (emergencyContactPhone && !PHONE_RE.test(emergencyContactPhone))) {
+      return badRequest("Please enter a valid phone number.");
+    }
+    if (!isKnownTrip(destination)) return badRequest("Unknown tour package.");
+    const travelType = TRAVEL_TYPES.find((t) => t === body.travelType) ?? "Solo Traveler";
+
+    const registration: TripRegistration = {
+      id: makeId("REG"),
       fullName,
       email,
       phone,
-      city,
+      city: city || "Bhopal",
       destination,
       travelType,
       emergencyContactName,
       emergencyContactPhone,
       dietaryOrNotes,
-      agreedSafetyCharter,
-    } = body;
-
-    if (!fullName || !email || !phone || !destination) {
-      return NextResponse.json(
-        { error: "Full name, email, phone, and tour package are required." },
-        { status: 400 }
-      );
-    }
-
-    const registration: TripRegistration = {
-      id: makeId("REG"),
-      fullName: String(fullName).trim(),
-      email: String(email).trim(),
-      phone: String(phone).trim(),
-      city: String(city || "Bhopal").trim(),
-      destination: String(destination).trim(),
-      travelType: travelType || "Solo Traveler",
-      emergencyContactName: String(emergencyContactName || "").trim(),
-      emergencyContactPhone: String(emergencyContactPhone || "").trim(),
-      dietaryOrNotes: String(dietaryOrNotes || "").trim(),
-      agreedSafetyCharter: Boolean(agreedSafetyCharter),
+      agreedSafetyCharter: body.agreedSafetyCharter === true,
       status: "Pending",
       createdAt: new Date().toISOString(),
     };

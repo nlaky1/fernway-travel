@@ -1,7 +1,11 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { guardPost, rateLimited, tooMany } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
+  const blocked = guardPost(req);
+  if (blocked) return blocked;
+  if (rateLimited(req, "auth", 5)) return tooMany();
   try {
     const { passcode } = await req.json();
     const expected = process.env.ADMIN_PASSCODE;

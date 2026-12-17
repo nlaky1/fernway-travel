@@ -4,16 +4,22 @@ import * as reg from "@/app/api/registrations/route";
 import * as contact from "@/app/api/contact/route";
 import { TOUR_PACKAGES_LIST } from "@/lib/fernwayTypes";
 import { TRIPS } from "@/lib/tripsData";
+import { resetRateLimits } from "@/lib/security";
 import { mockFetchOk, restoreEnv, saveEnv, sentBody, setWebhookEnv } from "./helpers";
 
 beforeEach(() => {
   saveEnv();
+  resetRateLimits();
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 afterEach(restoreEnv);
 
 const post = (body: unknown) =>
-  new NextRequest("http://localhost/api/x", { method: "POST", body: JSON.stringify(body) });
+  new NextRequest("http://localhost/api/x", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
 const withAuth = (method: string, pass?: string) =>
   new NextRequest("http://localhost/api/x", {
     method,
@@ -126,5 +132,84 @@ describe("tripsData", () => {
     const withPrice = TRIPS.filter((t) => t.priceNote);
     expect(withPrice.map((t) => t.destination)).toEqual([expect.stringContaining("Pachmarhi")]);
     expect(JSON.stringify(TRIPS.filter((t) => !t.priceNote))).not.toMatch(/₹|\bINR\b|Rs\.?\s?\d/);
+  });
+});
+
+describe("security hardening", () => {
+  const raw = (body: string, headers: Record<string, string>) =>
+    new NextRequest("http://localhost/api/x", { method: "POST", headers, body });
+  const json = { "content-type": "application/json" };
+  const good = { name: "A", email: "a@example.com", message: "hi" };
+
+  it("415 for non-JSON content type", async () => {
+    setWebhookEnv();
+    const f = mockFetchOk();
+    const res = await contact.POST(raw(JSON.stringify(good), { "content-type": "text/plain" }));
+    expect(res.status).toBe(415);
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("403 for cross-origin POST, allows fernway.in", async () => {
+    setWebhookEnv();
+    mockFetchOk();
+    const bad = await contact.POST(raw(JSON.stringify(good), { ...json, origin: "https://evil.example" }));
+    expect(bad.status).toBe(403);
+    const ok = await contact.POST(raw(JSON.stringify(good), { ...json, origin: "https://www.fernway.in" }));
+    expect(ok.status).toBe(201);
+  });
+  it("400 on bad email, bad phone, unknown destination, overlong fields", async () => {
+    setWebhookEnv();
+    const f = mockFetchOk();
+    const b = regBody(TOUR_PACKAGES_LIST[0]);
+    for (const patch of [
+      { email: "nope" },
+      { phone: "abc" },
+      { destination: "Atlantis" },
+      { fullName: "x".repeat(101) },
+      { dietaryOrNotes: "x".repeat(1001) },
+      { fullName: { $ne: 1 } },
+    ]) {
+      resetRateLimits();
+      expect((await reg.POST(post({ ...b, ...patch }))).status).toBe(400);
+    }
+    resetRateLimits();
+    expect((await contact.POST(post({ ...good, message: "x".repeat(2001) }))).status).toBe(400);
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("413/400 for oversized body", async () => {
+    const res = await contact.POST(raw(JSON.stringify({ ...good, junk: "x".repeat(20000) }), json));
+    expect([400, 413]).toContain(res.status);
+  });
+  it("ignores unknown fields (no mass assignment)", async () => {
+    setWebhookEnv();
+    const f = mockFetchOk();
+    await reg.POST(post({ ...regBody(TOUR_PACKAGES_LIST[0]), status: "Confirmed", id: "X", isAdmin: true }));
+    const sent = sentBody(f);
+    expect(sent.status).toBeUndefined();
+    expect(sent.isAdmin).toBeUndefined();
+    expect(sent.id).toMatch(/^FERN-REG-/);
+  });
+  it("429 after 5 POSTs per IP on lead routes", async () => {
+    setWebhookEnv();
+    mockFetchOk();
+    const req = () =>
+      new NextRequest("http://localhost/api/x", {
+        method: "POST",
+        headers: { ...json, "x-forwarded-for": "9.9.9.9" },
+        body: JSON.stringify(good),
+      });
+    for (let i = 0; i < 5; i++) expect((await contact.POST(req())).status).toBe(201);
+    expect((await contact.POST(req())).status).toBe(429);
+  });
+  it("admin auth is rate limited to 5/min per IP", async () => {
+    process.env.ADMIN_PASSCODE = "right";
+    const auth = await import("@/app/api/admin/auth/route");
+    const req = () =>
+      new NextRequest("http://localhost/api/admin/auth", {
+        method: "POST",
+        headers: { ...json, "x-forwarded-for": "8.8.8.8" },
+        body: JSON.stringify({ passcode: "wrong" }),
+      });
+    for (let i = 0; i < 5; i++) expect((await auth.POST(req())).status).toBe(401);
+    expect((await auth.POST(req())).status).toBe(429);
   });
 });
