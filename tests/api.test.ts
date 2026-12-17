@@ -34,7 +34,7 @@ const regBody = (destination: string) => ({
 });
 
 describe("POST /api/registrations", () => {
-  it.each(["fullName", "phone", "destination"])("400 when %s missing", async (k) => {
+  it.each(["fullName", "email", "phone", "destination"])("400 when %s missing", async (k) => {
     setWebhookEnv();
     const f = mockFetchOk();
     const b: Record<string, string> = regBody(TOUR_PACKAGES_LIST[0]);

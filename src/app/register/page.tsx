@@ -256,10 +256,11 @@ export default function RegisterPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-semibold uppercase tracking-wider text-fern-800 mb-1.5">
-                        Email (optional, for confirmation mail)
+                        Email Address * (we send your confirmation here)
                       </label>
                       <input
                         type="email"
+                        required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="ananya@example.com"
