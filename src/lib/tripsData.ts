@@ -27,6 +27,8 @@ export interface Trip {
   inclusions: string[];
   exclusions: string[];
   faqs: { q: string; a: string }[];
+  /** Shown only on the /register success screen (never on public pages). */
+  priceNote?: string;
 }
 
 export const TRIPS: Trip[] = [
@@ -44,6 +46,7 @@ export const TRIPS: Trip[] = [
     duration: "3 Days / 2 Nights",
     seatsTotal: 20,
     seatsLeft: 6,
+    priceNote: "₹13,499 per woman · double-sharing accommodation",
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
     imageSourceLabel: "Fernway trip",
     tagline:

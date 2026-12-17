@@ -46,6 +46,7 @@ export default function AdminPortalPage() {
   const [activeTab, setActiveTab] = useState<AdminTab>("registrations");
   const [registrations, setRegistrations] = useState<TripRegistration[]>([]);
   const [contacts, setContacts] = useState<ContactInquiry[]>([]);
+  const [sheetUrl, setSheetUrl] = useState<string | null>(null);
   const [quickLeads, setQuickLeads] = useState<QuickLead[]>([]);
   const [isLoadingData, setIsLoadingData] = useState(false);
 
@@ -56,6 +57,7 @@ export default function AdminPortalPage() {
     if (typeof window !== "undefined") {
       const authed = sessionStorage.getItem("fernway_admin_auth") === "true";
       if (authed) {
+        setPasscode(sessionStorage.getItem("fernway_admin_pass") || "");
         setIsAuthenticated(true);
       }
     }
@@ -65,11 +67,12 @@ export default function AdminPortalPage() {
     setIsLoadingData(true);
     try {
       const [regRes, contactRes] = await Promise.all([
-        fetch("/api/registrations"),
-        fetch("/api/contact"),
+        fetch("/api/registrations", { headers: { "x-admin-passcode": passcode } }),
+        fetch("/api/contact", { headers: { "x-admin-passcode": passcode } }),
       ]);
       const regJson = await regRes.json();
       const contactJson = await contactRes.json();
+      if (typeof regJson.sheetUrl === "string") setSheetUrl(regJson.sheetUrl);
 
       const apiRegs: TripRegistration[] = Array.isArray(regJson.registrations)
         ? regJson.registrations
@@ -129,6 +132,7 @@ export default function AdminPortalPage() {
       });
       if (res.ok) {
         sessionStorage.setItem("fernway_admin_auth", "true");
+        sessionStorage.setItem("fernway_admin_pass", passcode);
         setIsAuthenticated(true);
       } else {
         setAuthError("Incorrect passcode. Please try again.");
@@ -142,6 +146,7 @@ export default function AdminPortalPage() {
 
   const handleLogout = () => {
     sessionStorage.removeItem("fernway_admin_auth");
+    sessionStorage.removeItem("fernway_admin_pass");
     setIsAuthenticated(false);
     setPasscode("");
   };
@@ -158,7 +163,7 @@ export default function AdminPortalPage() {
       );
       await fetch("/api/registrations", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-admin-passcode": passcode },
         body: JSON.stringify({ id, status }),
       });
     } catch {
@@ -178,7 +183,7 @@ export default function AdminPortalPage() {
       );
       await fetch("/api/contact", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-admin-passcode": passcode },
         body: JSON.stringify({ id, status }),
       });
     } catch {
@@ -371,6 +376,16 @@ export default function AdminPortalPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            {sheetUrl && (
+              <a
+                href={sheetUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3.5 py-1.5 text-xs font-semibold text-fern-950 hover:bg-gold-400 transition-colors"
+              >
+                <span>Open registrations sheet</span>
+              </a>
+            )}
             <Link
               href="/"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 px-3.5 py-1.5 text-xs text-ivory-200 hover:bg-fern-900 transition-colors"

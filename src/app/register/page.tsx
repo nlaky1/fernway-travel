@@ -33,6 +33,7 @@ export default function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [createdReg, setCreatedReg] = useState<TripRegistration | null>(null);
+  const [priceNote, setPriceNote] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,6 +74,7 @@ export default function RegisterPage() {
         // ignore localStorage errors
       }
 
+      setPriceNote(typeof data.priceNote === "string" ? data.priceNote : null);
       setCreatedReg(reg);
     } catch {
       setErrorMsg("Network error. Please try again or reach out on WhatsApp.");
@@ -82,7 +84,7 @@ export default function RegisterPage() {
   };
 
   const whatsappConfirmMsg = createdReg
-    ? `Hi Pallavi! I just registered for *${createdReg.destination}* on Fernway (Ref: ${createdReg.id}). Name: ${createdReg.fullName}, City: ${createdReg.city}, Companion: ${createdReg.travelType}. Please share the next steps!`
+    ? `Hi Pallavi, I just registered for ${createdReg.destination} (Reg ID ${createdReg.id}). Please send the payment QR.`
     : "";
 
   return (
@@ -372,8 +374,12 @@ export default function RegisterPage() {
                     <p><strong>Status:</strong> <span className="text-amber-700 font-semibold">{createdReg.status} Confirmation</span></p>
                   </div>
 
+                  <p className="text-sm font-semibold text-fern-900 max-w-md mx-auto">
+                    {priceNote ?? "Pallavi will share the price on WhatsApp."}
+                  </p>
+
                   <p className="text-xs text-fern-700 max-w-md mx-auto leading-relaxed">
-                    Pallavi Vyas has received your registration. Tap below to send your reference directly on WhatsApp for priority seat confirmation.
+                    <strong>To confirm your seat:</strong> Pallavi will WhatsApp you the UPI payment QR. Pay, send the payment screenshot on WhatsApp, and your seat is confirmed once payment is verified.
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -384,7 +390,7 @@ export default function RegisterPage() {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-xs font-semibold text-white shadow-md hover:bg-emerald-800 transition-colors"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Confirm on WhatsApp</span>
+                      <span>Message Pallavi on WhatsApp</span>
                     </a>
 
                     <button
@@ -393,6 +399,7 @@ export default function RegisterPage() {
                         setFullName("");
                         setEmail("");
                         setPhone("");
+                        setPriceNote(null);
                       }}
                       className="w-full sm:w-auto rounded-full border border-fern-800/30 bg-white px-6 py-3 text-xs font-semibold text-fern-900 hover:bg-ivory-100 transition-colors cursor-pointer"
                     >

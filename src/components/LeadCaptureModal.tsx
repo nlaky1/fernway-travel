@@ -22,6 +22,7 @@ export default function LeadCaptureModal({
   const [travelTimeline, setTravelTimeline] = useState("Jan – Mar 2027");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   useEffect(() => {
     if (destinationPref) {
@@ -43,7 +44,7 @@ export default function LeadCaptureModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
@@ -63,10 +64,29 @@ export default function LeadCaptureModal({
       // ignore
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 600);
+    // Also send the query to the server (Google Sheet); localStorage above stays as a backup
+    let saved = false;
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          subject: "Trip query (website modal)",
+          destinationInterest: selectedDestination,
+          message: `Trip query for ${selectedDestination}. Preferred timeline: ${travelTimeline}.`,
+          source: "website-query-modal",
+        }),
+      });
+      saved = res.ok;
+    } catch {
+      saved = false;
+    }
+    setSaveFailed(!saved);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
   const destinationsList = [
@@ -254,6 +274,12 @@ export default function LeadCaptureModal({
                   <p><strong>Issued To:</strong> {email || phone}</p>
                 </div>
               </div>
+
+              {saveFailed && (
+                <p className="text-[11px] sm:text-xs text-amber-800 font-medium max-w-md mx-auto leading-relaxed">
+                  We could not save your query online. Please send it to Pallavi on WhatsApp below so it is not lost.
+                </p>
+              )}
 
               <p className="text-[11px] sm:text-xs text-fern-700 font-light max-w-md mx-auto leading-relaxed">
                 Founder Pallavi Vyas has been notified of your destination wish. Connect directly on WhatsApp now to confirm your cohort placement and receive the complete daily itinerary.

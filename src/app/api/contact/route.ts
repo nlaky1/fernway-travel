@@ -1,21 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { ContactInquiry } from "@/lib/fernwayTypes";
 import {
-  addContact,
-  getContacts,
-  updateContactStatus,
-  ContactInquiry,
-  ContactStatus,
-} from "@/lib/fernwayStore";
+  adminListResponse,
+  forwardToSheet,
+  isAdmin,
+  makeId,
+  unauthorized,
+} from "@/lib/sheetWebhook";
 
-export async function GET() {
-  const contacts = getContacts();
-  return NextResponse.json({ contacts });
+// Inquiries live in the Google Sheet; this endpoint only returns the sheet link (admin only).
+export async function GET(req: NextRequest) {
+  if (!isAdmin(req)) return unauthorized();
+  return adminListResponse("contacts");
 }
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, phone, subject, destinationInterest, message } = body;
+    const { name, email, phone, subject, destinationInterest, message, source } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -25,7 +27,7 @@ export async function POST(req: NextRequest) {
     }
 
     const inquiry: ContactInquiry = {
-      id: `FERN-MSG-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: makeId("MSG"),
       name: String(name).trim(),
       email: String(email).trim(),
       phone: String(phone || "").trim(),
@@ -36,7 +38,17 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    addContact(inquiry);
+    const failure = await forwardToSheet("contact", inquiry.id, inquiry.createdAt, {
+      name: inquiry.name,
+      email: inquiry.email,
+      phone: inquiry.phone,
+      subject: inquiry.subject,
+      destinationInterest: inquiry.destinationInterest,
+      message: inquiry.message,
+      source: source === "website-query-modal" ? "website-query-modal" : "website-contact",
+    });
+    if (failure) return failure;
+
     return NextResponse.json({ contact: inquiry, ok: true }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
@@ -44,15 +56,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { id, status } = body as { id?: string; status?: ContactStatus };
-    if (!id || !status) {
-      return NextResponse.json({ error: "ID and status are required." }, { status: 400 });
-    }
-    const updated = updateContactStatus(id, status);
-    return NextResponse.json({ contact: updated, ok: true });
-  } catch {
-    return NextResponse.json({ error: "Failed to update inquiry." }, { status: 400 });
-  }
+  if (!isAdmin(req)) return unauthorized();
+  // Status now lives in the Google Sheet; edit it there.
+  return NextResponse.json({ error: "Inquiries are managed in the Google Sheet." }, { status: 410 });
 }

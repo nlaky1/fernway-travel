@@ -1,15 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { TripRegistration } from "@/lib/fernwayTypes";
+import { TRIPS } from "@/lib/tripsData";
 import {
-  addRegistration,
-  getRegistrations,
-  updateRegistrationStatus,
-  RegistrationStatus,
-  TripRegistration,
-} from "@/lib/fernwayStore";
+  adminListResponse,
+  forwardToSheet,
+  isAdmin,
+  makeId,
+  unauthorized,
+} from "@/lib/sheetWebhook";
 
-export async function GET() {
-  const registrations = getRegistrations();
-  return NextResponse.json({ registrations });
+// Registrations live in the Google Sheet; this endpoint only returns the sheet link (admin only).
+export async function GET(req: NextRequest) {
+  if (!isAdmin(req)) return unauthorized();
+  return adminListResponse("registrations");
 }
 
 export async function POST(req: NextRequest) {
@@ -36,7 +39,7 @@ export async function POST(req: NextRequest) {
     }
 
     const registration: TripRegistration = {
-      id: `FERN-REG-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: makeId("REG"),
       fullName: String(fullName).trim(),
       email: String(email).trim(),
       phone: String(phone).trim(),
@@ -51,23 +54,37 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    addRegistration(registration);
-    return NextResponse.json({ registration, ok: true }, { status: 201 });
+    const failure = await forwardToSheet("registration", registration.id, registration.createdAt, {
+      fullName: registration.fullName,
+      email: registration.email,
+      phone: registration.phone,
+      city: registration.city,
+      destination: registration.destination,
+      travelType: registration.travelType,
+      emergencyContactName: registration.emergencyContactName,
+      emergencyContactPhone: registration.emergencyContactPhone,
+      dietaryOrNotes: registration.dietaryOrNotes,
+      agreedSafetyCharter: registration.agreedSafetyCharter,
+      source: "website-register",
+    });
+    if (failure) return failure;
+
+    // Price note (if the trip has one) is returned from the server so it is not shipped in public pages.
+    const trip = TRIPS.find((t) => registration.destination.startsWith(t.destination));
+    return NextResponse.json(
+      { registration, priceNote: trip?.priceNote ?? null, ok: true },
+      { status: 201 }
+    );
   } catch {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
 }
 
 export async function PATCH(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { id, status } = body as { id?: string; status?: RegistrationStatus };
-    if (!id || !status) {
-      return NextResponse.json({ error: "ID and status are required." }, { status: 400 });
-    }
-    const updated = updateRegistrationStatus(id, status);
-    return NextResponse.json({ registration: updated, ok: true });
-  } catch {
-    return NextResponse.json({ error: "Failed to update registration." }, { status: 400 });
-  }
+  if (!isAdmin(req)) return unauthorized();
+  // Status now lives in the Google Sheet; edit it there.
+  return NextResponse.json(
+    { error: "Registrations are managed in the Google Sheet." },
+    { status: 410 }
+  );
 }
