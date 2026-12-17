@@ -117,7 +117,7 @@ export default function RegisterPage() {
   const whatsappConfirmMsg = createdReg
     ? paymentReported
       ? `Hi Pallavi, I have paid for ${createdReg.destination} (Reg ID ${createdReg.id}, UPI ref ${upiRef}). Sending the payment screenshot.`
-      : `Hi Pallavi, I just registered for ${createdReg.destination} (Reg ID ${createdReg.id}). I have a question about payment.`
+      : `Hi Pallavi, I just registered for ${createdReg.destination} (Reg ID ${createdReg.id}). Please send the payment QR.`
     : "";
 
   return (

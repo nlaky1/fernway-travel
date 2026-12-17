@@ -24,7 +24,7 @@ function doPost(e) {
         ]);
         alert_('New Fernway registration: ' + (data.destination || '') + ' — ' + (data.fullName || ''),
           'Name: ' + data.fullName + '\nTrip: ' + data.destination + '\nWhatsApp: ' + data.phone + '\nEmail: ' + data.email +
-          '\nCity: ' + data.city + '\nTravelling as: ' + data.travelType + '\nReg ID: ' + data.id + '\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + url);
+          '\nCity: ' + data.city + '\nTravelling as: ' + data.travelType + '\nReg ID: ' + data.id + '\n\nNext step: send her the UPI payment QR on WhatsApp. When she pays, the website asks for her UPI transaction ID and you get a second email.\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + url);
       } else if (data.kind === 'contact') {
         ss.getSheetByName('Enquiries').appendRow([
           data.createdAt || new Date().toISOString(), data.id || '', data.name || '', data.email || '', data.phone || '',
