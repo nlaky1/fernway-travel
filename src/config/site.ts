@@ -32,6 +32,12 @@ export const SITE_CONFIG = {
     instagramHandle: "@fernway.in",
   },
 
+  // Registration payment step. Put Pallavi's real UPI QR in /public/brand/ and set its
+  // path here (e.g. "/brand/upi_qr.png"); while null, /register shows a DEMO QR placeholder.
+  payment: {
+    upiQrImage: null as string | null,
+  },
+
   cohortLimits: {
     min: 8,
     max: 20,

@@ -1,5 +1,8 @@
-export type RegistrationStatus = "Pending" | "Contacted" | "Confirmed" | "Cancelled";
-export type ContactStatus = "New" | "Replied" | "Resolved";
+// Same values as the Google Sheet's dropdowns (Trip Summary counts depend on them).
+export const REGISTRATION_STATUSES = ["Pending", "Paid – to verify", "Confirmed", "Cancelled", "Refunded"] as const;
+export const CONTACT_STATUSES = ["New", "Replied", "Converted", "Closed"] as const;
+export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];
+export type ContactStatus = (typeof CONTACT_STATUSES)[number];
 
 export interface TripRegistration {
   id: string;
@@ -15,6 +18,14 @@ export interface TripRegistration {
   agreedSafetyCharter: boolean;
   status: RegistrationStatus;
   createdAt: string;
+  // Filled when read back from the Google Sheet (admin portal only)
+  source?: string;
+  amountPaid?: string;
+  paymentDate?: string;
+  upiRef?: string;
+  seatConfirmed?: string;
+  adminNotes?: string;
+  editable?: boolean; // false for hand-added rows without a Reg ID (edit those in the sheet)
 }
 
 export interface ContactInquiry {
@@ -27,6 +38,8 @@ export interface ContactInquiry {
   message: string;
   status: ContactStatus;
   createdAt: string;
+  source?: string;
+  editable?: boolean;
 }
 
 export const TOUR_PACKAGES_LIST = [

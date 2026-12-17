@@ -16,6 +16,7 @@ import {
   Users,
   ArrowRight,
   Compass,
+  QrCode,
 } from "lucide-react";
 
 export default function RegisterPage() {
@@ -34,6 +35,35 @@ export default function RegisterPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [createdReg, setCreatedReg] = useState<TripRegistration | null>(null);
   const [priceNote, setPriceNote] = useState<string | null>(null);
+  const [payToken, setPayToken] = useState<string | null>(null);
+  const [upiRef, setUpiRef] = useState("");
+  const [isPaying, setIsPaying] = useState(false);
+  const [payError, setPayError] = useState("");
+  const [paymentReported, setPaymentReported] = useState(false);
+
+  const handlePaid = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!createdReg) return;
+    setPayError("");
+    setIsPaying(true);
+    try {
+      const res = await fetch("/api/registrations/payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: createdReg.id, token: payToken, upiRef }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setPayError(data.error || "Could not record your payment. Please send the screenshot to Pallavi on WhatsApp.");
+        return;
+      }
+      setPaymentReported(true);
+    } catch {
+      setPayError("Network error. Please send the payment screenshot to Pallavi on WhatsApp.");
+    } finally {
+      setIsPaying(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,6 +105,7 @@ export default function RegisterPage() {
       }
 
       setPriceNote(typeof data.priceNote === "string" ? data.priceNote : null);
+      setPayToken(typeof data.paymentToken === "string" ? data.paymentToken : null);
       setCreatedReg(reg);
     } catch {
       setErrorMsg("Network error. Please try again or reach out on WhatsApp.");
@@ -84,7 +115,9 @@ export default function RegisterPage() {
   };
 
   const whatsappConfirmMsg = createdReg
-    ? `Hi Pallavi, I just registered for ${createdReg.destination} (Reg ID ${createdReg.id}). Please send the payment QR.`
+    ? paymentReported
+      ? `Hi Pallavi, I have paid for ${createdReg.destination} (Reg ID ${createdReg.id}, UPI ref ${upiRef}). Sending the payment screenshot.`
+      : `Hi Pallavi, I just registered for ${createdReg.destination} (Reg ID ${createdReg.id}). I have a question about payment.`
     : "";
 
   return (
@@ -374,13 +407,84 @@ export default function RegisterPage() {
                     <p><strong>Status:</strong> <span className="text-amber-700 font-semibold">{createdReg.status} Confirmation</span></p>
                   </div>
 
-                  <p className="text-sm font-semibold text-fern-900 max-w-md mx-auto">
-                    {priceNote ?? "Pallavi will share the price on WhatsApp."}
-                  </p>
+                  {/* 3-step flow: 1 Registered -> 2 Pay on QR -> 3 Pallavi verifies and confirms */}
+                  <ol className="max-w-md mx-auto grid grid-cols-3 gap-2 text-[11px] sm:text-xs font-semibold">
+                    <li className="rounded-full bg-emerald-100 text-emerald-800 py-2">1 · Registered ✓</li>
+                    <li className={`rounded-full py-2 ${paymentReported ? "bg-emerald-100 text-emerald-800" : "bg-gold-500 text-fern-950"}`}>
+                      2 · Pay {paymentReported ? "✓" : ""}
+                    </li>
+                    <li className={`rounded-full py-2 ${paymentReported ? "bg-gold-500 text-fern-950" : "bg-ivory-200 text-fern-600"}`}>3 · Seat confirmed</li>
+                  </ol>
 
-                  <p className="text-xs text-fern-700 max-w-md mx-auto leading-relaxed">
-                    <strong>To confirm your seat:</strong> Pallavi will WhatsApp you the UPI payment QR. Pay, send the payment screenshot on WhatsApp, and your seat is confirmed once payment is verified.
-                  </p>
+                  {!paymentReported ? (
+                    <div className="rounded-2xl bg-white border-2 border-gold-500/60 p-5 max-w-md mx-auto text-left space-y-4 shadow-md">
+                      <div>
+                        <p className="text-xs uppercase tracking-wider font-bold text-gold-700">Step 2 · Pay to confirm your seat</p>
+                        <p className="mt-1 text-lg font-bold text-fern-950">
+                          {priceNote ?? "Pallavi will confirm the amount on WhatsApp before you pay."}
+                        </p>
+                      </div>
+
+                      {/* Real UPI QR once SITE_CONFIG.payment.upiQrImage is set; DEMO placeholder until then */}
+                      <div className="flex flex-col items-center gap-2">
+                        {SITE_CONFIG.payment.upiQrImage ? (
+                          <>
+                            <img
+                              src={SITE_CONFIG.payment.upiQrImage}
+                              alt="Fernway UPI payment QR"
+                              className="h-56 w-56 rounded-xl border border-gold-500/40 bg-white p-2"
+                            />
+                            <p className="text-sm text-fern-900 text-center font-medium">
+                              Scan with any UPI app (GPay, PhonePe, Paytm) and pay the amount above.
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <div className="h-48 w-48 rounded-xl border-2 border-dashed border-fern-800/40 bg-ivory-50 flex flex-col items-center justify-center text-center p-3">
+                              <QrCode className="h-20 w-20 text-fern-800/30" />
+                              <span className="mt-2 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">DEMO QR</span>
+                            </div>
+                            <p className="text-sm text-fern-900 text-center font-medium">
+                              Payments by QR are being set up. Please pay only on the UPI QR Pallavi sends you on WhatsApp.
+                            </p>
+                          </>
+                        )}
+                      </div>
+
+                      <form onSubmit={handlePaid} className="space-y-3">
+                        <label className="block">
+                          <span className="text-sm font-semibold text-fern-950">After paying, enter the UPI transaction ID (UTR)</span>
+                          <input
+                            type="text"
+                            inputMode="text"
+                            required
+                            value={upiRef}
+                            onChange={(e) => setUpiRef(e.target.value)}
+                            placeholder="e.g. 412345678901"
+                            maxLength={30}
+                            className="mt-1.5 w-full rounded-xl border border-gold-500/40 bg-ivory-50 px-4 py-3 text-base text-fern-950 focus:border-gold-500 focus:outline-none"
+                          />
+                        </label>
+                        {payError && <p className="text-sm font-semibold text-red-700">{payError}</p>}
+                        <button
+                          type="submit"
+                          disabled={isPaying || !payToken}
+                          className="w-full rounded-full bg-fern-900 py-3.5 text-base font-semibold text-ivory-100 hover:bg-fern-800 transition-colors disabled:opacity-60 cursor-pointer"
+                        >
+                          {isPaying ? "Saving..." : "I have paid"}
+                        </button>
+                      </form>
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-500/50 p-5 max-w-md mx-auto text-left space-y-2">
+                      <p className="text-xs uppercase tracking-wider font-bold text-emerald-800">Step 3 · Payment sent for verification</p>
+                      <p className="text-base text-fern-950">
+                        Thank you! Pallavi will check your payment (UPI ref <strong>{upiRef}</strong>) and confirm your seat on WhatsApp.
+                        Your seat is confirmed only after she verifies the payment.
+                      </p>
+                      <p className="text-sm text-fern-800">Please also send her the payment screenshot on WhatsApp.</p>
+                    </div>
+                  )}
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                     <a
@@ -400,6 +504,10 @@ export default function RegisterPage() {
                         setEmail("");
                         setPhone("");
                         setPriceNote(null);
+                        setPayToken(null);
+                        setUpiRef("");
+                        setPaymentReported(false);
+                        setPayError("");
                       }}
                       className="w-full sm:w-auto rounded-full border border-fern-800/30 bg-white px-6 py-3 text-xs font-semibold text-fern-900 hover:bg-ivory-100 transition-colors cursor-pointer"
                     >

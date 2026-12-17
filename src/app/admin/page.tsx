@@ -23,6 +23,8 @@ import {
   RegistrationStatus,
   ContactStatus,
   TOUR_PACKAGES_LIST,
+  REGISTRATION_STATUSES,
+  CONTACT_STATUSES,
 } from "@/lib/fernwayTypes";
 import { getWhatsAppLink } from "@/config/site";
 
@@ -49,6 +51,7 @@ export default function AdminPortalPage() {
   const [sheetUrl, setSheetUrl] = useState<string | null>(null);
   const [quickLeads, setQuickLeads] = useState<QuickLead[]>([]);
   const [isLoadingData, setIsLoadingData] = useState(false);
+  const [dataError, setDataError] = useState("");
 
   const [searchQuery, setSearchQuery] = useState("");
   const [destFilter, setDestFilter] = useState("all");
@@ -65,6 +68,7 @@ export default function AdminPortalPage() {
 
   const loadAllData = async () => {
     setIsLoadingData(true);
+    setDataError("");
     try {
       const [regRes, contactRes] = await Promise.all([
         fetch("/api/registrations", { headers: { "x-admin-passcode": passcode } }),
@@ -73,7 +77,11 @@ export default function AdminPortalPage() {
       const regJson = await regRes.json();
       const contactJson = await contactRes.json();
       if (typeof regJson.sheetUrl === "string") setSheetUrl(regJson.sheetUrl);
+      if (!regRes.ok || !contactRes.ok) {
+        setDataError("Could not read the Google Sheet just now. Tap Refresh, or open the sheet directly.");
+      }
 
+      // Everything comes from the Google Sheet (the single source of truth).
       const apiRegs: TripRegistration[] = Array.isArray(regJson.registrations)
         ? regJson.registrations
         : [];
@@ -81,34 +89,22 @@ export default function AdminPortalPage() {
         ? contactJson.contacts
         : [];
 
-      // Merge with localStorage backups so staging works seamlessly across serverless cold starts
-      let localRegs: TripRegistration[] = [];
-      let localContacts: ContactInquiry[] = [];
-      let localLeads: QuickLead[] = [];
-
-      try {
-        localRegs = JSON.parse(localStorage.getItem("fernway_registrations") || "[]");
-        localContacts = JSON.parse(localStorage.getItem("fernway_contacts") || "[]");
-        localLeads = JSON.parse(localStorage.getItem("fernway_leads") || "[]");
-      } catch {
-        // ignore localStorage parse errors
-      }
-
-      const regMap = new Map<string, TripRegistration>();
-      [...apiRegs, ...localRegs].forEach((r) => {
-        if (r && r.id && !regMap.has(r.id)) regMap.set(r.id, r);
-      });
-
-      const contactMap = new Map<string, ContactInquiry>();
-      [...apiContacts, ...localContacts].forEach((c) => {
-        if (c && c.id && !contactMap.has(c.id)) contactMap.set(c.id, c);
-      });
-
-      setRegistrations(Array.from(regMap.values()));
-      setContacts(Array.from(contactMap.values()));
-      setQuickLeads(Array.isArray(localLeads) ? localLeads : []);
+      setRegistrations(apiRegs);
+      setContacts(apiContacts.filter((c) => c.source !== "website-query-modal"));
+      setQuickLeads(
+        apiContacts
+          .filter((c) => c.source === "website-query-modal")
+          .map((c) => ({
+            name: c.name,
+            email: c.email,
+            phone: c.phone,
+            destination: c.destinationInterest,
+            timeline: c.message,
+            date: c.createdAt,
+          }))
+      );
     } catch {
-      // fallback silently
+      setDataError("Could not read the Google Sheet just now. Tap Refresh, or open the sheet directly.");
     } finally {
       setIsLoadingData(false);
     }
@@ -152,42 +148,34 @@ export default function AdminPortalPage() {
   };
 
   const handleUpdateRegStatus = async (id: string, status: RegistrationStatus) => {
+    const before = registrations;
     setRegistrations((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
-    try {
-      const localRegs: TripRegistration[] = JSON.parse(
-        localStorage.getItem("fernway_registrations") || "[]"
-      );
-      localStorage.setItem(
-        "fernway_registrations",
-        JSON.stringify(localRegs.map((r) => (r.id === id ? { ...r, status } : r)))
-      );
-      await fetch("/api/registrations", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", "x-admin-passcode": passcode },
-        body: JSON.stringify({ id, status }),
-      });
-    } catch {
-      // ignore
+    const ok = await fetch("/api/registrations", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "x-admin-passcode": passcode },
+      body: JSON.stringify({ id, status }),
+    })
+      .then((r) => r.ok)
+      .catch(() => false);
+    if (!ok) {
+      setRegistrations(before);
+      setDataError(`Status for ${id} was NOT saved. Try again or change it in the Google Sheet.`);
     }
   };
 
   const handleUpdateContactStatus = async (id: string, status: ContactStatus) => {
+    const before = contacts;
     setContacts((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
-    try {
-      const localContacts: ContactInquiry[] = JSON.parse(
-        localStorage.getItem("fernway_contacts") || "[]"
-      );
-      localStorage.setItem(
-        "fernway_contacts",
-        JSON.stringify(localContacts.map((c) => (c.id === id ? { ...c, status } : c)))
-      );
-      await fetch("/api/contact", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", "x-admin-passcode": passcode },
-        body: JSON.stringify({ id, status }),
-      });
-    } catch {
-      // ignore
+    const ok = await fetch("/api/contact", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "x-admin-passcode": passcode },
+      body: JSON.stringify({ id, status }),
+    })
+      .then((r) => r.ok)
+      .catch(() => false);
+    if (!ok) {
+      setContacts(before);
+      setDataError(`Status for ${id} was NOT saved. Try again or change it in the Google Sheet.`);
     }
   };
 
@@ -370,7 +358,7 @@ export default function AdminPortalPage() {
                 FERNWAY ADMIN
               </span>
               <span className="text-[10px] font-mono uppercase tracking-widest text-gold-400">
-                Staging Management Console
+                Live from Google Sheet
               </span>
             </div>
           </div>
@@ -412,6 +400,12 @@ export default function AdminPortalPage() {
       </header>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {dataError && (
+          <div className="rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+            {dataError}
+          </div>
+        )}
+
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="rounded-2xl bg-white border border-gold-500/25 p-5 shadow-sm">
@@ -421,7 +415,10 @@ export default function AdminPortalPage() {
             </div>
             <p className="font-serif text-3xl font-bold text-fern-950">{registrations.length}</p>
             <p className="text-[11px] text-fern-600 mt-1">
-              {registrations.filter((r) => r.status === "Pending").length} pending review
+              {registrations.filter((r) => r.status === "Pending").length} awaiting payment •{" "}
+              <strong className="text-amber-700">
+                {registrations.filter((r) => r.status === "Paid – to verify").length} payments to verify
+              </strong>
             </p>
           </div>
 
@@ -573,20 +570,31 @@ export default function AdminPortalPage() {
                           Note: {reg.dietaryOrNotes}
                         </p>
                       )}
+
+                      {(reg.upiRef || reg.amountPaid || reg.seatConfirmed === "Yes" || reg.adminNotes) && (
+                        <p className="text-sm text-fern-900">
+                          {reg.upiRef && <span>UPI ref: <strong className="font-mono">{reg.upiRef}</strong> </span>}
+                          {reg.paymentDate && <span>({reg.paymentDate}) </span>}
+                          {reg.amountPaid && <span>• Paid: ₹{reg.amountPaid} </span>}
+                          {reg.seatConfirmed === "Yes" && <span>• Seat confirmed </span>}
+                          {reg.adminNotes && <span>• {reg.adminNotes}</span>}
+                        </p>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
                       <select
                         value={reg.status}
+                        disabled={reg.editable === false}
+                        title={reg.editable === false ? "No Reg ID: change this row in the Google Sheet" : "Payment status (saved to the Google Sheet)"}
                         onChange={(e) =>
                           handleUpdateRegStatus(reg.id, e.target.value as RegistrationStatus)
                         }
-                        className="rounded-full border border-gold-500/35 bg-white px-3 py-1.5 text-xs font-semibold text-fern-900 focus:outline-none"
+                        className="rounded-full border border-gold-500/35 bg-white px-3 py-1.5 text-xs font-semibold text-fern-900 focus:outline-none disabled:opacity-60"
                       >
-                        <option value="Pending">Pending</option>
-                        <option value="Contacted">Contacted</option>
-                        <option value="Confirmed">Confirmed</option>
-                        <option value="Cancelled">Cancelled</option>
+                        {REGISTRATION_STATUSES.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
                       </select>
 
                       <a
@@ -645,14 +653,16 @@ export default function AdminPortalPage() {
                     <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
                       <select
                         value={c.status}
+                        disabled={c.editable === false}
+                        title={c.editable === false ? "No ID: change this row in the Google Sheet" : "Status (saved to the Google Sheet)"}
                         onChange={(e) =>
                           handleUpdateContactStatus(c.id, e.target.value as ContactStatus)
                         }
-                        className="rounded-full border border-gold-500/35 bg-white px-3 py-1.5 text-xs font-semibold text-fern-900 focus:outline-none"
+                        className="rounded-full border border-gold-500/35 bg-white px-3 py-1.5 text-xs font-semibold text-fern-900 focus:outline-none disabled:opacity-60"
                       >
-                        <option value="New">New</option>
-                        <option value="Replied">Replied</option>
-                        <option value="Resolved">Resolved</option>
+                        {CONTACT_STATUSES.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
                       </select>
 
                       <a
@@ -674,7 +684,7 @@ export default function AdminPortalPage() {
             <div className="space-y-3">
               {filteredLeads.length === 0 ? (
                 <div className="text-center py-12 text-xs text-fern-600">
-                  No quick leads captured in this browser yet. Try clicking &ldquo;Send Query&rdquo; or &ldquo;Blow Petals &amp; Discover&rdquo; on the homepage.
+                  No quick leads yet. Try clicking &ldquo;Send Query&rdquo; or &ldquo;Blow Petals &amp; Discover&rdquo; on the homepage.
                 </div>
               ) : (
                 filteredLeads.map((l, idx) => (

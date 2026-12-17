@@ -3,9 +3,11 @@ import type { TripRegistration } from "@/lib/fernwayTypes";
 import { TRIPS } from "@/lib/tripsData";
 import {
   adminListResponse,
+  adminSetStatus,
   forwardToSheet,
   isAdmin,
   makeId,
+  paymentToken,
   unauthorized,
 } from "@/lib/sheetWebhook";
 import {
@@ -22,11 +24,11 @@ import {
 
 const TRAVEL_TYPES = ["Solo Traveler", "Mother & Daughter", "Friends / Sisters Duo", "Custom Group"] as const;
 
-// Registrations live in the Google Sheet; this endpoint only returns the sheet link (admin only).
+// Registrations live in the Google Sheet; admin GET reads them back from it.
 export async function GET(req: NextRequest) {
   if (rateLimited(req, "adminget", 30)) return tooMany();
   if (!isAdmin(req)) return unauthorized();
-  return adminListResponse("registrations");
+  return await adminListResponse("registrations");
 }
 
 export async function POST(req: NextRequest) {
@@ -94,7 +96,7 @@ export async function POST(req: NextRequest) {
     // Price note (if the trip has one) is returned from the server so it is not shipped in public pages.
     const trip = TRIPS.find((t) => registration.destination.startsWith(t.destination));
     return NextResponse.json(
-      { registration, priceNote: trip?.priceNote ?? null, ok: true },
+      { registration, priceNote: trip?.priceNote ?? null, paymentToken: paymentToken(registration.id), ok: true },
       { status: 201 }
     );
   } catch {
@@ -103,10 +105,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  if (rateLimited(req, "adminpatch", 30)) return tooMany();
   if (!isAdmin(req)) return unauthorized();
-  // Status now lives in the Google Sheet; edit it there.
-  return NextResponse.json(
-    { error: "Registrations are managed in the Google Sheet." },
-    { status: 410 }
-  );
+  // Writes the status into the Google Sheet (the sheet stays the single source of truth).
+  return adminSetStatus(req, "registrations");
 }

@@ -80,25 +80,76 @@ describe.each([
   ["registrations", reg, "registrations"],
   ["contact", contact, "contacts"],
 ] as const)("admin auth on %s", (_n, mod, key) => {
-  it("GET: 401 without/wrong passcode, 200 with sheetUrl and no personal data", async () => {
+  const sheetRows =
+    key === "registrations"
+      ? [
+          { _row: 2, "Reg ID": "FERN-REG-261217-AAAA", "Full name": "Asha", Trip: "Pachmarhi", "Payment status": "Paid – to verify", Consent: "Yes" },
+          { _row: 3, "Reg ID": "", "Full name": "Manual Row", Trip: "Pachmarhi", "Payment status": "weird" },
+        ]
+      : [{ _row: 2, ID: "FERN-MSG-261217-BBBB", Name: "Neha", Source: "website-query-modal", Status: "Replied" }];
+
+  it("GET: 401 without/wrong passcode; 200 reads rows from the sheet", async () => {
     process.env.ADMIN_PASSCODE = "test-pass";
     expect((await mod.GET(withAuth("GET"))).status).toBe(401);
     expect((await mod.GET(withAuth("GET", "nope-nope"))).status).toBe(401);
-    let res = await mod.GET(withAuth("GET", "test-pass"));
-    expect(res.status).toBe(200);
-    let j = await res.json();
-    expect(j.sheetUrl).toBeNull();
-    expect(j[key]).toEqual([]);
+    setWebhookEnv();
     process.env.ADMIN_SHEET_URL = "https://sheet.test/abc";
-    j = await (await mod.GET(withAuth("GET", "test-pass"))).json();
+    const f = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true, rows: sheetRows }) });
+    vi.stubGlobal("fetch", f);
+    const res = await mod.GET(withAuth("GET", "test-pass"));
+    expect(res.status).toBe(200);
+    const j = await res.json();
     expect(j.sheetUrl).toBe("https://sheet.test/abc");
-    expect(Object.keys(j).sort()).toEqual([key, "sheetUrl"].sort());
+    expect(sentBody(f)).toMatchObject({ kind: "list", which: key, secret: "test-secret" });
+    const items = j[key];
+    expect(items).toHaveLength(sheetRows.length);
+    if (key === "registrations") {
+      // newest (last sheet row) first; blank Reg ID -> ROW-n, not editable; unknown status -> Pending
+      expect(items[0]).toMatchObject({ id: "ROW-3", editable: false, status: "Pending" });
+      expect(items[1]).toMatchObject({ id: "FERN-REG-261217-AAAA", editable: true, status: "Paid – to verify", agreedSafetyCharter: true });
+    } else {
+      expect(items[0]).toMatchObject({ id: "FERN-MSG-261217-BBBB", source: "website-query-modal", status: "Replied" });
+    }
   });
 
-  it("PATCH: 401 without header, 410 with correct passcode", async () => {
+  it("GET: 502 with sheet link when the sheet cannot be read", async () => {
     process.env.ADMIN_PASSCODE = "test-pass";
+    setWebhookEnv();
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+    const res = await mod.GET(withAuth("GET", "test-pass"));
+    expect(res.status).toBe(502);
+    expect((await res.json())[key]).toEqual([]);
+  });
+
+  const patch = (body: unknown, pass = "test-pass") =>
+    new NextRequest("http://localhost/api/x", {
+      method: "PATCH",
+      headers: { "content-type": "application/json", "x-admin-passcode": pass },
+      body: JSON.stringify(body),
+    });
+  const goodStatus = key === "registrations" ? "Confirmed" : "Closed";
+
+  it("PATCH: 401 without passcode; validates id and status; writes to the sheet", async () => {
+    process.env.ADMIN_PASSCODE = "test-pass";
+    setWebhookEnv();
     expect((await mod.PATCH(withAuth("PATCH"))).status).toBe(401);
-    expect((await mod.PATCH(withAuth("PATCH", "test-pass"))).status).toBe(410);
+    const f = mockFetchOk();
+    expect((await mod.PATCH(patch({ id: "ROW-3", status: goodStatus }))).status).toBe(400);
+    expect((await mod.PATCH(patch({ id: "FERN-X-1", status: "Hacked" }))).status).toBe(400);
+    expect((await mod.PATCH(patch({ id: "=IMPORTXML()", status: goodStatus }))).status).toBe(400);
+    expect(f).not.toHaveBeenCalled();
+    const res = await mod.PATCH(patch({ id: "FERN-X-1", status: goodStatus }));
+    expect(res.status).toBe(200);
+    expect(sentBody(f)).toMatchObject({ kind: "setStatus", which: key, id: "FERN-X-1", status: goodStatus });
+  });
+
+  it("PATCH: 404 when the sheet has no such ID, 502 when the sheet fails", async () => {
+    process.env.ADMIN_PASSCODE = "test-pass";
+    setWebhookEnv();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: false, error: "not found" }) }));
+    expect((await mod.PATCH(patch({ id: "FERN-X-1", status: goodStatus }))).status).toBe(404);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+    expect((await mod.PATCH(patch({ id: "FERN-X-1", status: goodStatus }))).status).toBe(502);
   });
 });
 

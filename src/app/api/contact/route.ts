@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import type { ContactInquiry } from "@/lib/fernwayTypes";
 import {
   adminListResponse,
+  adminSetStatus,
   forwardToSheet,
   isAdmin,
   makeId,
@@ -19,11 +20,11 @@ import {
   tooMany,
 } from "@/lib/security";
 
-// Inquiries live in the Google Sheet; this endpoint only returns the sheet link (admin only).
+// Inquiries live in the Google Sheet; admin GET reads them back from it.
 export async function GET(req: NextRequest) {
   if (rateLimited(req, "adminget", 30)) return tooMany();
   if (!isAdmin(req)) return unauthorized();
-  return adminListResponse("contacts");
+  return await adminListResponse("contacts");
 }
 
 export async function POST(req: NextRequest) {
@@ -83,7 +84,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  if (rateLimited(req, "adminpatch", 30)) return tooMany();
   if (!isAdmin(req)) return unauthorized();
-  // Status now lives in the Google Sheet; edit it there.
-  return NextResponse.json({ error: "Inquiries are managed in the Google Sheet." }, { status: 410 });
+  // Writes the status into the Google Sheet (the sheet stays the single source of truth).
+  return adminSetStatus(req, "contacts");
 }
