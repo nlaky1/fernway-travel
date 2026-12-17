@@ -49,13 +49,13 @@ export async function POST(req: NextRequest) {
     const emergencyContactPhone = str(body.emergencyContactPhone, 20);
     const dietaryOrNotes = str(body.dietaryOrNotes, 1000);
 
-    if (!fullName || !email || !phone || !destination) {
-      return badRequest("Full name, email, phone, and tour package are required.");
+    if (!fullName || !phone || !destination) {
+      return badRequest("Full name, phone, and tour package are required.");
     }
-    if (city === null || emergencyContactName === null || dietaryOrNotes === null || emergencyContactPhone === null) {
+    if (email === null || city === null || emergencyContactName === null || dietaryOrNotes === null || emergencyContactPhone === null) {
       return badRequest("One or more fields are too long or invalid.");
     }
-    if (!EMAIL_RE.test(email)) return badRequest("Please enter a valid email address.");
+    if (email && !EMAIL_RE.test(email)) return badRequest("Please enter a valid email address.");
     if (!PHONE_RE.test(phone) || (emergencyContactPhone && !PHONE_RE.test(emergencyContactPhone))) {
       return badRequest("Please enter a valid phone number.");
     }

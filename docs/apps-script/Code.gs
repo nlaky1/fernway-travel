@@ -25,6 +25,10 @@ function doPost(e) {
         alert_('New Fernway registration: ' + (data.destination || '') + ' — ' + (data.fullName || ''),
           'Name: ' + data.fullName + '\nTrip: ' + data.destination + '\nWhatsApp: ' + data.phone + '\nEmail: ' + data.email +
           '\nCity: ' + data.city + '\nTravelling as: ' + data.travelType + '\nReg ID: ' + data.id + '\n\nNext step: send her the UPI payment QR on WhatsApp. When she pays, the website asks for her UPI transaction ID and you get a second email.\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + url);
+        guest_(data.email, 'We got your registration \u2014 ' + tripName_(ss, data.destination),
+          'Hi ' + String(data.fullName || '').replace(/^'/, '') + ',\n\nThank you for registering for ' + tripName_(ss, data.destination) + ' with Fernway.\n\n' +
+          'Your registration ID: ' + data.id + '\n\nWhat happens next:\n1. Pay using the Fernway UPI QR (shown on the website, or Pallavi will send it on WhatsApp).\n' +
+          '2. Share your UPI transaction ID (UTR) on the website or on WhatsApp.\n3. We check the payment and confirm your seat by email and WhatsApp.');
       } else if (data.kind === 'contact') {
         ss.getSheetByName('Enquiries').appendRow([
           data.createdAt || new Date().toISOString(), data.id || '', data.name || '', data.email || '', data.phone || '',
@@ -59,6 +63,18 @@ function alert_(subject, body) {
   // clean_() prefixes ' to values starting with + = - @ (sheet formula guard); not needed in email
   body = body.replace(/(^|\n)([^:\n]+: )'/g, '$1$2');
   MailApp.sendEmail(to, subject, body);
+}
+
+// Email to the traveller (only if she gave one). Never blocks the main flow.
+function guest_(to, subject, body) {
+  to = String(to || '').replace(/^'/, '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
+  try {
+    var reply = (PropertiesService.getScriptProperties().getProperty('ALERT_EMAILS') || '').split(',')[0].trim();
+    var opts = { name: 'Fernway' };
+    if (reply) opts.replyTo = reply;
+    MailApp.sendEmail(to, subject, body + '\n\nQuestions? WhatsApp us on +91 79999 19170.\n\nWarmly,\nPallavi Vyas\nFernway \u2014 women-only group trips\nhttps://www.fernway.in', opts);
+  } catch (err) { console.error('guest mail failed: ' + err); }
 }
 
 function out_(obj) {
@@ -104,7 +120,15 @@ function setStatus_(data) {
     if (idIdx === -1 || stIdx === -1) return { ok: false, error: 'columns missing' };
     for (var i = 1; i < values.length; i++) {
       if (values[i][idIdx] === data.id) {
+        var prev = values[i][stIdx];
         sh.getRange(i + 1, stIdx + 1).setValue(data.status);
+        if (data.which === 'registrations' && data.status === 'Confirmed' && prev !== 'Confirmed') {
+          var h = values[0], r = values[i];
+          var trip = r[h.indexOf('Trip')];
+          guest_(r[h.indexOf('Email')], 'Your seat is confirmed \u2014 ' + trip,
+            'Hi ' + String(r[h.indexOf('Full name')]).replace(/^'/, '') + ',\n\nGreat news: your seat for ' + trip + ' is confirmed. Registration ID: ' + data.id + '.\n\n' +
+            'We will add you to the trip WhatsApp group and share the itinerary, packing list and pickup details before departure.');
+        }
         return { ok: true };
       }
     }
@@ -152,6 +176,9 @@ function payment_(data) {
         'Name: ' + r[c('Full name')] + '\nTrip: ' + r[c('Trip')] + '\nWhatsApp: ' + r[c('WhatsApp')] +
         '\nUPI transaction ID (UTR): ' + ref + '\nReg ID: ' + id +
         '\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + ss.getUrl());
+      guest_(r[c('Email')], 'Payment details received \u2014 ' + r[c('Trip')],
+        'Hi ' + String(r[c('Full name')]).replace(/^'/, '') + ',\n\nWe have received your payment details for ' + r[c('Trip')] + '.\n\n' +
+        'UPI transaction ID: ' + ref + '\nRegistration ID: ' + id + '\n\nWe will check it and confirm your seat shortly.');
       return { ok: true };
     }
     return { ok: false, error: 'not found' };

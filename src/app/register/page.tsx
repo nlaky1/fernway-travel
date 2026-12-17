@@ -256,11 +256,10 @@ export default function RegisterPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-semibold uppercase tracking-wider text-fern-800 mb-1.5">
-                        Email Address *
+                        Email (optional, for confirmation mail)
                       </label>
                       <input
                         type="email"
-                        required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="ananya@example.com"
@@ -270,11 +269,10 @@ export default function RegisterPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold uppercase tracking-wider text-fern-800 mb-1.5">
-                        Your Current City *
+                        Your Current City
                       </label>
                       <input
                         type="text"
-                        required
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         placeholder="e.g. Bhopal, Indore, Delhi..."

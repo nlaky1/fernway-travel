@@ -562,7 +562,7 @@ export default function AdminPortalPage() {
                         </span>
                         <span>• City: {reg.city}</span>
                         <span>• {reg.phone}</span>
-                        <span>• {reg.email}</span>
+                        <span>• {reg.email || "no email"}</span>
                       </div>
 
                       {reg.dietaryOrNotes && (
