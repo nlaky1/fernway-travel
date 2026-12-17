@@ -56,6 +56,8 @@ function clean_(v) {
 function alert_(subject, body) {
   var to = PropertiesService.getScriptProperties().getProperty('ALERT_EMAILS');
   to = to && to.trim() ? to.trim() : Session.getEffectiveUser().getEmail();
+  // clean_() prefixes ' to values starting with + = - @ (sheet formula guard); not needed in email
+  body = body.replace(/(^|\n)([^:\n]+: )'/g, '$1$2');
   MailApp.sendEmail(to, subject, body);
 }
 
