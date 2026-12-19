@@ -1,31 +1,10 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, Sparkles, Compass, ShieldCheck, Briefcase, HeartHandshake, Globe2 } from "lucide-react";
+import { MessageCircle, Sparkles, Compass, ShieldCheck } from "lucide-react";
 import { getWhatsAppLink } from "@/config/site";
 
 export default function FoundersStory() {
-  const storyPillars = [
-    {
-      icon: Globe2,
-      label: "The Belief",
-      title: "Dreams Shouldn’t Wait for Company",
-      desc: "Fernway began with a simple conviction: no woman should pause her desire to see the world because she lacks the right travel companions, feels uncertain about safety, or cannot find a thoughtfully planned experience.",
-    },
-    {
-      icon: Briefcase,
-      label: "The Standard",
-      title: "Global Precision, Personal Care",
-      desc: "Drawing on over 18 years of leadership and consulting across Deloitte, PwC, and EY, every itinerary is built with disciplined attention to detail — turning complex logistics into seamless journeys people can genuinely trust.",
-    },
-    {
-      icon: HeartHandshake,
-      label: "The Community",
-      title: "Where Strangers Become Sisters",
-      desc: "Beyond destinations, Fernway is a welcoming women’s travel community where everyday roles step aside, genuine friendships form, and every departure opens the door to renewed confidence and freedom.",
-    },
-  ];
-
   return (
     <section id="story" className="py-14 sm:py-20 bg-ivory-100 relative overflow-hidden">
       {/* Delicate background ambient foliage */}
@@ -159,36 +138,38 @@ export default function FoundersStory() {
               The Story Behind Fernway
             </h2>
             <p className="text-sm sm:text-base text-fern-900 leading-relaxed">
-              Inspired by the fern reaching toward open skies, Fernway was built to bridge the gap between a woman’s desire to explore and the trust required to actually go.
+              In Pallavi&apos;s own words.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {storyPillars.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl bg-ivory-50 border border-gold-500/25 p-6 space-y-3 shadow-sm"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-gold-700 font-bold">
-                      {item.label}
-                    </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-fern-900 text-gold-400">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-fern-950">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-fern-900 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <article className="max-w-2xl mx-auto font-serif text-lg sm:text-xl leading-relaxed text-fern-950 space-y-5">
+            <p className="first-letter:float-left first-letter:mr-2 first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-gold-700">
+              Every great journey begins with a thought. Fernway began with a belief — that no woman should have to put her travel dreams on hold because she doesn&apos;t have the right company, feels unsafe or cannot find the right travel experience.
+            </p>
+            <p>
+              After more than 18 years of professional experience across leading organisations, including Deloitte, PwC and EY, I have spent my career in consulting, leadership, strategic planning and managing complex projects. My journey has taught me that excellence lies in the details, thoughtful execution and creating experiences that people can trust.
+            </p>
+            <p>
+              I wanted to bring that professional experience into something closer to my heart — my passion for travelling and exploring the world.
+            </p>
+            <p>
+              I envisioned a space where women could step away from their everyday responsibilities, discover new destinations, build friendships and experience the joy of travelling without compromising on safety, comfort or quality.
+            </p>
+            <p className="text-2xl sm:text-3xl italic text-fern-900">That vision became Fernway.</p>
+            <p>
+              Fernway is not just about destinations; it is about freedom, confidence, connection and the courage to explore. Every journey is thoughtfully curated, with handpicked stays, comfortable travel, meaningful experiences and a strong commitment to women&apos;s safety.
+            </p>
+            <p>
+              My ambition is to build more than a travel brand. I want Fernway to grow into a community where women inspire women, strangers become friends and every journey opens the door to new possibilities.
+            </p>
+            <p>
+              Because life is too beautiful to be experienced within familiar boundaries. Every woman deserves her own adventure!
+            </p>
+            <footer className="pt-2 border-t border-gold-500/30">
+              <p className="font-serif italic text-2xl text-fern-900">Pallavi Vyas</p>
+              <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold-700 font-semibold">Founder, Fernway</p>
+            </footer>
+          </article>
 
           {/* Signature Tagline Banner */}
           <div className="rounded-2xl bg-fern-950 text-ivory-100 p-6 sm:p-8 text-center border border-gold-500/30 space-y-1.5">

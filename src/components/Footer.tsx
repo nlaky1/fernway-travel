@@ -167,11 +167,6 @@ export default function Footer() {
                   Frequently Asked Questions
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="text-ivory-400 hover:text-gold-300 transition-colors">
-                  Admin Portal
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -248,6 +243,7 @@ export default function Footer() {
               onClick={scrollToTop}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-fern-900 border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-fern-950 transition-colors"
               aria-label="Back to top"
+              style={{ marginRight: "4.5rem" }}
             >
               <ArrowUp className="h-4 w-4" />
             </button>

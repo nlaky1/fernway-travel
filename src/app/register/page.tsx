@@ -176,7 +176,7 @@ export default function RegisterPage() {
                   <li className="flex items-start gap-2.5">
                     <Calendar className="h-4 w-4 text-gold-600 flex-shrink-0 mt-0.5" />
                     <span>
-                      <strong className="font-medium text-fern-950">No Instant Payment Needed:</strong> Register your interest first — Pallavi will connect with the itinerary &amp; confirmation steps.
+                      <strong className="font-medium text-fern-950">Simple UPI Payment:</strong> Register, pay on the Fernway UPI QR and share your transaction ID. Pallavi checks it and confirms your seat by email.
                     </span>
                   </li>
                 </ul>

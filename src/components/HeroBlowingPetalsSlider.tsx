@@ -237,12 +237,12 @@ export default function HeroBlowingPetalsSlider() {
               <span className="text-fern-600 font-normal">Max 20</span>
             </div>
 
-            <h1 className="font-serif text-[26px] sm:text-3xl font-normal leading-[1.15] tracking-tight text-fern-950">
+            <div role="presentation" className="font-serif text-[26px] sm:text-3xl font-normal leading-[1.15] tracking-tight text-fern-950">
               Travel Freely.{" "}
               <span className="italic font-light text-gold-600">Travel Safely.</span>
               <br />
               Travel in Style.
-            </h1>
+            </div>
 
             <p className="text-sm text-fern-900 font-normal max-w-sm leading-relaxed">
               Curated boutique journeys starting from Bhopal — across India &amp; beyond. Small sisterhood cohorts of 8 to 20.
