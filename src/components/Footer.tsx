@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { MessageCircle, Mail, MapPin, Heart, ArrowUp, Sparkles, Phone } from "lucide-react";
 import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
 
@@ -83,44 +84,49 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
-                <a href="/madhya-pradesh-women-tours" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
+                <Link href="/journeys" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
+                  All Upcoming Journeys
+                </Link>
+              </li>
+              <li>
+                <Link href="/madhya-pradesh-women-tours" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
                   Madhya Pradesh Women Tours
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/trips/pachmarhi-women-trip" className="hover:text-gold-300 transition-colors">
+                <Link href="/trips/pachmarhi-women-trip" className="hover:text-gold-300 transition-colors">
                   Pachmarhi, MP (Jan 7–9, 2027)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/trips/gandhi-sagar-women-trip" className="hover:text-gold-300 transition-colors">
+                <Link href="/trips/gandhi-sagar-women-trip" className="hover:text-gold-300 transition-colors">
                   Gandhi Sagar, MP (Jan 19–22, 2027)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/trips/goa-women-group-trip" className="hover:text-gold-300 transition-colors">
+                <Link href="/trips/goa-women-group-trip" className="hover:text-gold-300 transition-colors">
                   Goa Coastal (Feb 15–19, 2027)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/trips/vietnam-women-group-tour" className="hover:text-gold-300 transition-colors">
+                <Link href="/trips/vietnam-women-group-tour" className="hover:text-gold-300 transition-colors">
                   Vietnam Heritage (Mar 14–20, 2027)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/trips/chanderi-women-heritage-trip" className="hover:text-gold-300 transition-colors">
+                <Link href="/trips/chanderi-women-heritage-trip" className="hover:text-gold-300 transition-colors">
                   Chanderi, Ujjain &amp; Maheshwar
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/moments" className="hover:text-gold-300 transition-colors">
+                <Link href="/moments" className="hover:text-gold-300 transition-colors">
                   ✦ Explore Photos &amp; Reels
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/register" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
+                <Link href="/register" className="text-gold-300 font-medium hover:text-gold-200 transition-colors">
                   ✦ Register for a Journey →
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -132,34 +138,39 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-ivory-300 font-light">
               <li>
-                <a href="/#story" className="hover:text-gold-300 transition-colors">
+                <Link href="/about" className="hover:text-gold-300 transition-colors">
                   Our Story &amp; Founder
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#pillars" className="hover:text-gold-300 transition-colors">
-                  The 4 Pillars of Travel
-                </a>
-              </li>
-              <li>
-                <a href="/#safety" className="hover:text-gold-300 transition-colors">
+                <Link href="/safety" className="hover:text-gold-300 transition-colors">
                   Safety Charter &amp; Vetted Stays
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/contact" className="hover:text-gold-300 transition-colors font-medium text-ivory-100">
+                <Link href="/stories" className="hover:text-gold-300 transition-colors">
+                  Sisterhood Stories &amp; Reviews
+                </Link>
+              </li>
+              <li>
+                <Link href="/match-trip" className="hover:text-gold-300 transition-colors">
+                  Match Your Trip Quiz
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-gold-300 transition-colors font-medium text-ivory-100">
                   Contact Us &amp; Concierge
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#faq" className="hover:text-gold-300 transition-colors">
+                <Link href="/faq" className="hover:text-gold-300 transition-colors">
                   Frequently Asked Questions
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/admin" className="text-ivory-400 hover:text-gold-300 transition-colors">
+                <Link href="/admin" className="text-ivory-400 hover:text-gold-300 transition-colors">
                   Admin Portal
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

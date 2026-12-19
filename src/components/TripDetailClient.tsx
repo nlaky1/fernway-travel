@@ -34,7 +34,7 @@ export default function TripDetailClient({ trip }: { trip: Trip }) {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative h-full flex flex-col justify-between py-6 sm:py-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Link
-              href="/#trips"
+              href="/journeys"
               className="inline-flex items-center gap-2 self-start rounded-full bg-white/95 px-4 py-2 text-xs sm:text-sm font-semibold text-fern-950 shadow-md hover:bg-gold-500 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -248,7 +248,7 @@ export default function TripDetailClient({ trip }: { trip: Trip }) {
             <span>Madhya Pradesh Women Tours Hub</span>
           </Link>
           <Link
-            href="/#trips"
+            href="/journeys"
             className="inline-flex items-center gap-2 rounded-full border border-fern-900/30 bg-white px-6 py-3 text-sm font-semibold text-fern-950 hover:bg-fern-900 hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />

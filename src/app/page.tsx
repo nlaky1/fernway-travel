@@ -2,15 +2,9 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import HeroBlowingPetalsSlider from "@/components/HeroBlowingPetalsSlider";
 import TrustStrip from "@/components/TrustStrip";
-import BrandPillars from "@/components/BrandPillars";
 import ExploreMomentsTeaser from "@/components/ExploreMomentsTeaser";
 import TripShowcase from "@/components/TripShowcase";
-import SafetyCharter from "@/components/SafetyCharter";
-import FoundersStory from "@/components/FoundersStory";
-import HowItWorks from "@/components/HowItWorks";
-import TravellerStories from "@/components/TravellerStories";
-import TripMatchmakerQuiz from "@/components/TripMatchmakerQuiz";
-import FAQSection from "@/components/FAQSection";
+import HomeExploreTeasers from "@/components/HomeExploreTeasers";
 import Footer from "@/components/Footer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import ScrollAnimationProvider from "@/components/ScrollAnimationProvider";
@@ -22,7 +16,7 @@ export default function Home() {
         {/* Top Header & Navigation */}
         <Navbar />
 
-        {/* The Requested Womancentric Hero Slider: Woman Blowing Kiss with Ferns & Petals, Shifting Locations */}
+        {/* Womancentric Hero Slider */}
         <HeroBlowingPetalsSlider />
 
         {/* All Curated Tour Packages in One Go (Smooth Horizontal Scrollable Cards) */}
@@ -36,39 +30,9 @@ export default function Home() {
         {/* Real Unfiltered Sisterhood Moments Teaser (Links to /moments) */}
         <ExploreMomentsTeaser />
 
-        {/* The 4 Brand Pillars (Explore • Travel • Connect • Grow with Official Brand Badges) */}
+        {/* Multi-Page Explore Hub (Same-Tab Links to Dedicated SEO Pages) */}
         <div className="reveal-on-scroll">
-          <BrandPillars />
-        </div>
-
-        {/* Zero-Compromise Safety Charter */}
-        <div className="reveal-on-scroll">
-          <SafetyCharter />
-        </div>
-
-        {/* The Founder's Story: Meet Pallavi Vyas (Sunlit Authentic Portrait in Kashmiri Mustard Fields) */}
-        <div className="reveal-on-scroll">
-          <FoundersStory />
-        </div>
-
-        {/* 5-Step Booking Journey */}
-        <div className="reveal-on-scroll">
-          <HowItWorks />
-        </div>
-
-        {/* Sisterhood Wall & Reviews */}
-        <div className="reveal-on-scroll">
-          <TravellerStories />
-        </div>
-
-        {/* Interactive Trip Matchmaker Quiz & Lead Magnet */}
-        <div className="reveal-on-scroll">
-          <TripMatchmakerQuiz />
-        </div>
-
-        {/* Comprehensive FAQs */}
-        <div className="reveal-on-scroll">
-          <FAQSection />
+          <HomeExploreTeasers />
         </div>
 
         {/* Footer */}

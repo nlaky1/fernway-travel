@@ -91,7 +91,7 @@ export default function HowItWorks() {
 
         <div className="mt-12 text-center">
           <Link
-            href="/#trips"
+            href="/journeys"
             className="inline-flex items-center gap-2 rounded-full bg-fern-900 px-7 py-3.5 text-sm font-semibold text-ivory-100 shadow-md hover:bg-fern-800 transition-colors group"
           >
             <span>Start with Step 1: Browse Departures</span>

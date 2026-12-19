@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { MessageCircle, Menu, X, Shield, Sparkles, Wind, Gift } from "lucide-react";
 import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
 import LeadCaptureModal from "./LeadCaptureModal";
@@ -61,7 +62,7 @@ export default function Navbar() {
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             {/* Logo & Emblem Lockup */}
-            <a href="/" className="flex items-center gap-2.5 sm:gap-3 group">
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
               {/* Official Fernway Brand Emblem */}
               <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white border border-gold-500/40 shadow-sm transition-transform group-hover:scale-105 overflow-hidden p-0.5 flex-shrink-0">
                 <img
@@ -78,32 +79,32 @@ export default function Navbar() {
                   Women Who Wander
                 </span>
               </div>
-            </a>
+            </Link>
 
-            {/* Desktop Nav Links - Crisp Single-Line */}
+            {/* Desktop Nav Links - Crisp Single-Line (Same-Tab Multi-Page Routes) */}
             <nav className="hidden lg:flex items-center gap-4 xl:gap-5 text-[11px] font-medium uppercase tracking-wider text-fern-800">
-              <a href="/#trips" className="hover:text-gold-600 transition-colors whitespace-nowrap">
-                Packages
-              </a>
-              <a href="/moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold whitespace-nowrap">
+              <Link href="/journeys" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+                Journeys
+              </Link>
+              <Link href="/moments" className="hover:text-gold-600 transition-colors text-gold-700 font-semibold whitespace-nowrap">
                 ✦ Real Moments
-              </a>
-              <a href="/#story" className="hover:text-gold-600 transition-colors whitespace-nowrap">
-                Meet Pallavi
-              </a>
-              <a href="/#safety" className="hidden xl:flex hover:text-gold-600 transition-colors items-center gap-1 whitespace-nowrap">
+              </Link>
+              <Link href="/about" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+                Our Story
+              </Link>
+              <Link href="/safety" className="hidden xl:flex hover:text-gold-600 transition-colors items-center gap-1 whitespace-nowrap">
                 <Shield className="h-3 w-3 text-gold-600 flex-shrink-0" />
                 <span>Safety</span>
-              </a>
-              <a href="/register" className="hover:text-gold-600 transition-colors font-semibold text-fern-950 whitespace-nowrap">
+              </Link>
+              <Link href="/register" className="hover:text-gold-600 transition-colors font-semibold text-fern-950 whitespace-nowrap">
                 Register
-              </a>
-              <a href="/contact" className="hover:text-gold-600 transition-colors whitespace-nowrap">
+              </Link>
+              <Link href="/contact" className="hover:text-gold-600 transition-colors whitespace-nowrap">
                 Contact Us
-              </a>
-              <a href="/#faq" className="hidden xl:inline hover:text-gold-600 transition-colors whitespace-nowrap">
+              </Link>
+              <Link href="/faq" className="hidden xl:inline hover:text-gold-600 transition-colors whitespace-nowrap">
                 FAQ
-              </a>
+              </Link>
             </nav>
 
             {/* Action CTAs - Single-Line Guaranteed */}
@@ -117,12 +118,12 @@ export default function Navbar() {
                 <span>Enquire Now</span>
               </button>
 
-              <a
-                href="#quiz"
+              <Link
+                href="/match-trip"
                 className="hidden xl:inline-flex items-center rounded-full border border-fern-800/20 bg-white px-3.5 py-2 text-xs font-medium text-fern-800 hover:bg-fern-100 transition-colors shadow-sm whitespace-nowrap"
               >
                 Match Trip
-              </a>
+              </Link>
 
               <a
                 href={getWhatsAppLink()}
@@ -159,76 +160,76 @@ export default function Navbar() {
           {mobileMenuOpen && (
             <div className="lg:hidden bg-[#FAF7F2] border-b border-gold-500/30 px-5 py-6 shadow-2xl max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-300">
               <div className="flex flex-col space-y-3.5 text-sm font-medium text-fern-900">
-                <a
-                  href="/#trips"
+                <Link
+                  href="/journeys"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
-                  Upcoming Journeys
-                </a>
-                <a
+                  Upcoming Journeys &amp; How It Works
+                </Link>
+                <Link
+                  href="/madhya-pradesh-women-tours"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-gold-600 py-1"
+                >
+                  Madhya Pradesh Women Tours
+                </Link>
+                <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1 font-semibold text-fern-950"
                 >
                   ✦ Register for a Trip
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1 font-semibold text-fern-950"
                 >
                   Contact Us
-                </a>
-                <a
-                  href="/#pillars"
+                </Link>
+                <Link
+                  href="/about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
-                  The 4 Pillars (Explore, Travel, Connect, Grow)
-                </a>
-                <a
-                  href="/#story"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-gold-600 py-1"
-                >
-                  Meet Founder Pallavi
-                </a>
-                <a
-                  href="/#safety"
+                  Our Story &amp; Meet Pallavi
+                </Link>
+                <Link
+                  href="/safety"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   Safety Charter &amp; Vetted Stays
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/moments"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1 font-semibold text-gold-700"
                 >
                   ✦ Real Traveler Moments (Photo/Video)
-                </a>
-                <a
-                  href="/#how-it-works"
+                </Link>
+                <Link
+                  href="/stories"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
-                  How It Works
-                </a>
-                <a
-                  href="/#stories"
+                  Sisterhood Stories &amp; Reviews
+                </Link>
+                <Link
+                  href="/match-trip"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
-                  Sisterhood Stories
-                </a>
-                <a
-                  href="/#faq"
+                  Match Your Trip Quiz
+                </Link>
+                <Link
+                  href="/faq"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-gold-600 py-1"
                 >
                   Frequently Asked Questions
-                </a>
+                </Link>
 
                 <div className="pt-4 border-t border-gold-500/20 flex flex-col gap-3">
                   <button
