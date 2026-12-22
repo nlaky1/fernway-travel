@@ -176,12 +176,12 @@ export default function HeroBlowingPetalsSlider() {
         onClick={goNext}
         aria-label="Blow petals to see next destination"
         title="Click to blow petals & switch destination"
-        className="group absolute bottom-0 right-0 z-10 w-[230px] sm:w-[360px] lg:w-[460px] aspect-[16/9] cursor-pointer focus:outline-none overflow-hidden"
+        className="group absolute bottom-0 right-0 z-10 w-[195px] sm:w-[360px] lg:w-[460px] aspect-[16/9] cursor-pointer focus:outline-none overflow-hidden"
         style={{
           WebkitMaskImage:
-            "radial-gradient(ellipse 86% 88% at 72% 72%, rgba(0,0,0,0.92) 42%, rgba(0,0,0,0.45) 70%, transparent 96%)",
+            "radial-gradient(ellipse 72% 76% at 76% 78%, rgba(0,0,0,0.92) 28%, rgba(0,0,0,0.4) 58%, transparent 88%)",
           maskImage:
-            "radial-gradient(ellipse 86% 88% at 72% 72%, rgba(0,0,0,0.92) 42%, rgba(0,0,0,0.45) 70%, transparent 96%)",
+            "radial-gradient(ellipse 72% 76% at 76% 78%, rgba(0,0,0,0.92) 28%, rgba(0,0,0,0.4) 58%, transparent 88%)",
         }}
       >
         <img
@@ -191,13 +191,13 @@ export default function HeroBlowingPetalsSlider() {
         />
       </button>
 
-      {/* Subtle floating trigger label right beside her */}
+      {/* Subtle floating trigger label positioned cleanly left of the WhatsApp FAB */}
       <button
         type="button"
         onClick={goNext}
-        className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-1.5 rounded-full bg-fern-950/70 border border-gold-400/45 px-3 py-1.5 text-[10px] sm:text-[11px] font-medium text-gold-200 backdrop-blur-sm hover:bg-fern-900 transition-colors cursor-pointer"
+        className="absolute bottom-4 right-[72px] sm:bottom-5 sm:right-20 z-40 inline-flex items-center gap-1.5 rounded-full bg-fern-950/80 border border-gold-400/50 px-3.5 py-2 text-[11px] font-medium text-gold-200 backdrop-blur-sm hover:bg-fern-900 transition-colors cursor-pointer shadow-lg"
       >
-        <Wind className="h-3 w-3 text-gold-300" />
+        <Wind className="h-3.5 w-3.5 text-gold-300" />
         <span>Blow Petals</span>
       </button>
 
@@ -206,9 +206,9 @@ export default function HeroBlowingPetalsSlider() {
         <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={1.1} isStaticAmbient={false} />
       </div>
 
-      {/* 4. FOREGROUND: CLEAN LEFT-ALIGNED COPY */}
-      <div className="container mx-auto h-full px-5 sm:px-8 lg:px-12 relative z-30 flex flex-col justify-end pb-24 sm:pb-14">
-        <div className="max-w-xl space-y-4 sm:space-y-5">
+      {/* 4. FOREGROUND: CLEAN LEFT-ALIGNED COPY (pointer-events-none wrapper so girl & petals stay clickable) */}
+      <div className="container mx-auto h-full px-5 sm:px-8 lg:px-12 relative z-30 flex flex-col justify-end pb-36 sm:pb-14 pointer-events-none">
+        <div className="max-w-xl space-y-4 sm:space-y-5 pointer-events-auto">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold-300 drop-shadow-sm">
             Women-Only Group Trips • From Bhopal
           </p>
