@@ -14,6 +14,7 @@ export interface TripRegistration {
   travelType: "Solo Traveler" | "Mother & Daughter" | "Friends / Sisters Duo" | "Custom Group";
   emergencyContactName: string;
   emergencyContactPhone: string;
+  medicalCondition?: string;
   dietaryOrNotes: string;
   agreedSafetyCharter: boolean;
   status: RegistrationStatus;

@@ -24,7 +24,9 @@ function doPost(e) {
         ]);
         alert_('New Fernway registration: ' + (data.destination || '') + ' — ' + (data.fullName || ''),
           'Name: ' + data.fullName + '\nTrip: ' + data.destination + '\nWhatsApp: ' + data.phone + '\nEmail: ' + data.email +
-          '\nCity: ' + data.city + '\nTravelling as: ' + data.travelType + '\nReg ID: ' + data.id + '\n\nNext step: send her the UPI payment QR on WhatsApp. When she pays, the website asks for her UPI transaction ID and you get a second email.\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + url);
+          '\nCity: ' + data.city + '\nTravelling as: ' + data.travelType +
+          (data.medicalCondition ? '\nMedical condition: ' + data.medicalCondition : '') +
+          '\nReg ID: ' + data.id + '\n\nNext step: send her the UPI payment QR on WhatsApp. When she pays, the website asks for her UPI transaction ID and you get a second email.\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + url);
         guest_(data.email, 'We got your registration \u2014 ' + tripName_(ss, data.destination),
           'Hi ' + String(data.fullName || '').replace(/^'/, '') + ',\n\nThank you for registering for ' + tripName_(ss, data.destination) + ' with Fernway.\n\n' +
           'Your registration ID: ' + data.id + '\n\nWhat happens next:\n1. Pay using the Fernway UPI QR (shown on the website, or Pallavi will send it on WhatsApp).\n' +

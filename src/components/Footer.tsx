@@ -238,7 +238,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 pr-14 sm:pr-16">
             <span className="flex items-center gap-1 text-[11px] text-gold-400">
               <Heart className="h-3 w-3 fill-gold-400 text-gold-400" />
               <span>Made with love for women wanderers</span>
@@ -246,7 +246,7 @@ export default function Footer() {
 
             <button
               onClick={scrollToTop}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-fern-900 border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-fern-950 transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-fern-900 border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-fern-950 transition-colors cursor-pointer"
               aria-label="Back to top"
             >
               <ArrowUp className="h-4 w-4" />
