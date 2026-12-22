@@ -1,7 +1,8 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import LogoSplashLoader from "@/components/LogoSplashLoader";
-import HeroBlowingPetalsSlider from "@/components/HeroBlowingPetalsSlider";
+import HeroCleanSlider from "@/components/HeroCleanSlider";
+import OriginalBlowingPetalsHero from "@/components/OriginalBlowingPetalsHero";
 import TrustStrip from "@/components/TrustStrip";
 import ExploreMomentsTeaser from "@/components/ExploreMomentsTeaser";
 import TripShowcase from "@/components/TripShowcase";
@@ -20,8 +21,11 @@ export default function Home() {
         {/* Top Header & Navigation */}
         <Navbar />
 
-        {/* Womancentric Hero Slider */}
-        <HeroBlowingPetalsSlider />
+        {/* 1. Ultra-Clean Full-Bleed Image Slider + Tagline + Scroll Down Button */}
+        <HeroCleanSlider />
+
+        {/* 2. Original Live "Girl Blowing Petals" Section (Untouched from production) */}
+        <OriginalBlowingPetalsHero />
 
         {/* All Curated Tour Packages in One Go (Smooth Horizontal Scrollable Cards) */}
         <TripShowcase />
