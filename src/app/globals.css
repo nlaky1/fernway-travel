@@ -9,19 +9,21 @@
   --color-sage-soft: #7E9A6B;
 }
 
-/* Custom Smooth Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #F6F1E7;
-}
-::-webkit-scrollbar-thumb {
-  background: #B8894A;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #1F4A3A;
+/* Custom Smooth Scrollbar (desktop only so mobile stays clean edge-to-edge) */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F6F1E7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B8894A;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1F4A3A;
+  }
 }
 
 /* Luxury Paper Texture Effect */

@@ -94,7 +94,7 @@ export default function HowItWorks() {
             href="/register"
             className="inline-flex items-center gap-2 rounded-full bg-fern-900 px-7 py-3.5 text-sm font-semibold text-ivory-100 shadow-md hover:bg-fern-800 transition-colors group"
           >
-            <span>Ready? Reserve Your Place</span>
+            <span>Ready to Join? Complete Registration</span>
             <ArrowRight className="h-4 w-4 text-gold-400 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

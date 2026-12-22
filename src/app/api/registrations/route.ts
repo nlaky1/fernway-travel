@@ -47,12 +47,20 @@ export async function POST(req: NextRequest) {
     const destination = str(body.destination, 200);
     const emergencyContactName = str(body.emergencyContactName, 100);
     const emergencyContactPhone = str(body.emergencyContactPhone, 20);
+    const medicalCondition = str(body.medicalCondition, 500);
     const dietaryOrNotes = str(body.dietaryOrNotes, 1000);
 
     if (!fullName || !email || !phone || !destination) {
       return badRequest("Full name, email, phone, and tour package are required.");
     }
-    if (email === null || city === null || emergencyContactName === null || dietaryOrNotes === null || emergencyContactPhone === null) {
+    if (
+      email === null ||
+      city === null ||
+      emergencyContactName === null ||
+      medicalCondition === null ||
+      dietaryOrNotes === null ||
+      emergencyContactPhone === null
+    ) {
       return badRequest("One or more fields are too long or invalid.");
     }
     if (!EMAIL_RE.test(email)) return badRequest("Please enter a valid email address.");
@@ -72,11 +80,19 @@ export async function POST(req: NextRequest) {
       travelType,
       emergencyContactName,
       emergencyContactPhone,
+      medicalCondition,
       dietaryOrNotes,
       agreedSafetyCharter: body.agreedSafetyCharter === true,
       status: "Pending",
       createdAt: new Date().toISOString(),
     };
+
+    const combinedNotes = [
+      medicalCondition ? `Medical condition: ${medicalCondition}` : "",
+      dietaryOrNotes,
+    ]
+      .filter(Boolean)
+      .join(" | ");
 
     const failure = await forwardToSheet("registration", registration.id, registration.createdAt, {
       fullName: registration.fullName,
@@ -87,7 +103,8 @@ export async function POST(req: NextRequest) {
       travelType: registration.travelType,
       emergencyContactName: registration.emergencyContactName,
       emergencyContactPhone: registration.emergencyContactPhone,
-      dietaryOrNotes: registration.dietaryOrNotes,
+      medicalCondition: registration.medicalCondition || "",
+      dietaryOrNotes: combinedNotes,
       agreedSafetyCharter: registration.agreedSafetyCharter,
       source: "website-register",
     });

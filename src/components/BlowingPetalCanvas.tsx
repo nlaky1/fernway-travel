@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useImperativeHandle, forwardRef } from "react";
 
 export interface BlowingPetalCanvasHandle {
-  triggerBlowGust: (originX?: number, originY?: number) => void;
+  triggerBlowGust: (originX?: number, originY?: number, direction?: "right" | "left") => void;
 }
 
 interface Petal {
@@ -169,13 +169,15 @@ const BlowingPetalCanvas = forwardRef<BlowingPetalCanvasHandle, BlowingPetalCanv
 
     // Expose triggerBlowGust to parent components
     useImperativeHandle(ref, () => ({
-      triggerBlowGust: (originX?: number, originY?: number) => {
+      triggerBlowGust: (originX?: number, originY?: number, direction: "right" | "left" = "right") => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        // Origin at the woman's cupped hand or given coordinates
-        const ox = originX !== undefined ? originX : dimensionsRef.current.width * 0.28;
-        const oy = originY !== undefined ? originY : dimensionsRef.current.height * 0.54;
+        // Origin at the woman's hand/mouth or given coordinates
+        const defaultOx = direction === "left" ? dimensionsRef.current.width * 0.84 : dimensionsRef.current.width * 0.28;
+        const defaultOy = direction === "left" ? dimensionsRef.current.height * 0.72 : dimensionsRef.current.height * 0.54;
+        const ox = originX !== undefined ? originX : defaultOx;
+        const oy = originY !== undefined ? originY : defaultOy;
 
         const burstCount = 65;
         const types: ("jasmine" | "fern" | "goldDust" | "rosePetal")[] = [
@@ -188,18 +190,19 @@ const BlowingPetalCanvas = forwardRef<BlowingPetalCanvasHandle, BlowingPetalCanv
         ];
 
         for (let i = 0; i < burstCount; i++) {
-          const angle = -0.32 + (Math.random() - 0.42) * 0.98;
-          const speed = 4.8 + Math.random() * 8.5;
+          const baseAngle = direction === "left" ? Math.PI + 0.34 : -0.32;
+          const angle = baseAngle + (Math.random() - 0.5) * 0.92;
+          const speed = 4.6 + Math.random() * 8.0;
 
           petalsRef.current.push({
-            x: ox + (Math.random() - 0.5) * 22,
-            y: oy + (Math.random() - 0.5) * 22,
-            size: 9 + Math.random() * 16,
+            x: ox + (Math.random() - 0.5) * 18,
+            y: oy + (Math.random() - 0.5) * 18,
+            size: 9 + Math.random() * 15,
             speedX: Math.cos(angle) * speed * windIntensity,
-            speedY: Math.sin(angle) * speed * windIntensity - (0.5 + Math.random() * 1.4),
+            speedY: Math.sin(angle) * speed * windIntensity - (0.45 + Math.random() * 1.25),
             rotation: Math.random() * Math.PI * 2,
             rotationSpeed: (Math.random() - 0.5) * 0.08,
-            opacity: 0.92 + Math.random() * 0.08,
+            opacity: 0.9 + Math.random() * 0.1,
             type: types[i % types.length],
             flip: Math.random() * Math.PI,
             flipSpeed: 0.04 + Math.random() * 0.06,

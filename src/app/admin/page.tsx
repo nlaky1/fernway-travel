@@ -565,6 +565,12 @@ export default function AdminPortalPage() {
                         <span>• {reg.email || "no email"}</span>
                       </div>
 
+                      {reg.medicalCondition && (
+                        <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 inline-block">
+                          Medical: {reg.medicalCondition}
+                        </p>
+                      )}
+
                       {reg.dietaryOrNotes && (
                         <p className="text-[11px] text-fern-600 italic">
                           Note: {reg.dietaryOrNotes}
