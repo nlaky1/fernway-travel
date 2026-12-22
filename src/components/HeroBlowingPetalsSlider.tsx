@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Wind } from "lucide-react";
 import BlowingPetalCanvas, { BlowingPetalCanvasHandle } from "./BlowingPetalCanvas";
@@ -13,7 +13,7 @@ export interface LocationSlide {
   alt: string;
 }
 
-// True 16:9 landscape photography so every slide renders crisply with zero stretching.
+// True 16:9 landscape photography so every slide scales cleanly with zero stretching.
 export const LOCATION_SLIDES: LocationSlide[] = [
   {
     id: "pachmarhi",
@@ -70,13 +70,31 @@ const DWELL_TIME_MS = 5500;
 
 export default function HeroBlowingPetalsSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const girlRef = useRef<HTMLButtonElement | null>(null);
   const petalCanvasRef = useRef<BlowingPetalCanvasHandle | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const currentSlide = LOCATION_SLIDES[currentIndex];
 
+  // Dynamically compute petal spawn point directly at the mirrored girl's hand/mouth on the bottom-right
+  const firePetalGust = useCallback(() => {
+    const heroEl = heroRef.current;
+    const girlEl = girlRef.current;
+    if (heroEl && girlEl) {
+      const hRect = heroEl.getBoundingClientRect();
+      const gRect = girlEl.getBoundingClientRect();
+      // Since the image is mirrored horizontally (facing left), her hand/mouth sits on the left-center of the button box
+      const ox = gRect.left - hRect.left + gRect.width * 0.28;
+      const oy = gRect.top - hRect.top + gRect.height * 0.36;
+      petalCanvasRef.current?.triggerBlowGust(ox, oy, "left");
+    } else {
+      petalCanvasRef.current?.triggerBlowGust(undefined, undefined, "left");
+    }
+  }, []);
+
   const triggerSlide = (nextIdx: number) => {
-    petalCanvasRef.current?.triggerBlowGust();
+    firePetalGust();
     setCurrentIndex(nextIdx);
   };
 
@@ -89,13 +107,9 @@ export default function HeroBlowingPetalsSlider() {
   };
 
   useEffect(() => {
-    // Launch a gentle opening petal breeze right after mount
-    const opening = setTimeout(() => {
-      petalCanvasRef.current?.triggerBlowGust();
-    }, 300);
-
+    const opening = setTimeout(firePetalGust, 350);
     const timer = setInterval(() => {
-      petalCanvasRef.current?.triggerBlowGust();
+      firePetalGust();
       setCurrentIndex((prev) => (prev + 1) % LOCATION_SLIDES.length);
     }, DWELL_TIME_MS);
 
@@ -103,7 +117,7 @@ export default function HeroBlowingPetalsSlider() {
       clearTimeout(opening);
       clearInterval(timer);
     };
-  }, []);
+  }, [firePetalGust]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -121,12 +135,13 @@ export default function HeroBlowingPetalsSlider() {
 
   return (
     <section
+      ref={heroRef}
       aria-label="Fernway hero destination slider"
-      className="relative h-[86svh] sm:h-[90vh] min-h-[560px] max-h-[860px] w-full overflow-hidden bg-fern-950 text-white"
+      className="relative h-[100svh] min-h-[580px] max-h-[900px] w-full overflow-hidden bg-fern-950 text-white"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* 1. VIVID FULL-BLEED BACKGROUND IMAGE SLIDER */}
+      {/* 1. VIVID FULL-BLEED BACKGROUND IMAGE SLIDER (no scale-105 crop distortion) */}
       <div className="absolute inset-0 z-0">
         {LOCATION_SLIDES.map((slide, idx) => {
           const isActive = idx === currentIndex;
@@ -143,27 +158,57 @@ export default function HeroBlowingPetalsSlider() {
                 alt={slide.alt}
                 fetchPriority={idx === 0 ? "high" : "auto"}
                 loading={idx === 0 ? "eager" : "lazy"}
-                className={`h-full w-full object-cover object-center transition-transform duration-[6000ms] ease-out ${
-                  isActive ? "scale-105" : "scale-100"
-                }`}
+                className="h-full w-full object-cover object-center"
               />
             </div>
           );
         })}
 
-        {/* Subtle editorial scrim ONLY where text lives so the photo stays rich and vivid */}
+        {/* Clean editorial scrims ONLY where left copy sits so photos stay rich and full-frame */}
         <div className="absolute inset-0 bg-gradient-to-r from-fern-950/70 via-fern-950/25 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-fern-950/75 via-transparent to-fern-950/20" />
       </div>
 
-      {/* 2. LIVE ANIMATED BLOWING PETALS CANVAS */}
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={1.25} isStaticAmbient={false} />
+      {/* 2. BLENDED SHADOWY GIRL BLOWING PETALS — BOTTOM-RIGHT, MIRRORED LEFT */}
+      <button
+        ref={girlRef}
+        type="button"
+        onClick={goNext}
+        aria-label="Blow petals to see next destination"
+        title="Click to blow petals & switch destination"
+        className="group absolute bottom-0 right-0 z-10 w-[230px] sm:w-[360px] lg:w-[460px] aspect-[16/9] cursor-pointer focus:outline-none overflow-hidden"
+        style={{
+          WebkitMaskImage:
+            "radial-gradient(ellipse 86% 88% at 72% 72%, rgba(0,0,0,0.92) 42%, rgba(0,0,0,0.45) 70%, transparent 96%)",
+          maskImage:
+            "radial-gradient(ellipse 86% 88% at 72% 72%, rgba(0,0,0,0.92) 42%, rgba(0,0,0,0.45) 70%, transparent 96%)",
+        }}
+      >
+        <img
+          src="/brand/woman_blowing_petals.webp"
+          alt="Woman gently blowing petals across the horizon"
+          className="h-full w-full object-cover object-center scale-x-[-1] opacity-85 brightness-90 contrast-105 transition-opacity duration-300 group-hover:opacity-95"
+        />
+      </button>
+
+      {/* Subtle floating trigger label right beside her */}
+      <button
+        type="button"
+        onClick={goNext}
+        className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-1.5 rounded-full bg-fern-950/70 border border-gold-400/45 px-3 py-1.5 text-[10px] sm:text-[11px] font-medium text-gold-200 backdrop-blur-sm hover:bg-fern-900 transition-colors cursor-pointer"
+      >
+        <Wind className="h-3 w-3 text-gold-300" />
+        <span>Blow Petals</span>
+      </button>
+
+      {/* 3. LIVE ANIMATED BLOWING PETAL PHYSICS (spawns from bottom-right girl, blows up-left!) */}
+      <div className="absolute inset-0 z-20 pointer-events-none">
+        <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={1.1} isStaticAmbient={false} />
       </div>
 
-      {/* 3. FOREGROUND: CLEAN LEFT-ALIGNED COPY (leaves center/top view open) */}
-      <div className="container mx-auto h-full px-5 sm:px-8 lg:px-12 relative z-20 flex flex-col justify-end pb-28 sm:pb-14">
-        <div className="max-w-xl space-y-4 sm:space-y-5 pr-4 sm:pr-0">
+      {/* 4. FOREGROUND: CLEAN LEFT-ALIGNED COPY */}
+      <div className="container mx-auto h-full px-5 sm:px-8 lg:px-12 relative z-30 flex flex-col justify-end pb-24 sm:pb-14">
+        <div className="max-w-xl space-y-4 sm:space-y-5">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold-300 drop-shadow-sm">
             Women-Only Group Trips • From Bhopal
           </p>
@@ -238,27 +283,6 @@ export default function HeroBlowingPetalsSlider() {
           </div>
         </div>
       </div>
-
-      {/* 4. GIRL BLOWING PETALS — ANCHORED AT BOTTOM-RIGHT (never blocks center view) */}
-      <button
-        type="button"
-        onClick={goNext}
-        aria-label="Blow petals to see next destination"
-        title="Click to blow petals & switch destination"
-        className="group absolute bottom-3 right-3 sm:bottom-6 sm:right-8 z-30 flex flex-col items-end gap-1.5 cursor-pointer focus:outline-none"
-      >
-        <div className="w-28 sm:w-48 lg:w-60 aspect-[16/10] overflow-hidden rounded-2xl border-2 border-gold-400/80 bg-white/95 p-1 shadow-2xl shadow-black/40 transition-transform duration-300 group-hover:scale-[1.03]">
-          <img
-            src="/brand/woman_blowing_petals.webp"
-            alt="Woman blowing petals — click to advance destination slider"
-            className="h-full w-full rounded-xl object-cover object-center"
-          />
-        </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-fern-950/80 border border-gold-400/40 px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-gold-200 backdrop-blur-sm">
-          <Wind className="h-3 w-3 text-gold-300" />
-          <span>Blow Petals</span>
-        </span>
-      </button>
     </section>
   );
 }
