@@ -52,14 +52,14 @@ export const LOCATION_SLIDES: LocationSlide[] = [
   },
   {
     id: "ujjain",
-    slug: "ujjain-women-spiritual-trip",
+    slug: "ujjain-women-trip",
     name: "Ujjain",
     photoUrl: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1600&h=900&q=80",
     alt: "Serene temple ghats and warm evening glow along the river",
   },
   {
     id: "maheshwar",
-    slug: "maheshwar-women-heritage-trip",
+    slug: "maheshwar-women-trip",
     name: "Maheshwar",
     photoUrl: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&h=900&q=80",
     alt: "Timeless Indian riverside fort bathed in soft golden light",
@@ -125,7 +125,7 @@ export default function HeroBlowingPetalsSlider() {
               key={slide.id}
               aria-hidden={!isActive}
               className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
-                isActive ? "opacity-30" : "opacity-0"
+                isActive ? "opacity-45" : "opacity-0"
               }`}
             >
               <img
@@ -139,14 +139,14 @@ export default function HeroBlowingPetalsSlider() {
           );
         })}
 
-        {/* Warm Editorial Ivory Wash — cohesive with Navbar & rest of site */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory-100/85 via-ivory-100/70 to-ivory-100" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ivory-100/85 via-ivory-100/45 to-ivory-100/85" />
+        {/* Warm Editorial Ivory Wash — keeps the background photo visible yet calm & readable */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ivory-100/75 via-ivory-100/45 to-ivory-100" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ivory-100/65 via-ivory-100/25 to-ivory-100/65" />
       </div>
 
-      {/* 2. DELICATE BLOWING PETAL PHYSICS OVERLAY */}
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={1} isStaticAmbient={true} />
+      {/* 2. DELICATE BLOWING PETAL PHYSICS OVERLAY (subtle behind crisp foreground) */}
+      <div className="absolute inset-0 z-10 pointer-events-none opacity-65">
+        <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={0.85} isStaticAmbient={true} />
       </div>
 
       {/* 3. FOREGROUND: BALANCED EDITORIAL GRID WITH GENEROUS WHITESPACE */}
@@ -164,12 +164,12 @@ export default function HeroBlowingPetalsSlider() {
                 />
               </div>
 
-              {/* Subtle interactive breeze trigger — tucked cleanly below corner, never over her face */}
+              {/* Clean bar: destination link primary on right, subtle breeze trigger on left */}
               <div className="mt-3 flex items-center justify-between px-1">
                 <button
                   type="button"
                   onClick={goNext}
-                  className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white/90 px-4 py-1.5 text-xs font-semibold text-fern-900 shadow-sm hover:bg-gold-500 hover:text-fern-950 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-fern-800 hover:text-gold-700 transition-colors cursor-pointer py-1.5 px-2"
                 >
                   <Wind className="h-3.5 w-3.5 text-gold-700" />
                   <span>Blow Petals</span>
@@ -177,9 +177,10 @@ export default function HeroBlowingPetalsSlider() {
 
                 <Link
                   href={`/trips/${currentSlide.slug}`}
-                  className="text-[11px] font-semibold uppercase tracking-[0.18em] text-fern-800 hover:text-gold-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white/95 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-fern-950 shadow-sm hover:bg-gold-500 transition-colors"
                 >
-                  {currentSlide.name} →
+                  <span>{currentSlide.name}</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -192,8 +193,8 @@ export default function HeroBlowingPetalsSlider() {
             </p>
 
             <h1 className="font-serif text-4xl sm:text-5xl xl:text-[58px] font-normal leading-[1.08] tracking-tight text-fern-950">
-              Travel Freely.{" "}
-              <span className="italic font-light text-gold-700 block sm:inline">
+              <span className="block whitespace-nowrap">Travel Freely.</span>
+              <span className="block italic font-light text-gold-700 whitespace-nowrap">
                 Travel Safely.
               </span>
             </h1>
@@ -221,18 +222,18 @@ export default function HeroBlowingPetalsSlider() {
           </div>
         </div>
 
-        {/* 4. MINIMAL BOTTOM SLIDER CONTROLS */}
-        <div className="mt-10 sm:mt-12 flex items-center justify-center gap-4">
+        {/* 4. MINIMAL BOTTOM SLIDER CONTROLS (accessible tap targets) */}
+        <div className="mt-10 sm:mt-12 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous destination"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-fern-900/20 bg-white/75 text-fern-900 hover:bg-gold-500 hover:border-gold-500 transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-fern-900/20 bg-white/85 text-fern-900 hover:bg-gold-500 hover:border-gold-500 transition-colors cursor-pointer shadow-sm"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <div className="flex items-center gap-2" role="tablist" aria-label="Background destination slides">
+          <div className="flex items-center gap-0.5" role="tablist" aria-label="Background destination slides">
             {LOCATION_SLIDES.map((slide, idx) => {
               const isActive = idx === currentIndex;
               return (
@@ -243,12 +244,16 @@ export default function HeroBlowingPetalsSlider() {
                   aria-selected={isActive}
                   aria-label={slide.name}
                   onClick={() => triggerSlide(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "w-7 bg-fern-900"
-                      : "w-2 bg-fern-900/25 hover:bg-fern-900/50"
-                  }`}
-                />
+                  className="p-2 flex items-center justify-center cursor-pointer"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-7 bg-fern-900"
+                        : "w-2 bg-fern-900/30 hover:bg-fern-900/55"
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>
@@ -257,7 +262,7 @@ export default function HeroBlowingPetalsSlider() {
             type="button"
             onClick={goNext}
             aria-label="Next destination"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-fern-900/20 bg-white/75 text-fern-900 hover:bg-gold-500 hover:border-gold-500 transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-fern-900/20 bg-white/85 text-fern-900 hover:bg-gold-500 hover:border-gold-500 transition-colors cursor-pointer shadow-sm"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
