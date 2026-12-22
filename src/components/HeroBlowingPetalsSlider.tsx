@@ -13,60 +13,60 @@ export interface LocationSlide {
   alt: string;
 }
 
-// All background images use true 16:9 landscape ratios (w=1600&h=900) so nothing ever stretches or distorts.
+// True 16:9 landscape photography so every slide renders crisply with zero stretching.
 export const LOCATION_SLIDES: LocationSlide[] = [
   {
     id: "pachmarhi",
     slug: "pachmarhi-women-trip",
     name: "Pachmarhi",
-    photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Misty green forest valley landscape inspired by Pachmarhi, Satpura hills",
   },
   {
     id: "gandhi-sagar",
     slug: "gandhi-sagar-women-trip",
     name: "Gandhi Sagar",
-    photoUrl: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Serene lakeside water and forested hills reflecting morning light",
   },
   {
     id: "goa",
     slug: "goa-women-group-trip",
     name: "Goa",
-    photoUrl: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Palm-lined coastal beach view in Goa at golden hour",
   },
   {
     id: "vietnam",
     slug: "vietnam-women-group-tour",
     name: "Vietnam",
-    photoUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Emerald limestone karsts and calm waters of Halong Bay, Vietnam",
   },
   {
     id: "chanderi",
     slug: "chanderi-women-heritage-trip",
     name: "Chanderi",
-    photoUrl: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Warm sandstone heritage architecture in Madhya Pradesh style",
   },
   {
     id: "ujjain",
     slug: "ujjain-women-trip",
     name: "Ujjain",
-    photoUrl: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Serene temple ghats and warm evening glow along the river",
   },
   {
     id: "maheshwar",
     slug: "maheshwar-women-trip",
     name: "Maheshwar",
-    photoUrl: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&h=900&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Timeless Indian riverside fort bathed in soft golden light",
   },
 ];
 
-const DWELL_TIME_MS = 6000;
+const DWELL_TIME_MS = 5500;
 
 export default function HeroBlowingPetalsSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -89,11 +89,21 @@ export default function HeroBlowingPetalsSlider() {
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    // Launch a gentle opening petal breeze right after mount
+    const opening = setTimeout(() => {
+      petalCanvasRef.current?.triggerBlowGust();
+    }, 300);
+
+    const timer = setInterval(() => {
+      petalCanvasRef.current?.triggerBlowGust();
       setCurrentIndex((prev) => (prev + 1) % LOCATION_SLIDES.length);
     }, DWELL_TIME_MS);
-    return () => clearTimeout(timer);
-  }, [currentIndex]);
+
+    return () => {
+      clearTimeout(opening);
+      clearInterval(timer);
+    };
+  }, []);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -111,13 +121,13 @@ export default function HeroBlowingPetalsSlider() {
 
   return (
     <section
-      aria-label="Fernway hero and featured destinations"
-      className="relative w-full overflow-hidden bg-ivory-100 text-fern-950 pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-14 lg:pb-16"
+      aria-label="Fernway hero destination slider"
+      className="relative h-[86svh] sm:h-[90vh] min-h-[560px] max-h-[860px] w-full overflow-hidden bg-fern-950 text-white"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* 1. BACKGROUND DESTINATION SLIDER (Soft Sunlit Ivory Veil) */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* 1. VIVID FULL-BLEED BACKGROUND IMAGE SLIDER */}
+      <div className="absolute inset-0 z-0">
         {LOCATION_SLIDES.map((slide, idx) => {
           const isActive = idx === currentIndex;
           return (
@@ -125,7 +135,7 @@ export default function HeroBlowingPetalsSlider() {
               key={slide.id}
               aria-hidden={!isActive}
               className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
-                isActive ? "opacity-45" : "opacity-0"
+                isActive ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
             >
               <img
@@ -133,141 +143,122 @@ export default function HeroBlowingPetalsSlider() {
                 alt={slide.alt}
                 fetchPriority={idx === 0 ? "high" : "auto"}
                 loading={idx === 0 ? "eager" : "lazy"}
-                className="h-full w-full object-cover object-center"
+                className={`h-full w-full object-cover object-center transition-transform duration-[6000ms] ease-out ${
+                  isActive ? "scale-105" : "scale-100"
+                }`}
               />
             </div>
           );
         })}
 
-        {/* Warm Editorial Ivory Wash — keeps the background photo visible yet calm & readable */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory-100/75 via-ivory-100/45 to-ivory-100" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ivory-100/65 via-ivory-100/25 to-ivory-100/65" />
+        {/* Subtle editorial scrim ONLY where text lives so the photo stays rich and vivid */}
+        <div className="absolute inset-0 bg-gradient-to-r from-fern-950/70 via-fern-950/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-fern-950/75 via-transparent to-fern-950/20" />
       </div>
 
-      {/* 2. DELICATE BLOWING PETAL PHYSICS OVERLAY (subtle behind crisp foreground) */}
-      <div className="absolute inset-0 z-10 pointer-events-none opacity-65">
-        <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={0.85} isStaticAmbient={true} />
+      {/* 2. LIVE ANIMATED BLOWING PETALS CANVAS */}
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        <BlowingPetalCanvas ref={petalCanvasRef} windIntensity={1.25} isStaticAmbient={false} />
       </div>
 
-      {/* 3. FOREGROUND: BALANCED EDITORIAL GRID WITH GENEROUS WHITESPACE */}
-      <div className="container mx-auto px-5 sm:px-8 lg:px-12 relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center max-w-6xl mx-auto">
-          {/* LEFT: Iconic Girl Blowing Petals (True Landscape Aspect Ratio — ZERO Stretch) */}
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-xl">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-3xl border border-gold-500/40 bg-white p-1.5 shadow-xl shadow-fern-950/10">
-                <img
-                  src="/brand/woman_blowing_petals.webp"
-                  alt="Woman gently blowing golden petals and ferns in warm sunlight — Fernway"
-                  fetchPriority="high"
-                  className="h-full w-full rounded-[20px] object-cover object-center"
-                />
-              </div>
+      {/* 3. FOREGROUND: CLEAN LEFT-ALIGNED COPY (leaves center/top view open) */}
+      <div className="container mx-auto h-full px-5 sm:px-8 lg:px-12 relative z-20 flex flex-col justify-end pb-28 sm:pb-14">
+        <div className="max-w-xl space-y-4 sm:space-y-5 pr-4 sm:pr-0">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold-300 drop-shadow-sm">
+            Women-Only Group Trips • From Bhopal
+          </p>
 
-              {/* Clean bar: destination link primary on right, subtle breeze trigger on left */}
-              <div className="mt-3 flex items-center justify-between px-1">
-                <button
-                  type="button"
-                  onClick={goNext}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-fern-800 hover:text-gold-700 transition-colors cursor-pointer py-1.5 px-2"
-                >
-                  <Wind className="h-3.5 w-3.5 text-gold-700" />
-                  <span>Blow Petals</span>
-                </button>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.08] tracking-tight text-white drop-shadow">
+            <span className="block whitespace-nowrap">Travel Freely.</span>
+            <span className="block italic font-light text-gold-200 whitespace-nowrap">
+              Travel Safely.
+            </span>
+          </h1>
 
-                <Link
-                  href={`/trips/${currentSlide.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white/95 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-fern-950 shadow-sm hover:bg-gold-500 transition-colors"
-                >
-                  <span>{currentSlide.name}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/journeys"
+              className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 sm:px-7 py-3 text-xs sm:text-sm font-semibold text-fern-950 shadow-lg hover:bg-gold-400 transition-colors"
+            >
+              <span>Explore Journeys</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <Link
+              href={`/trips/${currentSlide.slug}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-black/25 px-5 py-3 text-xs sm:text-sm font-medium text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+            >
+              <span>{currentSlide.name}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          {/* RIGHT: Clean, Minimal Editorial Copy & Whitespace */}
-          <div className="lg:col-span-6 text-center lg:text-left space-y-5 sm:space-y-6">
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold-700">
-              Women-Only Group Trips • From Bhopal
-            </p>
+          {/* Minimal Bottom-Left Slider Controls */}
+          <div className="flex items-center gap-2 pt-3">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous destination"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-black/25 text-white hover:bg-white/25 transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
 
-            <h1 className="font-serif text-4xl sm:text-5xl xl:text-[58px] font-normal leading-[1.08] tracking-tight text-fern-950">
-              <span className="block whitespace-nowrap">Travel Freely.</span>
-              <span className="block italic font-light text-gold-700 whitespace-nowrap">
-                Travel Safely.
-              </span>
-            </h1>
-
-            <p className="text-sm sm:text-base text-fern-800 font-light leading-relaxed max-w-md mx-auto lg:mx-0">
-              Intimate small-group journeys of 8 to 20 women across Madhya Pradesh, India &amp; beyond.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-              <Link
-                href="/journeys"
-                className="inline-flex items-center gap-2 rounded-full bg-fern-900 px-7 py-3 text-sm font-semibold text-ivory-100 shadow-md hover:bg-fern-800 transition-colors"
-              >
-                <span>Explore Journeys</span>
-                <ArrowRight className="h-4 w-4 text-gold-400" />
-              </Link>
-
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 rounded-full border border-fern-900/25 bg-white/80 px-6 py-3 text-sm font-medium text-fern-950 hover:bg-white hover:border-gold-500/60 transition-colors"
-              >
-                <span>Register</span>
-              </Link>
+            <div className="flex items-center gap-0.5" role="tablist" aria-label="Destination slides">
+              {LOCATION_SLIDES.map((slide, idx) => {
+                const isActive = idx === currentIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={slide.name}
+                    onClick={() => triggerSlide(idx)}
+                    className="p-2 flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        isActive ? "w-6 bg-gold-400" : "w-2 bg-white/50 hover:bg-white/80"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next destination"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-black/25 text-white hover:bg-white/25 transition-colors cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
-
-        {/* 4. MINIMAL BOTTOM SLIDER CONTROLS (accessible tap targets) */}
-        <div className="mt-10 sm:mt-12 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Previous destination"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-fern-900/20 bg-white/85 text-fern-900 hover:bg-gold-500 hover:border-gold-500 transition-colors cursor-pointer shadow-sm"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-
-          <div className="flex items-center gap-0.5" role="tablist" aria-label="Background destination slides">
-            {LOCATION_SLIDES.map((slide, idx) => {
-              const isActive = idx === currentIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={slide.name}
-                  onClick={() => triggerSlide(idx)}
-                  className="p-2 flex items-center justify-center cursor-pointer"
-                >
-                  <span
-                    className={`block h-2 rounded-full transition-all duration-300 ${
-                      isActive
-                        ? "w-7 bg-fern-900"
-                        : "w-2 bg-fern-900/30 hover:bg-fern-900/55"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Next destination"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-fern-900/20 bg-white/85 text-fern-900 hover:bg-gold-500 hover:border-gold-500 transition-colors cursor-pointer shadow-sm"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
       </div>
+
+      {/* 4. GIRL BLOWING PETALS — ANCHORED AT BOTTOM-RIGHT (never blocks center view) */}
+      <button
+        type="button"
+        onClick={goNext}
+        aria-label="Blow petals to see next destination"
+        title="Click to blow petals & switch destination"
+        className="group absolute bottom-3 right-3 sm:bottom-6 sm:right-8 z-30 flex flex-col items-end gap-1.5 cursor-pointer focus:outline-none"
+      >
+        <div className="w-28 sm:w-48 lg:w-60 aspect-[16/10] overflow-hidden rounded-2xl border-2 border-gold-400/80 bg-white/95 p-1 shadow-2xl shadow-black/40 transition-transform duration-300 group-hover:scale-[1.03]">
+          <img
+            src="/brand/woman_blowing_petals.webp"
+            alt="Woman blowing petals — click to advance destination slider"
+            className="h-full w-full rounded-xl object-cover object-center"
+          />
+        </div>
+        <span className="inline-flex items-center gap-1 rounded-full bg-fern-950/80 border border-gold-400/40 px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-gold-200 backdrop-blur-sm">
+          <Wind className="h-3 w-3 text-gold-300" />
+          <span>Blow Petals</span>
+        </span>
+      </button>
     </section>
   );
 }

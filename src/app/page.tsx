@@ -1,5 +1,6 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
+import LogoSplashLoader from "@/components/LogoSplashLoader";
 import HeroBlowingPetalsSlider from "@/components/HeroBlowingPetalsSlider";
 import TrustStrip from "@/components/TrustStrip";
 import ExploreMomentsTeaser from "@/components/ExploreMomentsTeaser";
@@ -13,6 +14,9 @@ export default function Home() {
   return (
     <ScrollAnimationProvider>
       <main className="min-h-screen bg-ivory-100 text-fern-950 font-sans selection:bg-gold-500 selection:text-white relative overflow-x-hidden">
+        {/* Animated Full-Screen Logo Loader -> Flies to Top-Left */}
+        <LogoSplashLoader />
+
         {/* Top Header & Navigation */}
         <Navbar />
 
