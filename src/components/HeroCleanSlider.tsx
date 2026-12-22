@@ -5,28 +5,16 @@ import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 const SLIDES = [
   {
-    id: "beach-sisterhood",
-    name: "Goa Sunset Sisterhood",
-    photoUrl: "/hero/hero_sisterhood_beach.webp",
-    alt: "Three joyful Indian women walking barefoot along a quiet golden-hour beach in pastel resort dresses",
-  },
-  {
-    id: "heritage-palace",
-    name: "Heritage & Bougainvillea",
-    photoUrl: "/hero/hero_heritage_palace.webp",
-    alt: "Indian woman traveler in a flowing floral dress and sunhat by sunlit sandstone palace arches and pink bougainvillea",
-  },
-  {
-    id: "misty-hills",
-    name: "Satpura Sunrise Views",
-    photoUrl: "/hero/hero_misty_hills.webp",
-    alt: "Two Indian women friends enjoying golden sunrise over misty green forest hills",
-  },
-  {
     id: "tulip-sisters",
     name: "Real Fernway Sisterhood",
     photoUrl: "/real-travelers/kashmir_tulip_sisters.webp",
     alt: "Real Fernway women travelers smiling together in sarees at a blooming tulip garden",
+  },
+  {
+    id: "goa-landscape",
+    name: "Goa Coastal",
+    photoUrl: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&h=900&q=85",
+    alt: "Palm-lined coastal beach landscape in Goa at golden hour",
   },
   {
     id: "meadow-sisterhood",
@@ -34,9 +22,45 @@ const SLIDES = [
     photoUrl: "/real-travelers/meadow_mist_sisterhood.webp",
     alt: "Real Fernway women travelers sharing candid moments in misty green hills",
   },
+  {
+    id: "pachmarhi-hills",
+    name: "Satpura Valley",
+    photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&h=900&q=85",
+    alt: "Misty green forest valley landscape inspired by Pachmarhi, Satpura hills",
+  },
+  {
+    id: "pachmarhi-courtyard",
+    name: "MPT Amaltas Stay",
+    photoUrl: "/real-travelers/pachmarhi_mpt_courtyard.webp",
+    alt: "Lush heritage courtyard stay at MPT Amaltas, Pachmarhi",
+  },
+  {
+    id: "vietnam-landscape",
+    name: "Halong Bay, Vietnam",
+    photoUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=85",
+    alt: "Emerald limestone karsts and calm waters of Halong Bay, Vietnam",
+  },
+  {
+    id: "resort-terrace",
+    name: "Boutique Terrace Views",
+    photoUrl: "/real-travelers/resort_terrace_view.webp",
+    alt: "Peaceful terrace view from a curated Fernway boutique stay",
+  },
+  {
+    id: "gandhi-sagar-lake",
+    name: "Gandhi Sagar Backwaters",
+    photoUrl: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&h=900&q=85",
+    alt: "Serene lakeside water and forested hills reflecting morning light",
+  },
+  {
+    id: "pachmarhi-suite",
+    name: "Curated Boutique Stays",
+    photoUrl: "/real-travelers/pachmarhi_mpt_suite.webp",
+    alt: "Warm, handpicked boutique suite interior at MPT Amaltas, Pachmarhi",
+  },
 ];
 
-const DWELL_TIME_MS = 5000;
+const DWELL_TIME_MS = 4800;
 
 export default function HeroCleanSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -80,7 +104,7 @@ export default function HeroCleanSlider() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Pure Full-Bleed Image Slider (16:9 photos, zero stretching) */}
+      {/* Pure Full-Bleed Image Slider (real traveler & landscape wide photos) */}
       <div className="absolute inset-0 z-0">
         {SLIDES.map((slide, idx) => {
           const isActive = idx === currentIndex;
