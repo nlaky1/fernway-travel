@@ -1,0 +1,37 @@
+# Fernway — Women Who Wander
+
+> Fernway is a boutique women-only group travel community headquartered in Bhopal, Madhya Pradesh, India. Founded by Pallavi Vyas (18+ years of leadership and consulting experience at Deloitte, PwC, and EY), Fernway curates small-group journeys of 8 to 20 women with handpicked stays, vetted private transport, and dedicated female trip leads.
+
+- Website: https://www.fernway.in
+- Primary Departure Hub: Bhopal, Madhya Pradesh, India
+- Reach: Madhya Pradesh, India & Beyond
+- Cohort Size: 8 to 20 women per departure
+- WhatsApp & Enquiries: +91 79999 19170 (pricing shared directly on WhatsApp)
+- Email: info@fernway.in
+- Instagram: https://www.instagram.com/fernway.in
+
+## Core Pages
+- [Home](https://www.fernway.in/): Overview, featured departures, real sisterhood moments, and trip hub.
+- [Upcoming Journeys](https://www.fernway.in/journeys): Full catalog of 2026-27 women-only departures and the 5-step booking process.
+- [Madhya Pradesh Women Tours](https://www.fernway.in/madhya-pradesh-women-tours): Hub for Bhopal-based regional circuits across Madhya Pradesh.
+- [About & Meet Pallavi Vyas](https://www.fernway.in/about): Founder background, story behind Fernway, and the 4 brand pillars (Explore, Travel, Connect, Grow).
+- [Safety Charter](https://www.fernway.in/safety): Vetted stays, female trip leads, private sanitized transit, 24/7 contact, and photo privacy rules.
+- [Real Moments](https://www.fernway.in/moments): Unfiltered photos and video reels from real Fernway departures.
+- [Sisterhood Stories](https://www.fernway.in/stories): Reviews and experiences from past solo and group women travellers.
+- [FAQ](https://www.fernway.in/faq): Answers on solo travel, room sharing, cohort size, safety, and booking.
+- [Match Your Trip Quiz](https://www.fernway.in/match-trip): Interactive recommendation tool to pick the best departure.
+- [Register](https://www.fernway.in/register): Official registration form with emergency contact and confidential medical condition note.
+- [Contact](https://www.fernway.in/contact): Direct concierge contact details for Bhopal hub enquiries.
+
+## Upcoming Departures & Trip Pages
+- [Pachmarhi, MP (7–9 Jan 2027)](https://www.fernway.in/trips/pachmarhi-women-trip): Satpura hills, Bee Falls, Dhoopgarh sunset, Pandava Caves, and MPT Amaltas stay.
+- [Gandhi Sagar, MP (19–22 Jan 2027)](https://www.fernway.in/trips/gandhi-sagar-women-trip): Backwaters, Chaturbhuj Nala rock art, Hinglajgarh Fort, and MPT lakeside resort.
+- [Goa Coastal (15–19 Feb 2027)](https://www.fernway.in/trips/goa-women-group-trip): Fontainhas Latin Quarter, South Goa calm beaches, Old Goa, and sunset sail.
+- [Vietnam Heritage (14–20 Mar 2027)](https://www.fernway.in/trips/vietnam-women-group-tour): Halong Bay cruise, Hoi An lantern town, Ba Na Hills Golden Bridge, and Hanoi.
+- [Chanderi, MP (Upcoming 2027)](https://www.fernway.in/trips/chanderi-women-heritage-trip): Chanderi Fort, Badal Mahal Gate, handloom silk weavers, and Koshak Mahal.
+- [Ujjain, MP (Upcoming 2027)](https://www.fernway.in/trips/ujjain-women-trip): Mahakaleshwar Jyotirlinga, Mahakal Lok Corridor, Ram Ghat Shipra Aarti, and Kal Bhairav.
+- [Maheshwar, MP (Upcoming 2027)](https://www.fernway.in/trips/maheshwar-women-trip): Ahilya Fort, Narmada sunset boat, Rehwa Society handlooms, and Sahasradhara.
+
+## Indexing Files
+- Sitemap: https://www.fernway.in/sitemap.xml
+- Robots: https://www.fernway.in/robots.txt
