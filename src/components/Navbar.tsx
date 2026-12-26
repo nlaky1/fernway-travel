@@ -35,20 +35,20 @@ export default function Navbar() {
         <div className="bg-fern-900 text-ivory-100 text-[10px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 text-center border-b border-gold-500/20">
           <div className="container mx-auto flex items-center justify-center gap-1.5 sm:gap-3">
             <span className="flex h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse flex-shrink-0" />
-            <span className="font-light tracking-wider sm:hidden">
-              🌸 Pachmarhi, Gandhi Sagar, Goa &amp; Vietnam • <strong className="font-medium text-gold-300">Bhopal Hub</strong>
-            </span>
+            <Link href="/register" className="font-light tracking-wider sm:hidden">
+              🌸 Pachmarhi · 7–9 Jan · <strong className="font-medium text-gold-300 underline underline-offset-2">Register now →</strong>
+            </Link>
             <span className="font-light tracking-wider hidden sm:inline">
-              🌸 2026–27 Departures: <strong className="font-medium text-gold-300">Pachmarhi, Gandhi Sagar, Goa &amp; Vietnam</strong> • Starting from Bhopal
+              🌸 Next departure: <Link href="/trips/pachmarhi-women-trip" className="font-medium text-gold-300 hover:text-white underline underline-offset-2">Pachmarhi · 7–9 Jan 2027</Link> • ₹13,499 per woman • Starting from Bhopal
             </span>
             <span className="hidden md:inline text-gold-400">✦</span>
-            <button
-              onClick={() => setIsLeadModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1 font-medium text-gold-300 hover:text-white underline underline-offset-2 ml-1 cursor-pointer"
+            <Link
+              href="/register"
+              className="hidden sm:inline-flex items-center gap-1 font-medium text-gold-300 hover:text-white underline underline-offset-2 ml-1"
             >
               <Gift className="h-3 w-3 inline text-gold-300" />
-              <span>Request Itinerary &amp; Early Bird Offer →</span>
-            </button>
+              <span>Register for Pachmarhi →</span>
+            </Link>
           </div>
         </div>
 

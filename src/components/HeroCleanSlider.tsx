@@ -5,6 +5,12 @@ import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 const SLIDES = [
   {
+    id: "meadow-sisterhood",
+    name: "Misty Meadow Moments",
+    photoUrl: "/real-travelers/meadow_mist_sisterhood.webp",
+    alt: "Real Fernway women travelers sharing candid moments in misty green hills",
+  },
+  {
     id: "tulip-sisters",
     name: "Real Fernway Sisterhood",
     photoUrl: "/real-travelers/kashmir_tulip_sisters.webp",
@@ -15,12 +21,6 @@ const SLIDES = [
     name: "Goa Coastal",
     photoUrl: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&h=900&q=85",
     alt: "Palm-lined coastal beach landscape in Goa at golden hour",
-  },
-  {
-    id: "meadow-sisterhood",
-    name: "Misty Meadow Moments",
-    photoUrl: "/real-travelers/meadow_mist_sisterhood.webp",
-    alt: "Real Fernway women travelers sharing candid moments in misty green hills",
   },
   {
     id: "pachmarhi-hills",
