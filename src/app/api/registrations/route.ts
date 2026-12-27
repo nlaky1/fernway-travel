@@ -69,6 +69,8 @@ export async function POST(req: NextRequest) {
     }
     if (!isKnownTrip(destination)) return badRequest("Unknown tour package.");
     const travelType = TRAVEL_TYPES.find((t) => t === body.travelType) ?? "Solo Traveler";
+    const utm = typeof body.utm === "string" ? body.utm.trim().toLowerCase().slice(0, 80) : "";
+    const source = /^[a-z0-9_.\-/]+$/.test(utm) ? `website-register | ${utm}` : "website-register";
 
     const registration: TripRegistration = {
       id: makeId("REG"),
@@ -106,7 +108,7 @@ export async function POST(req: NextRequest) {
       medicalCondition: registration.medicalCondition || "",
       dietaryOrNotes: combinedNotes,
       agreedSafetyCharter: registration.agreedSafetyCharter,
-      source: "website-register",
+      source,
     });
     if (failure) return failure;
 

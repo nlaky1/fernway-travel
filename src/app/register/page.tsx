@@ -89,6 +89,11 @@ export default function RegisterPage() {
           medicalCondition,
           dietaryOrNotes,
           agreedSafetyCharter,
+          // Ad attribution: ?utm_source=meta&utm_campaign=... -> "meta/..." in the sheet's Source column.
+          utm: (() => {
+            const q = new URLSearchParams(window.location.search);
+            return [q.get("utm_source"), q.get("utm_campaign")].filter(Boolean).join("/");
+          })(),
         }),
       });
 

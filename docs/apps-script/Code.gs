@@ -27,10 +27,17 @@ function doPost(e) {
           '\nCity: ' + data.city + '\nTravelling as: ' + data.travelType +
           (data.medicalCondition ? '\nMedical condition: ' + data.medicalCondition : '') +
           '\nReg ID: ' + data.id + '\n\nNext step: send her the UPI payment QR on WhatsApp. When she pays, the website asks for her UPI transaction ID and you get a second email.\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + url);
-        guest_(data.email, 'We got your registration \u2014 ' + tripName_(ss, data.destination),
-          'Hi ' + String(data.fullName || '').replace(/^'/, '') + ',\n\nThank you for registering for ' + tripName_(ss, data.destination) + ' with Fernway.\n\n' +
-          'Your registration ID: ' + data.id + '\n\nWhat happens next:\n1. Pay using the Fernway UPI QR (shown on the website, or Pallavi will send it on WhatsApp).\n' +
-          '2. Share your UPI transaction ID (UTR) on the website or on WhatsApp.\n3. We check the payment and confirm your seat by email and WhatsApp.');
+        guest_(data.email, 'Registration received \u2014 ' + tripName_(ss, data.destination) + ' | Fernway', {
+          title: 'Your registration is received',
+          name: data.fullName,
+          intro: 'Thank you for choosing Fernway. Your registration has been received, and the next steps to secure your seat are below.',
+          rows: [['Registration ID', data.id], ['Trip', data.destination], ['Travelling as', data.travelType]],
+          stepsTitle: 'What happens next',
+          steps: ['Pay using the Fernway UPI QR shown on the website (Pallavi can also share it on WhatsApp).',
+                  'Enter your UPI transaction ID (UTR) on the website, or send it to us on WhatsApp.',
+                  'We verify your payment and confirm your seat by email.'],
+          outro: 'Please keep your registration ID handy for any communication with us.'
+        });
       } else if (data.kind === 'contact') {
         ss.getSheetByName('Enquiries').appendRow([
           data.createdAt || new Date().toISOString(), data.id || '', data.name || '', data.email || '', data.phone || '',
@@ -68,15 +75,68 @@ function alert_(subject, body) {
 }
 
 // Email to the traveller (only if she gave one). Never blocks the main flow.
-function guest_(to, subject, body) {
+// m = { title, name, intro, rows: [[label, value]], stepsTitle, steps: [], outro }. Sends HTML + plain-text fallback.
+function guest_(to, subject, m) {
   to = String(to || '').replace(/^'/, '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
   try {
     var reply = (PropertiesService.getScriptProperties().getProperty('ALERT_EMAILS') || '').split(',')[0].trim();
-    var opts = { name: 'Fernway' };
+    var opts = { name: 'Fernway', htmlBody: mailHtml_(m) };
     if (reply) opts.replyTo = reply;
-    MailApp.sendEmail(to, subject, body + '\n\nQuestions? WhatsApp us on +91 79999 19170.\n\nWarmly,\nPallavi Vyas\nFernway \u2014 women-only group trips\nhttps://www.fernway.in', opts);
+    MailApp.sendEmail(to, subject, mailText_(m), opts);
   } catch (err) { console.error('guest mail failed: ' + err); }
+}
+
+function unq_(v) { return String(v == null ? '' : v).replace(/^'/, '').trim(); }
+function esc_(v) {
+  return unq_(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function first_(name) { return unq_(name).split(/\s+/)[0] || 'there'; }
+
+function mailText_(m) {
+  var t = 'Dear ' + first_(m.name) + ',\n\n' + m.intro + '\n\n';
+  (m.rows || []).forEach(function (r) { if (unq_(r[1])) t += r[0] + ': ' + unq_(r[1]) + '\n'; });
+  if (m.steps && m.steps.length) {
+    t += '\n' + m.stepsTitle + ':\n';
+    m.steps.forEach(function (s, i) { t += (i + 1) + '. ' + s + '\n'; });
+  }
+  return t + '\n' + m.outro + '\n\nFor any questions, WhatsApp us on +91 79999 19170 or simply reply to this email.\n\n' +
+    'Warm regards,\nPallavi Vyas\nFounder, Fernway\nWomen-only group trips from Bhopal\nhttps://www.fernway.in';
+}
+
+function mailHtml_(m) {
+  var G = '#10281F', Au = '#B8894A', C = '#FAF7F2', serif = "Georgia,'Times New Roman',serif", sans = 'Arial,Helvetica,sans-serif';
+  var rows = (m.rows || []).filter(function (r) { return unq_(r[1]); }).map(function (r, i) {
+    return '<tr><td style="padding:12px 16px;font:13px ' + sans + ';color:#6b6b6b;border-top:' + (i ? '1px solid #eee5d8' : '0') + ';width:42%">' + esc_(r[0]) +
+      '</td><td style="padding:12px 16px;font:bold 14px ' + sans + ';color:' + G + ';border-top:' + (i ? '1px solid #eee5d8' : '0') + '">' + esc_(r[1]) + '</td></tr>';
+  }).join('');
+  var steps = (m.steps || []).map(function (s, i) {
+    return '<tr><td valign="top" style="padding:0 12px 14px 0;width:28px"><div style="width:26px;height:26px;border-radius:13px;background:' + Au +
+      ';color:#fff;font:bold 13px/26px ' + sans + ';text-align:center">' + (i + 1) + '</div></td><td style="padding:3px 0 14px;font:15px/1.5 ' + sans + ';color:#333">' + esc_(s) + '</td></tr>';
+  }).join('');
+  return '<!DOCTYPE html><html><body style="margin:0;padding:0;background:' + C + '">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + C + '"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #eee5d8;border-radius:12px;overflow:hidden">' +
+    '<tr><td align="center" style="padding:26px 24px 18px;border-bottom:3px solid ' + Au + '"><a href="https://www.fernway.in"><img src="https://www.fernway.in/brand/fernway_logo_full_color.png" width="120" alt="Fernway" style="display:block;border:0;width:120px;height:auto"></a></td></tr>' +
+    '<tr><td style="padding:32px 36px 8px">' +
+    '<h1 style="margin:0 0 18px;font:normal 28px/1.25 ' + serif + ';color:' + G + '">' + esc_(m.title) + '</h1>' +
+    '<p style="margin:0 0 14px;font:15px/1.6 ' + sans + ';color:#333">Dear ' + esc_(first_(m.name)) + ',</p>' +
+    '<p style="margin:0 0 22px;font:15px/1.6 ' + sans + ';color:#333">' + esc_(m.intro) + '</p>' +
+    (rows ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + C + ';border:1px solid #eee5d8;border-radius:8px;margin:0 0 26px">' + rows + '</table>' : '') +
+    (steps ? '<p style="margin:0 0 14px;font:bold 12px ' + sans + ';letter-spacing:1.5px;text-transform:uppercase;color:' + Au + '">' + esc_(m.stepsTitle) + '</p>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 10px">' + steps + '</table>' : '') +
+    '<p style="margin:0 0 26px;font:15px/1.6 ' + sans + ';color:#333">' + esc_(m.outro) + '</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 30px"><tr><td style="background:' + G + ';border-radius:6px">' +
+    '<a href="https://wa.me/917999919170" style="display:inline-block;padding:13px 26px;font:bold 14px ' + sans + ';color:#ffffff;text-decoration:none">Chat with us on WhatsApp</a></td></tr></table>' +
+    '<p style="margin:0 0 4px;font:15px/1.6 ' + sans + ';color:#333">Warm regards,</p>' +
+    '<p style="margin:0;font:normal 19px ' + serif + ';color:' + G + '">Pallavi Vyas</p>' +
+    '<p style="margin:2px 0 30px;font:13px ' + sans + ';color:#6b6b6b">Founder, Fernway</p>' +
+    '</td></tr>' +
+    '<tr><td align="center" style="background:' + G + ';padding:20px 24px;font:12px/1.7 ' + sans + ';color:#d9cfbf">' +
+    'Fernway &middot; Women-only group trips from Bhopal<br>' +
+    '<a href="https://www.fernway.in" style="color:' + Au + ';text-decoration:none">www.fernway.in</a> &nbsp;&middot;&nbsp; +91 79999 19170<br>' +
+    '<span style="color:#9fb0a6">You are receiving this because you registered for a Fernway trip.</span></td></tr>' +
+    '</table></td></tr></table></body></html>';
 }
 
 function out_(obj) {
@@ -127,9 +187,17 @@ function setStatus_(data) {
         if (data.which === 'registrations' && data.status === 'Confirmed' && prev !== 'Confirmed') {
           var h = values[0], r = values[i];
           var trip = r[h.indexOf('Trip')];
-          guest_(r[h.indexOf('Email')], 'Your seat is confirmed \u2014 ' + trip,
-            'Hi ' + String(r[h.indexOf('Full name')]).replace(/^'/, '') + ',\n\nGreat news: your seat for ' + trip + ' is confirmed. Registration ID: ' + data.id + '.\n\n' +
-            'We will add you to the trip WhatsApp group and share the itinerary, packing list and pickup details before departure.');
+          guest_(r[h.indexOf('Email')], 'Seat confirmed \u2014 ' + trip + ' | Fernway', {
+            title: 'Your seat is confirmed',
+            name: r[h.indexOf('Full name')],
+            intro: 'We are delighted to confirm your seat. Your payment has been verified and your place on the trip is secured.',
+            rows: [['Registration ID', data.id], ['Trip', trip], ['Status', 'Confirmed']],
+            stepsTitle: 'Before departure',
+            steps: ['We will add you to the trip WhatsApp group.',
+                    'You will receive the detailed itinerary, packing list and pickup details.',
+                    'Your trip leader will be in touch a few days before departure.'],
+            outro: 'We look forward to travelling with you.'
+          });
         }
         return { ok: true };
       }
@@ -178,9 +246,16 @@ function payment_(data) {
         'Name: ' + r[c('Full name')] + '\nTrip: ' + r[c('Trip')] + '\nWhatsApp: ' + r[c('WhatsApp')] +
         '\nUPI transaction ID (UTR): ' + ref + '\nReg ID: ' + id +
         '\n\nAdmin: https://www.fernway.in/admin\nSheet: ' + ss.getUrl());
-      guest_(r[c('Email')], 'Payment details received \u2014 ' + r[c('Trip')],
-        'Hi ' + String(r[c('Full name')]).replace(/^'/, '') + ',\n\nWe have received your payment details for ' + r[c('Trip')] + '.\n\n' +
-        'UPI transaction ID: ' + ref + '\nRegistration ID: ' + id + '\n\nWe will check it and confirm your seat shortly.');
+      guest_(r[c('Email')], 'Payment details received \u2014 ' + r[c('Trip')] + ' | Fernway', {
+        title: 'Payment details received',
+        name: r[c('Full name')],
+        intro: 'Thank you. We have received your payment details and our team is verifying the transaction.',
+        rows: [['Registration ID', id], ['Trip', r[c('Trip')]], ['UPI transaction ID', ref], ['Status', 'Verification in progress']],
+        stepsTitle: 'What happens next',
+        steps: ['We match your UPI transaction with our bank records.',
+                'Once verified, you will receive a seat confirmation email.'],
+        outro: 'No further action is needed from you right now.'
+      });
       return { ok: true };
     }
     return { ok: false, error: 'not found' };
