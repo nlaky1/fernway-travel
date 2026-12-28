@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat, Caveat } from "next/font/google";
+import Script from "next/script";
 import SiteStructuredData from "@/components/StructuredData";
 import "./globals.css";
 
@@ -97,6 +98,11 @@ export default function RootLayout({
       >
         <SiteStructuredData />
         {children}
+        {/* Google Analytics 4 (fernwayindia@gmail.com, property "fernway.in") */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-DKPY327BDY" strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DKPY327BDY');`}
+        </Script>
       </body>
     </html>
   );

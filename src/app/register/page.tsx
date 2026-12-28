@@ -61,6 +61,8 @@ export default function RegisterPage() {
         return;
       }
       setPaymentReported(true);
+      // GA4: payment reported (UPI ref submitted). No personal data sent.
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "payment_reported", { currency: "INR", value: 13499 });
     } catch {
       setPayError("Network error. Please send the payment screenshot to Pallavi on WhatsApp.");
     } finally {
@@ -116,6 +118,8 @@ export default function RegisterPage() {
       setPriceNote(typeof data.priceNote === "string" ? data.priceNote : null);
       setPayToken(typeof data.paymentToken === "string" ? data.paymentToken : null);
       setCreatedReg(reg);
+      // GA4 key event: a completed registration. No personal data sent.
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { destination });
     } catch {
       setErrorMsg("Network error. Please try again or reach out on WhatsApp.");
     } finally {
