@@ -9,6 +9,7 @@ import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
 import { TOUR_PACKAGES_LIST, TripRegistration } from "@/lib/fernwayTypes";
 import { TRIPS } from "@/lib/tripsData";
 import Image from "next/image";
+import GoogleQuickFill from "@/components/GoogleQuickFill";
 import Link from "next/link";
 import {
   Sparkles,
@@ -175,7 +176,7 @@ export default function RegisterPage() {
             if (!t) return null;
             return (
               <div className="rounded-3xl bg-white border border-gold-500/30 shadow-md overflow-hidden flex flex-col sm:flex-row">
-                <div className="relative h-40 sm:h-auto sm:w-56 shrink-0">
+                <div className="relative hidden sm:block sm:h-auto sm:w-56 shrink-0">
                   <Image src={t.heroImage} alt="MPT Amaltas cottage, Pachmarhi" fill sizes="(max-width: 640px) 100vw, 224px" className="object-cover" priority />
                 </div>
                 <div className="p-5 space-y-2 text-left">
@@ -203,6 +204,17 @@ export default function RegisterPage() {
                   <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-medium text-red-700">
                     {errorMsg}
                   </div>
+                )}
+
+                {SITE_CONFIG.googleClientId && (
+                  <GoogleQuickFill
+                    clientId={SITE_CONFIG.googleClientId}
+                    onFill={(name, mail) => {
+                      if (name) setFullName(name);
+                      setEmail(mail);
+                      setTimeout(() => document.getElementById("reg-phone")?.focus(), 50);
+                    }}
+                  />
                 )}
 
                 {/* Section 1: Your Details */}
@@ -236,6 +248,7 @@ export default function RegisterPage() {
                         WhatsApp / Mobile Number *
                       </label>
                       <input
+                        id="reg-phone"
                         type="tel"
                         required
                         value={phone}
@@ -481,6 +494,25 @@ export default function RegisterPage() {
                           <p className="text-xs text-fern-700 text-center">
                             On this phone? Pay to UPI ID <strong className="select-all">{SITE_CONFIG.payment.upiId}</strong> in your UPI app.
                           </p>
+                          {/* Phone visitors can't scan a QR on their own screen: open the UPI app directly. */}
+                          <div className="flex w-full gap-2 sm:hidden">
+                            <a
+                              href={`upi://pay?pa=${SITE_CONFIG.payment.upiId}&pn=Fernway&cu=INR${(() => {
+                                const m = priceNote?.match(/₹\s?([\d,]+)/);
+                                return m ? `&am=${m[1].replace(/,/g, "")}` : "";
+                              })()}&tn=${encodeURIComponent(createdReg.id)}`}
+                              className="flex-1 rounded-full bg-gold-500 px-4 py-3 text-center text-sm font-semibold text-fern-950"
+                            >
+                              Pay in UPI app
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => navigator.clipboard?.writeText(SITE_CONFIG.payment.upiId)}
+                              className="rounded-full border border-gold-500/50 px-4 py-3 text-sm font-semibold text-fern-950"
+                            >
+                              Copy UPI ID
+                            </button>
+                          </div>
                         </>
                       ) : (
                         <>

@@ -39,6 +39,10 @@ export const SITE_CONFIG = {
     upiId: "pal9170@axisbank",
   },
 
+  // Google OAuth *Web client ID* (public, not a secret) for "Continue with Google" on /register.
+  // Created in Google Cloud under fernwayindia@gmail.com. While null, the Google button is hidden.
+  googleClientId: null as string | null,
+
   cohortLimits: {
     min: 8,
     max: 20,

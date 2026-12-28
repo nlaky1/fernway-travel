@@ -1,13 +1,13 @@
 /** @type {import('next').NextConfig} */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"), // Next.js inline bootstrap + JSON-LD
-  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://accounts.google.com/gsi/client" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"), // Next.js inline bootstrap + JSON-LD
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
   "img-src 'self' data: blob: https://images.unsplash.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
   "media-src 'self' blob:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com", // GA4
-  "frame-src 'none'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://accounts.google.com/gsi/", // GA4 + Google sign-in
+  "frame-src https://accounts.google.com/gsi/", // Google sign-in button
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
