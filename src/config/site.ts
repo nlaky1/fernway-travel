@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
 
   // Google OAuth *Web client ID* (public, not a secret) for "Continue with Google" on /register.
   // Created in Google Cloud under fernwayindia@gmail.com. While null, the Google button is hidden.
-  googleClientId: null as string | null,
+  googleClientId: "1089207728157-gif85ec0vbfojs3dcfd50kiu5g4j043h.apps.googleusercontent.com" as string | null,
 
   cohortLimits: {
     min: 8,

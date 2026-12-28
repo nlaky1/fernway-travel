@@ -167,6 +167,11 @@ export default function Footer() {
                   Frequently Asked Questions
                 </Link>
               </li>
+              <li>
+                <Link href="/privacy" className="hover:text-gold-300 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
