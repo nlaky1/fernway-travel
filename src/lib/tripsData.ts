@@ -27,7 +27,7 @@ export interface Trip {
   inclusions: string[];
   exclusions: string[];
   faqs: { q: string; a: string }[];
-  /** Shown only on the /register success screen (never on public pages). */
+  /** Public price line (trip page, /register summary, success screen). Pachmarhi price is also in the Meta ad. */
   priceNote?: string;
 }
 
@@ -99,8 +99,8 @@ export const TRIPS: Trip[] = [
         a: "Yes. Most guests join solo in a small group of 8 to 20 women, with a pre-trip WhatsApp circle so you know everyone before departure.",
       },
       {
-        q: "How is the pricing shared?",
-        a: "Package pricing is shared personally one-to-one on WhatsApp (+91 79999 19170) or via your itinerary query.",
+        q: "How much does the trip cost?",
+        a: "₹13,499 per woman with twin-sharing stay, AC transfers from Bhopal, breakfasts and dinners, and a female trip leader. Questions? WhatsApp Pallavi on +91 79999 19170.",
       },
     ],
   },

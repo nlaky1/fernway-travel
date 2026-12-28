@@ -7,6 +7,9 @@ import Footer from "@/components/Footer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
 import { TOUR_PACKAGES_LIST, TripRegistration } from "@/lib/fernwayTypes";
+import { TRIPS } from "@/lib/tripsData";
+import Image from "next/image";
+import Link from "next/link";
 import {
   Sparkles,
   CheckCircle2,
@@ -162,9 +165,34 @@ export default function RegisterPage() {
               <span className="italic font-light text-gold-600">Sisterhood</span>
             </h1>
             <p className="text-xs sm:text-sm text-fern-800 leading-relaxed max-w-xl mx-auto">
-              Capped at 8 to 20 women. Register below and Pallavi will personally confirm your seat.
+              Takes 2 minutes: just your name, phone and email (the rest is optional). Pallavi will personally confirm your seat.
             </p>
           </div>
+
+          {/* Trip summary above the form: what the ad promised (photo, dates, price, inclusions) */}
+          {!createdReg && destination.startsWith("Pachmarhi") && (() => {
+            const t = TRIPS.find((x) => x.id === "pachmarhi");
+            if (!t) return null;
+            return (
+              <div className="rounded-3xl bg-white border border-gold-500/30 shadow-md overflow-hidden flex flex-col sm:flex-row">
+                <div className="relative h-40 sm:h-auto sm:w-56 shrink-0">
+                  <Image src={t.heroImage} alt="MPT Amaltas cottage, Pachmarhi" fill sizes="(max-width: 640px) 100vw, 224px" className="object-cover" priority />
+                </div>
+                <div className="p-5 space-y-2 text-left">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-600">Women-only · from Bhopal</p>
+                  <p className="font-serif text-xl text-fern-950 leading-snug">Pachmarhi · 7–9 Jan 2027</p>
+                  {t.priceNote && <p className="text-sm font-semibold text-fern-900">{t.priceNote}</p>}
+                  <ul className="text-xs text-fern-800 space-y-0.5">
+                    <li>✓ AC transfers from Bhopal + local jeeps</li>
+                    <li>✓ 2 nights at MPT Amaltas heritage cottages</li>
+                    <li>✓ Breakfasts &amp; dinners · Dhoopgarh sunset, Bee Falls</li>
+                    <li>✓ Female trip leader · group of 8–20 women</li>
+                  </ul>
+                  <Link href="/trips/pachmarhi" className="inline-block text-xs font-semibold text-gold-600 underline underline-offset-4">See day-by-day itinerary →</Link>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* 1. PRIMARY FOCUS: FULL-WIDTH REGISTRATION FORM AT THE TOP */}
           <div className="rounded-3xl bg-white border border-gold-500/30 p-6 sm:p-9 shadow-xl">

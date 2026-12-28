@@ -118,9 +118,16 @@ export default function TripDetailClient({ trip }: { trip: Trip }) {
             </div>
           </div>
 
-          <p className="text-xs text-fern-700 font-medium">
-            *Package pricing is shared personally one-to-one on WhatsApp (+91 79999 19170) or upon query submission.
-          </p>
+          {trip.priceNote ? (
+            <p className="text-sm text-fern-900 font-semibold">
+              {trip.priceNote}
+              <span className="block text-xs text-fern-700 font-medium">Questions? WhatsApp Pallavi on +91 79999 19170.</span>
+            </p>
+          ) : (
+            <p className="text-xs text-fern-700 font-medium">
+              *Package pricing is shared personally one-to-one on WhatsApp (+91 79999 19170) or upon query submission.
+            </p>
+          )}
 
           {/* Primary CTAs */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
