@@ -246,6 +246,16 @@ export default function TripDetailClient({ trip }: { trip: Trip }) {
           </div>
         )}
 
+        {/* Pachmarhi planning guides (internal links) */}
+        {trip.id === "pachmarhi" && (
+          <nav aria-label="Pachmarhi guides" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-fern-900">
+            <span className="font-semibold">Planning guides:</span>
+            <Link href="/pachmarhi-trip-from-bhopal" className="underline decoration-gold-500 underline-offset-4">Pachmarhi from Bhopal</Link>
+            <Link href="/pachmarhi-in-january" className="underline decoration-gold-500 underline-offset-4">Pachmarhi in January</Link>
+            <Link href="/is-pachmarhi-safe-for-women" className="underline decoration-gold-500 underline-offset-4">Is Pachmarhi safe for women?</Link>
+          </nav>
+        )}
+
         {/* Other Packages Link */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
           <Link

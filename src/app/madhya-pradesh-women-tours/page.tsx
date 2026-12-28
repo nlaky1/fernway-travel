@@ -120,6 +120,13 @@ export default function MadhyaPradeshHubPage() {
             ))}
           </div>
 
+          <nav aria-label="Pachmarhi guides" className="mt-12 flex flex-wrap gap-3 text-sm">
+            <span className="font-semibold text-fern-950">Pachmarhi guides:</span>
+            <Link href="/pachmarhi-trip-from-bhopal" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Trip from Bhopal</Link>
+            <Link href="/pachmarhi-in-january" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Pachmarhi in January</Link>
+            <Link href="/is-pachmarhi-safe-for-women" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Is Pachmarhi safe for women?</Link>
+          </nav>
+
           <div className="mt-12 rounded-2xl bg-white border border-gold-500/30 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3">
               <Shield className="h-6 w-6 text-gold-600 flex-shrink-0" />

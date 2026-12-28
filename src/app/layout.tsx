@@ -27,6 +27,7 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.fernway.in"),
+  verification: { google: "BL7QDPO-mmVoconJDJIrIW_jUXsjvHHHe5NR7RftAKk" },
   title: "Fernway | Women-Only Group Trips from Bhopal, India",
   description:
     "Small, founder-led trips for women from Bhopal: Madhya Pradesh, Goa and Vietnam. 8–20 women per group. Travel freely, travel safely. Solo, not alone.",

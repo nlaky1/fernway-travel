@@ -51,6 +51,13 @@ export default function FAQPage() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
+                href="/is-pachmarhi-safe-for-women"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-white px-4 py-2 text-xs font-semibold text-fern-950 hover:bg-gold-500 transition-colors"
+              >
+                <span>Is Pachmarhi Safe for Women?</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-full bg-fern-900 px-4 py-2 text-xs font-semibold text-ivory-100 hover:bg-fern-800 transition-colors"
               >
