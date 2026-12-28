@@ -44,8 +44,8 @@ export const TRIPS: Trip[] = [
     startingFrom: "Bhopal, Madhya Pradesh",
     dates: "January 7 – 9, 2027",
     duration: "3 Days / 2 Nights",
-    seatsTotal: 20,
-    seatsLeft: 6,
+    seatsTotal: 16, // 16-seater Urbania (Pallavi, 28 Dec 2026)
+    seatsLeft: 10, // 6 confirmed as of 28 Dec 2026
     priceNote: "₹13,499 per woman · double-sharing accommodation",
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
     imageSourceLabel: "Fernway trip",

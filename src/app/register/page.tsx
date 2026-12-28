@@ -186,7 +186,8 @@ export default function RegisterPage() {
                     <li>✓ AC transfers from Bhopal + local jeeps</li>
                     <li>✓ 2 nights at MPT Amaltas heritage cottages</li>
                     <li>✓ Breakfasts &amp; dinners · Dhoopgarh sunset, Bee Falls</li>
-                    <li>✓ Female trip leader · group of 8–20 women</li>
+                    <li>✓ Female trip leader · {t.seatsLeft} of {t.seatsTotal} seats left</li>
+                    <li>✓ Women of any age, from any city: the trip starts and ends in Bhopal</li>
                   </ul>
                   <Link href="/trips/pachmarhi" className="inline-block text-xs font-semibold text-gold-600 underline underline-offset-4">See day-by-day itinerary →</Link>
                 </div>
