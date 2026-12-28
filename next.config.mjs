@@ -1,12 +1,12 @@
 /** @type {import('next').NextConfig} */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"), // Next.js inline bootstrap + JSON-LD
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"), // Next.js inline bootstrap + JSON-LD
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com",
+  "img-src 'self' data: blob: https://images.unsplash.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
   "media-src 'self' blob:",
-  "connect-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com", // GA4
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
