@@ -165,8 +165,20 @@ export default function RegisterPage() {
               Reserve Your Place in the{" "}
               <span className="italic font-light text-gold-600">Sisterhood</span>
             </h1>
+            <p className="inline-block rounded-full bg-fern-900 px-4 py-1.5 text-xs sm:text-sm font-semibold text-ivory-100">
+              Free to register · No payment needed now
+            </p>
             <p className="text-xs sm:text-sm text-fern-800 leading-relaxed max-w-xl mx-auto">
-              Takes 2 minutes: just your name, phone and email (the rest is optional). Pallavi will personally confirm your seat.
+              Just your name, phone and email. Pallavi calls you to answer your questions, and you pay only when you are sure.
+            </p>
+            <p className="text-xs sm:text-sm text-fern-800">
+              Prefer to talk first?{" "}
+              <a
+                href={getWhatsAppLink("Hi Pallavi, I saw the Pachmarhi trip (7–9 Jan). Can you tell me more?")}
+                className="font-semibold text-gold-700 underline underline-offset-4"
+              >
+                WhatsApp Pallavi
+              </a>
             </p>
           </div>
 
@@ -184,9 +196,9 @@ export default function RegisterPage() {
                   <p className="font-serif text-xl text-fern-950 leading-snug">Pachmarhi · 7–9 Jan 2027</p>
                   {t.priceNote && <p className="text-sm font-semibold text-fern-900">{t.priceNote}</p>}
                   <ul className="text-xs text-fern-800 space-y-0.5">
-                    <li>✓ AC transfers from Bhopal + local jeeps</li>
-                    <li>✓ 2 nights at MPT Amaltas heritage cottages</li>
-                    <li>✓ Breakfasts &amp; dinners · Dhoopgarh sunset, Bee Falls</li>
+                    <li className="hidden sm:list-item">✓ AC transfers from Bhopal + local jeeps</li>
+                    <li className="hidden sm:list-item">✓ 2 nights at MPT Amaltas heritage cottages</li>
+                    <li className="hidden sm:list-item">✓ Breakfasts &amp; dinners · Dhoopgarh sunset, Bee Falls</li>
                     <li>✓ Female trip leader · {t.seatsLeft} of {t.seatsTotal} seats left</li>
                     <li>✓ Women of any age, from any city: the trip starts and ends in Bhopal</li>
                   </ul>
