@@ -39,7 +39,7 @@ export const TRIPS: Trip[] = [
     slug: "pachmarhi-women-trip",
     seoTitle: "Pachmarhi Women-Only Trip from Bhopal | 7–9 Jan 2027",
     seoDescription:
-      "A 3-day women-only trip from Bhopal, staying at MPT Amaltas: Bee Falls, Pandava Caves, Jatashankar and Dhoopgarh sunset. Small group of 8–20 women.",
+      "A 3-day women-only trip from Bhopal, staying at MPT Amaltas: Bee Falls, Pandava Caves, Jatashankar and Dhoopgarh sunset. Small group of up to 16 women.",
     title: "Pachmarhi: Satpura Mist & MPT Amaltas",
     destination: "Pachmarhi, Madhya Pradesh",
     region: "Madhya Pradesh • Starting from Bhopal",

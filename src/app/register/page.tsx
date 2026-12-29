@@ -634,7 +634,7 @@ export default function RegisterPage() {
                 <li className="flex items-start gap-2.5">
                   <Users className="h-4 w-4 text-gold-600 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong className="font-medium text-fern-950">Intimate Cohorts:</strong> Strictly 8–20 women per departure so no one ever feels lost in a crowd.
+                    <strong className="font-medium text-fern-950">Intimate Cohorts:</strong> Up to 16 women per departure, so no one ever feels lost in a crowd.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
