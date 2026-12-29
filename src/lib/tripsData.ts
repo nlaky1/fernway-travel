@@ -84,10 +84,10 @@ export const TRIPS: Trip[] = [
     inclusions: [
       "2 Nights twin-sharing at curated MPT Amaltas, Pachmarhi",
       "Private AC round-trip transfers from Bhopal + local sightseeing jeeps",
-      "Daily breakfast & curated dinner feasts",
+      "Breakfast, lunch & dinner", // lunch included (Pallavi, 29 Dec 2026)
       "Dedicated female trip leader & 24/7 safety net",
     ],
-    exclusions: ["Personal shopping & camera/safari entry fees", "Lunches en route"],
+    exclusions: ["Personal shopping & camera/safari entry fees"],
     faqs: [
       {
         q: "Where does the Pachmarhi women-only trip start from?",
@@ -103,7 +103,7 @@ export const TRIPS: Trip[] = [
       },
       {
         q: "How much does the trip cost?",
-        a: "₹13,499 per woman with twin-sharing stay, AC transfers from Bhopal, breakfasts and dinners, and a female trip leader. Questions? WhatsApp Pallavi on +91 79999 19170.",
+        a: "₹13,499 per woman with twin-sharing stay, AC transfers from Bhopal, breakfast, lunch and dinner, and a female trip leader. Questions? WhatsApp Pallavi on +91 79999 19170.",
       },
     ],
   },

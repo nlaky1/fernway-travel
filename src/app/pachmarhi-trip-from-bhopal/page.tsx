@@ -30,7 +30,7 @@ const faqs: GuideFaq[] = [
   },
   {
     q: "How much does a 3-day Pachmarhi trip from Bhopal cost?",
-    a: "It depends on transport, stay and sightseeing. Fernway's women-only trip (7–9 Jan 2027) is ₹13,499 per woman on twin-sharing and includes AC transfers from Bhopal, two nights at MPT Amaltas, breakfasts and dinners, local sightseeing jeeps and a female trip leader. Lunches, shopping and camera/safari entry fees are extra.",
+    a: "It depends on transport, stay and sightseeing. Fernway's women-only trip (7–9 Jan 2027) is ₹13,499 per woman on twin-sharing and includes AC transfers from Bhopal, two nights at MPT Amaltas, breakfast, lunch and dinner, local sightseeing jeeps and a female trip leader. Shopping and camera/safari entry fees are extra.",
   },
   {
     q: "Can women from Indore or other cities join the Fernway Pachmarhi trip?",
@@ -106,8 +106,8 @@ export default function Page() {
       </ul>
       <p>
         Budget mixed-group packages advertise lower prices. Fernway&apos;s trip costs more because it is women-only, small (a 16-seat group) and led by a female trip leader, and the price
-        covers the AC transfers from Bhopal, MPT Amaltas twin-sharing rooms, breakfasts and dinners, and the sightseeing jeeps:
-        <strong> ₹13,499 per woman</strong>. Lunches, shopping and camera/safari entry fees are extra.
+        covers the AC transfers from Bhopal, MPT Amaltas twin-sharing rooms, breakfast, lunch and dinner, and the sightseeing jeeps:
+        <strong> ₹13,499 per woman</strong>. Shopping and camera/safari entry fees are extra.
       </p>
     </GuideLayout>
   );

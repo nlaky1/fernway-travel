@@ -30,7 +30,7 @@ const faqs: GuideFaq[] = [
   },
   {
     q: "Can we visit Pachmarhi in January for a women-only trip?",
-    a: "Yes. Fernway runs a women-only Pachmarhi trip from Bhopal on 7–9 January 2027 at ₹13,499 per woman (twin-sharing), with AC transfers, MPT Amaltas stay, breakfasts and dinners, sightseeing jeeps and a female trip leader.",
+    a: "Yes. Fernway runs a women-only Pachmarhi trip from Bhopal on 7–9 January 2027 at ₹13,499 per woman (twin-sharing), with AC transfers, MPT Amaltas stay, breakfast, lunch and dinner, sightseeing jeeps and a female trip leader.",
   },
 ];
 
@@ -91,7 +91,7 @@ export default function Page() {
       </p>
       <p>
         Fernway&apos;s women-only group leaves Bhopal on <strong>7 January 2027</strong> and returns on 9 January. Stay, transport, sightseeing jeeps,
-        breakfasts and dinners are arranged, and a female trip leader travels with the group.
+        breakfast, lunch and dinner are included, and a female trip leader travels with the group.
       </p>
     </GuideLayout>
   );
