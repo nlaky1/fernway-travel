@@ -166,10 +166,10 @@ export default function RegisterPage() {
               <span className="italic font-light text-gold-600">Sisterhood</span>
             </h1>
             <p className="inline-block rounded-full bg-fern-900 px-4 py-1.5 text-xs sm:text-sm font-semibold text-ivory-100">
-              Free to register · No payment needed now
+              Register in 1 minute
             </p>
             <p className="text-xs sm:text-sm text-fern-800 leading-relaxed max-w-xl mx-auto">
-              Just your name, phone and email. Pallavi calls you to answer your questions, and you pay only when you are sure.
+              Just your name, phone and email. Then pay on UPI to confirm your seat, and Pallavi confirms it personally.
             </p>
             <p className="text-xs sm:text-sm text-fern-800">
               Prefer to talk first?{" "}
