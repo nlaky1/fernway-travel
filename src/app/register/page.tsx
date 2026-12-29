@@ -131,10 +131,15 @@ export default function RegisterPage() {
     }
   };
 
+  // Book for ₹0 now, pay 2 days before the trip (Pallavi, 29 Dec 2026).
+  const payBy =
+    (createdReg && TRIPS.find((t) => createdReg.destination.startsWith(t.destination.split(",")[0]))?.payBy) ||
+    "2 days before the trip";
+
   const whatsappConfirmMsg = createdReg
     ? paymentReported
       ? `Hi Pallavi, I have paid for ${createdReg.destination} (Reg ID ${createdReg.id}, UPI ref ${upiRef}). Sending the payment screenshot.`
-      : `Hi Pallavi, I just registered for ${createdReg.destination} (Reg ID ${createdReg.id}). Please send the payment QR.`
+      : `Hi Pallavi, I just booked my seat for ${createdReg.destination} (Reg ID ${createdReg.id}). I will pay by ${payBy}.`
     : "";
 
   return (
@@ -166,10 +171,10 @@ export default function RegisterPage() {
               <span className="italic font-light text-gold-600">Sisterhood</span>
             </h1>
             <p className="inline-block rounded-full bg-fern-900 px-4 py-1.5 text-xs sm:text-sm font-semibold text-ivory-100">
-              Register in 1 minute
+              Book your seat for ₹0 now
             </p>
             <p className="text-xs sm:text-sm text-fern-800 leading-relaxed max-w-xl mx-auto">
-              Just your name, phone and email. Then pay on UPI to confirm your seat, and Pallavi confirms it personally.
+              Just your name, phone and email. Pay 2 days before the trip to confirm your seat, and Pallavi confirms it personally.
             </p>
             <p className="text-xs sm:text-sm text-fern-800">
               Prefer to talk first?{" "}
@@ -476,9 +481,9 @@ export default function RegisterPage() {
 
                 {/* 3-step flow: 1 Registered -> 2 Pay on QR -> 3 Pallavi verifies and confirms */}
                 <ol className="max-w-md mx-auto grid grid-cols-3 gap-2 text-[11px] sm:text-xs font-semibold">
-                  <li className="rounded-full bg-emerald-100 text-emerald-800 py-2">1 · Registered ✓</li>
+                  <li className="rounded-full bg-emerald-100 text-emerald-800 py-2">1 · Booked ✓</li>
                   <li className={`rounded-full py-2 ${paymentReported ? "bg-emerald-100 text-emerald-800" : "bg-gold-500 text-fern-950"}`}>
-                    2 · Pay {paymentReported ? "✓" : ""}
+                    2 · {paymentReported ? "Paid ✓" : `Pay by ${payBy}`}
                   </li>
                   <li className={`rounded-full py-2 ${paymentReported ? "bg-gold-500 text-fern-950" : "bg-ivory-200 text-fern-600"}`}>3 · Seat confirmed</li>
                 </ol>
@@ -486,12 +491,20 @@ export default function RegisterPage() {
                 {!paymentReported ? (
                   <div className="rounded-2xl bg-white border-2 border-gold-500/60 p-5 max-w-md mx-auto text-left space-y-4 shadow-md">
                     <div>
-                      <p className="text-xs uppercase tracking-wider font-bold text-gold-700">Step 2 · Pay to confirm your seat</p>
+                      <p className="text-xs uppercase tracking-wider font-bold text-gold-700">Step 2 · Pay by {payBy} to confirm your seat</p>
                       <p className="mt-1 text-lg font-bold text-fern-950">
                         {priceNote ?? "Pallavi will confirm the amount on WhatsApp before you pay."}
                       </p>
+                      <p className="mt-1 text-sm text-fern-800">
+                        No payment needed today. Pay on UPI any time before {payBy}: Pallavi can share the QR on WhatsApp, or pay now below.
+                      </p>
                     </div>
 
+                    <details className="group">
+                      <summary className="cursor-pointer list-none rounded-full border border-gold-500/50 px-4 py-3 text-center text-sm font-semibold text-fern-950 group-open:mb-4">
+                        Pay now to confirm today
+                      </summary>
+                    <div className="space-y-4">
                     <div className="flex flex-col items-center gap-2">
                       {SITE_CONFIG.payment.upiQrImage ? (
                         <>
@@ -562,6 +575,8 @@ export default function RegisterPage() {
                         {isPaying ? "Saving..." : "I have paid"}
                       </button>
                     </form>
+                    </div>
+                    </details>
                   </div>
                 ) : (
                   <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-500/50 p-5 max-w-md mx-auto text-left space-y-2">
@@ -637,7 +652,7 @@ export default function RegisterPage() {
                 <li className="flex items-start gap-2.5">
                   <Calendar className="h-4 w-4 text-gold-600 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong className="font-medium text-fern-950">Simple UPI Payment:</strong> Register, pay on the Fernway UPI QR and share your transaction ID. Pallavi checks it and confirms your seat by email.
+                    <strong className="font-medium text-fern-950">Book for ₹0, pay later:</strong> Book your seat now and pay on UPI 2 days before the trip. Pallavi checks the payment and confirms your seat by email.
                   </span>
                 </li>
               </ul>

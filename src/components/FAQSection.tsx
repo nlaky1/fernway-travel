@@ -29,7 +29,7 @@ export default function FAQSection() {
     },
     {
       q: "What is the booking and payment schedule?",
-      a: "You secure your seat with an initial booking deposit (via UPI, credit/debit card, or net banking with instant official receipt) shared upon your trip query. The remaining balance is payable 30 days before the departure date, and we also offer flexible 2-part split payments upon request.",
+      a: "Book your seat on the website for ₹0. Pay for the trip on UPI 2 days before it starts (for Pachmarhi, 7–9 Jan 2027, pay by 5 Jan). Pallavi checks the payment and confirms your seat by email.",
     },
     {
       q: "Can I bring my mother, sister, or best friend with me?",

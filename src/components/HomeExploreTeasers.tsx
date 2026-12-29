@@ -48,7 +48,7 @@ const EXPLORE_CARDS = [
     icon: HelpCircle,
     eyebrow: "Clarity First",
     title: "Frequently Asked Questions",
-    desc: "Details on solo travel, room sharing, cohort sizes (8 to 20 women), deposits, and cancellation policy.",
+    desc: "Details on solo travel, room sharing, cohort sizes (8 to 20 women), payment, and cancellation policy.",
     cta: "View All FAQs",
   },
 ];

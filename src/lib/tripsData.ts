@@ -29,6 +29,8 @@ export interface Trip {
   faqs: { q: string; a: string }[];
   /** Public price line (trip page, /register summary, success screen). Pachmarhi price is also in the Meta ad. */
   priceNote?: string;
+  /** Pay-by date: book for ₹0, pay 2 days before the trip starts (Pallavi, 29 Dec 2026). */
+  payBy?: string;
 }
 
 export const TRIPS: Trip[] = [
@@ -47,6 +49,7 @@ export const TRIPS: Trip[] = [
     seatsTotal: 16, // 16-seater Urbania (Pallavi, 28 Dec 2026)
     seatsLeft: 10, // 6 confirmed as of 28 Dec 2026
     priceNote: "₹13,499 per woman · double-sharing accommodation",
+    payBy: "5 Jan 2027",
     heroImage: "/real-travelers/pachmarhi_mpt_cottage.webp",
     imageSourceLabel: "Fernway trip",
     tagline:

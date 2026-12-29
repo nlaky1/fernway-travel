@@ -21,8 +21,8 @@ export default function HowItWorks() {
     {
       num: "03",
       icon: CreditCard,
-      title: "Register & Lock Seat",
-      desc: "Submit your registration online and confirm your spot with an easy deposit via UPI, net banking, or card.",
+      title: "Book for ₹0, Pay Later",
+      desc: "Book your seat online for ₹0, then pay on UPI 2 days before the trip to confirm it.",
     },
     {
       num: "04",
