@@ -52,7 +52,7 @@ export default function GoogleQuickFill({
         },
       });
       const width = Math.min(320, btnRef.current.offsetWidth || 320);
-      id.renderButton(btnRef.current, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", width });
+      id.renderButton(btnRef.current, { type: "standard", theme: "outline", size: "large", text: "signup_with", shape: "pill", width });
     };
 
     if (gsi()) {
@@ -75,13 +75,12 @@ export default function GoogleQuickFill({
     <div className="rounded-2xl bg-ivory-50 border border-gold-500/25 p-4 flex flex-col items-center gap-2 text-center">
       {filledEmail ? (
         <p className="text-sm text-fern-900">
-          ✓ Filled from Google: <strong>{filledEmail}</strong>. Now just add your WhatsApp number below.
+          ✓ Signed in as <strong>{filledEmail}</strong>. Add your WhatsApp number to finish.
         </p>
       ) : (
         <>
-          <p className="text-xs font-semibold uppercase tracking-wider text-fern-800">Fastest way: fill your name &amp; email with Google</p>
           <div ref={btnRef} className="w-full max-w-[320px] flex justify-center min-h-[44px]" />
-          <p className="text-[11px] text-fern-600">Or type your details below.</p>
+          <p className="text-[11px] text-fern-600">or enter your details below</p>
         </>
       )}
     </div>
