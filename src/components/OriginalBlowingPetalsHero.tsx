@@ -5,6 +5,7 @@ import BlowingPetalCanvas, { BlowingPetalCanvasHandle } from "./BlowingPetalCanv
 import SoundscapePlayer from "./SoundscapePlayer";
 import LeadCaptureModal from "./LeadCaptureModal";
 import { SITE_CONFIG, getWhatsAppLink } from "@/config/site";
+import { TRIPS } from "@/lib/tripsData";
 import {
   Compass,
   MapPin,
@@ -43,7 +44,8 @@ export const LOCATION_SLIDES: LocationSlide[] = [
     description:
       "Starting from Bhopal, unwind at MPT Amaltas surrounded by ancient sal forests, trek to Bee Falls, watch golden sunsets at Dhoopgarh, and explore Pandava Caves.",
     dates: "7 – 9 Jan 2027",
-    seatsLeft: 6,
+    // one source of truth with /register and the trip page
+    seatsLeft: TRIPS.find((t) => t.slug === "pachmarhi-women-trip")?.seatsLeft ?? 10,
     temperature: "16°C • Satpura Mist",
     vibe: "Bee Falls, Dhoopgarh Sunset, Pandava Caves & MPT Amaltas",
     photoUrl: "/real-travelers/pachmarhi_mpt_cottage.webp",

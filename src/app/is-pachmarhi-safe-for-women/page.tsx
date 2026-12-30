@@ -26,7 +26,7 @@ const faqs: GuideFaq[] = [
   },
   {
     q: "How does a women-only Pachmarhi trip work with Fernway?",
-    a: "The group is women only and travels with a female trip leader. Transport from Bhopal, the stay at MPT Amaltas, breakfasts and dinners and local sightseeing jeeps are all arranged in advance. The next trip is 7–9 January 2027 at ₹13,499 per woman on twin-sharing.",
+    a: "The group is women only and travels with a female trip leader. Transport from Bhopal, the stay at MPT Amaltas, breakfast, lunch and dinner, and local sightseeing jeeps are all arranged in advance. The next trip is 7–9 January 2027 at ₹13,499 per woman on twin-sharing.",
   },
   {
     q: "Can I join the group if I am travelling alone?",

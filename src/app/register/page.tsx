@@ -203,7 +203,7 @@ export default function RegisterPage() {
                   <ul className="text-xs text-fern-800 space-y-0.5">
                     <li className="hidden sm:list-item">✓ AC transfers from Bhopal + local jeeps</li>
                     <li className="hidden sm:list-item">✓ 2 nights at MPT Amaltas heritage cottages</li>
-                    <li className="hidden sm:list-item">✓ Breakfasts &amp; dinners · Dhoopgarh sunset, Bee Falls</li>
+                    <li className="hidden sm:list-item">✓ Breakfast, lunch &amp; dinner · Dhoopgarh sunset, Bee Falls</li>
                     <li>✓ Female trip leader · {t.seatsLeft} of {t.seatsTotal} seats left</li>
                     <li>✓ Women of any age, from any city: the trip starts and ends in Bhopal</li>
                   </ul>
