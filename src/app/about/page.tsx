@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Award } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FoundersStory from "@/components/FoundersStory";
@@ -17,6 +17,19 @@ export const metadata: Metadata = {
     canonical: "https://www.fernway.in/about",
   },
 };
+
+const CERTIFICATES = [
+  {
+    title: "Tour Coordinator Skills",
+    src: "/brand/cert_tour_coordinator.webp",
+    id: "TRCO-2026-2026-c0667305-280901",
+  },
+  {
+    title: "Tourism & Travel Management",
+    src: "/brand/cert_tourism_travel_management.webp",
+    id: "TRCO-2026-2026-c0667305-280901-2",
+  },
+];
 
 const STATS = [
   { value: "8–20 Women", label: "Intimate Cohort Size" },
@@ -64,6 +77,48 @@ export default function AboutPage() {
         </div>
 
         <FoundersStory />
+
+        {/* Founder certificates */}
+        <section id="certificates" className="py-12 sm:py-16 bg-white border-y border-gold-500/20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl space-y-6">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
+              <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold-700 font-bold">
+                <Award className="h-4 w-4" />
+                Certified Trip Leader
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-fern-950">
+                Pallavi&apos;s travel certifications
+              </h2>
+              <p className="text-sm sm:text-base text-fern-800">
+                Pallavi has completed and passed the skill tests for Tour Coordinator Skills and
+                Tourism &amp; Travel Management (Beep Learning, December 2026).
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {CERTIFICATES.map((cert) => (
+                <a
+                  key={cert.id}
+                  href={cert.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-2xl border border-gold-500/30 bg-ivory-100 p-3 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <img
+                    src={cert.src}
+                    alt={`Certificate: ${cert.title} awarded to Pallavi Vyas`}
+                    loading="lazy"
+                    width={1400}
+                    height={990}
+                    className="w-full h-auto rounded-xl"
+                  />
+                  <p className="mt-3 font-serif text-lg text-fern-950">{cert.title}</p>
+                  <p className="text-xs text-fern-700">Certificate ID: {cert.id}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <BrandPillars />
 
         {/* Subtle Bottom CTA Strip */}
