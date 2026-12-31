@@ -78,7 +78,7 @@ export default function GuideLayout({ path, crumb, kicker, title, intro, image, 
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">Women-only · from Bhopal</p>
               <p className="font-serif text-2xl">Pachmarhi with Fernway · 7–9 Jan 2027</p>
               <p className="text-sm text-ivory-100/90">
-                {trip.priceNote} · {trip.seatsLeft} of {trip.seatsTotal} seats left · AC transfers from Bhopal, 2 nights at MPT Amaltas, breakfasts &amp; dinners, local sightseeing jeeps and a female trip leader.
+                {trip.priceNote} · {trip.seatsLeft} of {trip.seatsTotal} seats left · AC transfers from Bhopal, 2 nights at MPT Amaltas, breakfast, lunch &amp; dinner, local sightseeing jeeps and a female trip leader.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link href="/register" className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-fern-950 hover:bg-gold-400">Register in 2 minutes</Link>
