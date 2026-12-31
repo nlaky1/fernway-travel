@@ -12,15 +12,15 @@
  * - https://en.wikipedia.org/wiki/Pachmarhi : Bee Falls name; Jatashankar stalagmites in a deep ravine; Pandav legend + name (panch + marhi);
  *   Apsara Vihar (Fairy Pool); Handi Khoh deep valley; Chauragarh 3rd-highest Satpura peak, Shiva temple, trishuls at Mahashivratri;
  *   Forsyth 1857; Satpura NP 524.37 km2; Biosphere Reserve UNESCO May 2009.
- * - https://en.wikivoyage.org/wiki/Pachmarhi : Dhoopgarh sunsets; Bee Fall feeds the town's water; Jata Shankar source of the Jambu Dwip stream;
- *   Pandav caves in a low hill; Rajat Prapat ~10 min walk over rocks from Apsara Vihar; Reechgarh natural rock amphitheatre through a cave entrance;
+ * - https://en.wikivoyage.org/wiki/Pachmarhi : Dhoopgarh sunsets; Bee Fall feeds the town's water;
+ *   Pandav caves in a low hill; Rajat Prapat a short walk over rocks from Apsara Vihar; Reechgarh natural rock amphitheatre through a cave entrance;
  *   Handi Khoh 300 ft precipice; Chauragarh carry water/food; gypsy (jeep) is the norm for sightseeing; Satpura NP set up 1981, 524 km2.
  * - https://www.trawell.in/madhya-pradesh/pachmarhi/reechgarh-cave : Reechgarh large cave open at both ends, uneven path.
  * - https://www.incredibleindia.gov.in/en/madhya-pradesh/pachmarhi/madhai : Madhai = principal entry gate to Satpura NP; jeep + boat safaris; Oct-Mar best; closed in monsoon.
- * - https://www.incredibleindia.gov.in/en/festivals-and-events/madhya-pradesh/mahadev-mela : Mahadev Mela at Chauragarh on Mahashivratri (March in 2027), trishul offerings.
+ * - https://www.incredibleindia.gov.in/en/festivals-and-events/madhya-pradesh/mahadev-mela : Mahadev Mela at Chauragarh on Mahashivratri (Feb/Mar), trishul offerings.
  * Left out (sources conflict or single source): Bee Falls height, exact Chauragarh step count, Reechgarh length and distance, town altitude,
  * Handi Khoh legends, entry fees, gypsy/permit rules, opening hours, closure days, safari timings and vehicle caps.
- * Photos: Wikimedia Commons (licences and file pages in the credit lines below and in the sources file), resized and converted to WebP.
+ * Photos: Wikimedia Commons (licences and file pages in the credit lines below and in the sources file), resized and converted to WebP (Pandav Caves photo also cropped).
  */
 import React from "react";
 import type { Metadata } from "next";
@@ -61,7 +61,7 @@ const faqs: GuideFaq[] = [
   },
   {
     q: "When is the Chauragarh Mahashivratri fair?",
-    a: "The Mahadev Mela at Chauragarh is held around Mahashivratri, which falls in February or March (in March in 2027). Pilgrims climb to the Shiva temple carrying trishuls as offerings, so expect very large crowds and long queues on the main days.",
+    a: "The Mahadev Mela at Chauragarh is held around Mahashivratri, which falls in February or March. Pilgrims climb to the Shiva temple carrying trishuls as offerings, so expect very large crowds and long queues on the main days.",
   },
   {
     q: "Which of these places does the Fernway trip visit?",
@@ -227,8 +227,8 @@ export default function Page() {
       />
       <p>
         Apsara Vihar is a small waterfall dropping into a shallow natural pool in the forest near the Pandav Caves. It is shallow for most of its width
-        and only deepens near the base of the fall. From here, a walk of about ten minutes over rocks and boulders leads towards Rajat Prapat (Silver
-        Fall), a tall, thin fall on a cliff face.
+        and only deepens near the base of the fall. From here, a short walk over rocks and boulders leads towards Rajat Prapat (Silver
+        Fall).
       </p>
       <ul>
         <li><strong>Why go:</strong> a quieter, shaded picnic-style stop if you have an extra half-day.</li>
@@ -312,7 +312,7 @@ export default function Page() {
         <li><strong>Day 3:</strong> Jata Shankar in the morning, then the drive home.</li>
       </ul>
       <p>
-        If you are planning your own trip with an extra day, add Apsara Vihar and Rajat Prapat (next to the Pandav Caves), Priyadarshini Point and
+        If you are planning your own trip with an extra day, add Apsara Vihar and Rajat Prapat (near the Pandav Caves), Priyadarshini Point and
         Reechgarh. Keep Chauragarh for a separate full day, and Madhai for a safari on the way in or out. For distances, the route from Bhopal and costs,
         read <Link href="/pachmarhi-trip-from-bhopal">Pachmarhi trip from Bhopal</Link>.
       </p>
@@ -350,7 +350,7 @@ export default function Page() {
         <a href={getWhatsAppLink("Hi Pallavi, I read the Pachmarhi places guide and have a question about the 7–9 Jan women-only trip.")}>ask Pallavi on WhatsApp</a>.
       </p>
       <p className="text-xs text-fern-700">
-        Wikimedia Commons photos on this page were resized and converted to WebP; no other changes were made. Facts were checked against MP Tourism,
+        Wikimedia Commons photos on this page were resized and converted to WebP, and the Pandav Caves photo was cropped. Facts were checked against MP Tourism,
         Incredible India, Wikipedia and Wikivoyage in December 2026. Fees, permits and timings change, so confirm them locally.
       </p>
     </GuideLayout>
