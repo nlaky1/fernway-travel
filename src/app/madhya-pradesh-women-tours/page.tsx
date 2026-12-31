@@ -125,6 +125,7 @@ export default function MadhyaPradeshHubPage() {
             <Link href="/pachmarhi-trip-from-bhopal" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Trip from Bhopal</Link>
             <Link href="/pachmarhi-in-january" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Pachmarhi in January</Link>
             <Link href="/is-pachmarhi-safe-for-women" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Is Pachmarhi safe for women?</Link>
+            <Link href="/places-to-visit-in-pachmarhi" className="underline decoration-gold-500 underline-offset-4 text-fern-900">Places to visit in Pachmarhi</Link>
           </nav>
 
           <div className="mt-12 rounded-2xl bg-white border border-gold-500/30 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">

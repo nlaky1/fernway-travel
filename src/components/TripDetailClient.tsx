@@ -253,6 +253,7 @@ export default function TripDetailClient({ trip }: { trip: Trip }) {
             <Link href="/pachmarhi-trip-from-bhopal" className="underline decoration-gold-500 underline-offset-4">Pachmarhi from Bhopal</Link>
             <Link href="/pachmarhi-in-january" className="underline decoration-gold-500 underline-offset-4">Pachmarhi in January</Link>
             <Link href="/is-pachmarhi-safe-for-women" className="underline decoration-gold-500 underline-offset-4">Is Pachmarhi safe for women?</Link>
+            <Link href="/places-to-visit-in-pachmarhi" className="underline decoration-gold-500 underline-offset-4">Places to visit in Pachmarhi</Link>
           </nav>
         )}
 

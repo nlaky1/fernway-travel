@@ -92,6 +92,10 @@ export default function Page() {
       <h3>Day 3: Jatashankar and back to Bhopal</h3>
       <p>Slow breakfast, a morning visit to the Jatashankar cave shrine, then the drive back to Bhopal by evening.</p>
       <p>
+        For what each stop is like, how much walking it involves and what else is worth seeing, read our guide to{" "}
+        <Link href="/places-to-visit-in-pachmarhi">places to visit in Pachmarhi</Link>.
+      </p>
+      <p>
         <strong>If you only have 2 days:</strong> do Pandava Caves on arrival, then Bee Falls and Dhoopgarh on day 2, and drive back after sunset only if someone
         experienced is driving. Otherwise stay the extra night.
       </p>
