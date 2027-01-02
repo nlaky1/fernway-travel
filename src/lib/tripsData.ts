@@ -86,6 +86,11 @@ export const TRIPS: Trip[] = [
       "Private AC round-trip transfers from Bhopal + local sightseeing jeeps",
       "Breakfast, lunch & dinner", // lunch included (Pallavi, 29 Dec 2026)
       "Dedicated female trip leader & 24/7 safety net",
+      // extras from Pallavi's itinerary + poster (31 Dec 2026 / 2 Jan 2027)
+      "Fernway welcome kit on arrival",
+      "Morning yoga & Zumba sessions",
+      "Professional photographer for group & candid photos",
+      "Tambola, games & bonfire night",
     ],
     exclusions: ["Personal shopping & camera/safari entry fees"],
     faqs: [
