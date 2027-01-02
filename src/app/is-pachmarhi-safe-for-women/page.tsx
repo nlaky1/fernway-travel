@@ -73,7 +73,7 @@ export default function Page() {
         <li>Women-only group, with a <strong>female trip leader</strong> for the whole trip</li>
         <li>Private AC transfers from Bhopal and back, with local sightseeing jeeps in Pachmarhi</li>
         <li>Two nights at <strong>MPT Amaltas</strong>, an MP Tourism property, on twin-sharing with another woman</li>
-        <li>Breakfasts and dinners included, and a fixed day plan shared before the trip</li>
+        <li>Breakfast, lunch and dinner included, and a fixed day plan shared before the trip</li>
       </ul>
       <p>
         Read the full <Link href="/safety">Fernway safety charter</Link>. The next departure is <strong>7–9 January 2027</strong> from Bhopal, and
